@@ -4,6 +4,7 @@ export class AirQualityService {
   constructor() {
     this.cacheKey = 'ina_air_quality_cache_v2';
     this.cacheExpiryMs = 30 * 60 * 1000;
+    this.isDemo = true;
   }
 
   async fetchAllStations(forceRefresh = false) {
@@ -22,6 +23,7 @@ export class AirQualityService {
     });
 
     const results = await Promise.all(promises);
+    this.isDemo = results.some(r => String(r.source || '').includes('Fallback'));
     this.saveToCache(results);
     return results;
   }
@@ -97,7 +99,8 @@ export class AirQualityService {
     else if (loc.id === 'pku' || loc.id === 'ptk') baseAqi = 132;
     else if (loc.id === 'dps' || loc.id === 'mtr' || loc.id === 'jyp') baseAqi = 38;
 
-    const aqi = Math.max(15, Math.round(baseAqi + (Math.random() * 20 - 10)));
+    const hash = String(loc.id || '').split('').reduce((sum, ch) => sum + ch.charCodeAt(0), 0);
+    const aqi = Math.max(15, Math.round(baseAqi + ((hash % 21) - 10)));
     const cat = this.getCategory(aqi);
 
     return {

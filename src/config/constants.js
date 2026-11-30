@@ -4,8 +4,8 @@
  */
 
 export const CONFIG = {
-  APP_NAME: 'INA-RISK MONITOR',
-  APP_TITLE: 'Sistem Pemantauan Gunung Api, Kualitas Udara, dan Titik Panas Indonesia',
+  APP_NAME: 'FIRESENSE',
+  APP_TITLE: 'Platform Pemantauan dan Prediksi Risiko Kebakaran Hutan dan Lahan Indonesia',
 
   // MAP KEY NASA FIRMS dari Pengguna
   DEFAULT_FIRMS_MAP_KEY: 'b116c8e8a24077ed97e3cdba2266f3e8',

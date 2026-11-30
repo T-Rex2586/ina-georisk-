@@ -1,0 +1,632 @@
+/* ---------- Homepage: centered forest hero + poster sections ---------- */
+
+/* Hero photo: "Big tropical forest fire" — Ramos Keith, U.S. Fish and Wildlife
+   Service, public domain (Wikimedia Commons). */
+
+.fs-hero {
+  min-height: 94vh;
+  padding: 158px 32px 148px;
+  background-image: url('/images/hero-fire.jpg');
+  background-position: center 42%;
+  background-color: #050b08;
+}
+
+.fs-hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 260px;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 25, 20, 0) 0%,
+    rgba(11, 25, 20, 0.55) 48%,
+    #0b1914 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.fs-hero__content {
+  max-width: 1020px;
+}
+
+.fs-hero h1 {
+  font-size: clamp(54px, 6.2vw, 94px);
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  text-shadow: 0 10px 50px rgba(0, 0, 0, 0.45);
+}
+
+.fs-hero__content > p.fs-hero__lead {
+  max-width: none;
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  color: #dde6d8;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+.fs-hero__content > p.fs-hero__sub {
+  max-width: 680px;
+  margin: 16px auto 26px;
+  font-size: clamp(13px, 1.25vw, 16px);
+  line-height: 1.6;
+  color: #e3eade;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+}
+
+.fs-hero__actions {
+  align-items: center;
+  gap: 22px;
+}
+
+.fs-hero__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 2px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #e6ede1;
+  border-bottom: 1px solid rgba(233, 237, 227, 0.35);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.fs-hero__more:hover {
+  color: var(--fs-ember);
+  border-color: var(--fs-ember);
+}
+
+.fs-hero__meta {
+  margin-top: 18px;
+}
+
+.fs-hero__status-row:first-of-type {
+  border-top: 0;
+}
+
+.fs-hero__status-row span {
+  color: #b6c2b6;
+}
+
+#sebaran,
+#fenomena,
+#cegah {
+  scroll-margin-top: 88px;
+}
+
+/* ---------- Poster section heads ---------- */
+
+.fs-infographic-head {
+  max-width: 780px;
+  margin-bottom: 30px;
+}
+
+.fs-infographic-head h2 {
+  margin: 8px 0 10px;
+  font-family: 'Bebas Neue', Impact, sans-serif;
+  font-size: clamp(46px, 5vw, 68px);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: var(--fs-mist);
+}
+
+.fs-infographic-head p {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--fs-muted);
+}
+
+/* ---------- Sebaran / map ---------- */
+
+.fs-sebaran,
+.fs-fenomena,
+.fs-cegah {
+  position: relative;
+}
+
+.fs-sebaran::before,
+.fs-fenomena::before,
+.fs-cegah::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(233, 237, 227, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(233, 237, 227, 0.028) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 78%);
+  pointer-events: none;
+}
+
+.fs-sebaran {
+  padding: 78px 0 82px;
+  background:
+    radial-gradient(720px 340px at 92% -8%, rgba(255, 135, 61, 0.08), transparent 70%),
+    #0b1914;
+  border-top: 1px solid var(--fs-line-soft);
+}
+
+.fs-sebaran__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 26px;
+}
+
+.fs-sebaran__head .fs-infographic-head {
+  margin-bottom: 0;
+}
+
+.fs-sebaran__head .fs-btn {
+  flex: none;
+  margin-bottom: 4px;
+}
+
+.fs-sebaran__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.72fr) minmax(300px, 0.78fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.fs-sebaran__map {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #07130e;
+  border: 1px solid rgba(233, 237, 227, 0.18);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.fs-sebaran__maphead {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--fs-line);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fs-muted);
+}
+
+.fs-sebaran__maphead b {
+  font-weight: 500;
+  color: var(--fs-sage);
+}
+
+.fs-sebaran__canvas {
+  position: relative;
+  height: 470px;
+  background: #07130e;
+}
+
+.fs-sebaran__canvas .psn-map-wrapper,
+.fs-sebaran__canvas .psn-map-canvas {
+  height: 100%;
+}
+
+.fs-sebaran__canvas .leaflet-container {
+  background: #07130e;
+}
+
+.fs-sebaran__mapfoot {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 16px;
+  border-top: 1px solid var(--fs-line);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: #7f8f83;
+}
+
+.fs-sebaran__mapfoot a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--fs-ember);
+}
+
+.fs-sebaran__side {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 22px 22px 20px;
+  background:
+    radial-gradient(320px 220px at 100% 0%, rgba(255, 135, 61, 0.1), transparent 70%),
+    rgba(18, 48, 37, 0.32);
+  border: 1px solid var(--fs-line);
+  border-top: 2px solid rgba(255, 135, 61, 0.55);
+  border-radius: 6px;
+}
+
+.fs-sebaran__side-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8d9b8e;
+}
+
+.fs-sebaran__ranks {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.fs-sebaran__rank-top {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin-bottom: 7px;
+}
+
+.fs-sebaran__rank-top span {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: var(--fs-ember);
+}
+
+.fs-sebaran__rank-top b {
+  flex: 1;
+  min-width: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--fs-mist);
+}
+
+.fs-sebaran__rank-top em {
+  font-family: 'Bebas Neue', Impact, sans-serif;
+  font-style: normal;
+  font-size: 26px;
+  line-height: 0.8;
+  color: #fff;
+}
+
+.fs-sebaran__bar {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(233, 237, 227, 0.12);
+  overflow: hidden;
+}
+
+.fs-sebaran__bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgba(255, 135, 61, 0.55), var(--fs-ember));
+}
+
+.fs-sebaran__total {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--fs-line);
+}
+
+.fs-sebaran__total span {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8d9b8e;
+  margin-bottom: 4px;
+}
+
+.fs-sebaran__total strong {
+  display: block;
+  font-family: 'Bebas Neue', Impact, sans-serif;
+  font-size: 54px;
+  font-weight: 400;
+  line-height: 0.86;
+  color: #fff;
+}
+
+.fs-sebaran__total small {
+  display: block;
+  margin-top: 6px;
+  font-size: 10px;
+  color: #8d9b8e;
+}
+
+.fs-sebaran__note {
+  margin: 16px 0 0;
+  font-size: 10px;
+  line-height: 1.55;
+  color: #718176;
+}
+
+.fs-sebaran__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--fs-line);
+}
+
+.fs-sebaran__legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  color: #9fae9f;
+}
+
+.fs-sebaran__legend i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: block;
+}
+
+.fs-sebaran__legend .is-hotspot {
+  background: var(--fs-ember);
+  box-shadow: 0 0 0 3px rgba(255, 135, 61, 0.16);
+}
+
+.fs-sebaran__legend .is-air {
+  background: #5aa9e6;
+  box-shadow: 0 0 0 3px rgba(90, 169, 230, 0.16);
+}
+
+.fs-sebaran__legend .is-volcano {
+  background: #58c48a;
+  box-shadow: 0 0 0 3px rgba(88, 196, 138, 0.16);
+}
+
+.fs-footer__col a {
+  color: var(--fs-muted);
+  transition: color 140ms ease;
+}
+
+.fs-sebaran__empty {
+  margin: 18px 0 0;
+  font-size: 12px;
+  color: var(--fs-muted);
+}
+
+/* ---------- Fenomena ---------- */
+
+.fs-fenomena {
+  padding: 76px 0 80px;
+  background:
+    radial-gradient(720px 340px at 8% -8%, rgba(255, 135, 61, 0.06), transparent 70%),
+    #07130e;
+  border-top: 1px solid var(--fs-line-soft);
+}
+
+.fs-fenomena__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.fs-fenomena__card {
+  position: relative;
+  background: rgba(18, 48, 37, 0.3);
+  border: 1px solid var(--fs-line);
+  border-top: 2px solid rgba(255, 135, 61, 0.55);
+  border-radius: 5px;
+  padding: 22px 22px 24px;
+}
+
+.fs-fenomena__icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  background: rgba(255, 135, 61, 0.1);
+  color: var(--fs-ember);
+  margin-bottom: 16px;
+}
+
+.fs-fenomena__label {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: #8d9b8e;
+  margin-bottom: 6px;
+}
+
+.fs-fenomena__card h3 {
+  margin: 0 0 8px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  color: var(--fs-mist);
+}
+
+.fs-fenomena__card p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--fs-muted);
+}
+
+/* ---------- Cegah ---------- */
+
+.fs-cegah {
+  padding: 70px 0 92px;
+  background:
+    radial-gradient(720px 340px at 92% 108%, rgba(255, 135, 61, 0.07), transparent 70%),
+    #0b1914;
+  border-top: 1px solid var(--fs-line-soft);
+}
+
+.fs-cegah__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.fs-cegah__grid > div {
+  border-top: 1px solid var(--fs-line);
+  padding-top: 16px;
+}
+
+.fs-cegah__grid b {
+  display: block;
+  font-family: 'Bebas Neue', Impact, sans-serif;
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: 0.03em;
+  color: var(--fs-ember);
+}
+
+.fs-cegah__grid h3 {
+  margin: 10px 0 6px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  color: var(--fs-mist);
+}
+
+.fs-cegah__grid p {
+  margin: 0 0 12px;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--fs-muted);
+}
+
+.fs-cegah__grid a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--fs-ember);
+}
+
+@media (max-width: 1100px) {
+  .fs-sebaran__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fs-sebaran__canvas {
+    height: 420px;
+  }
+
+  .fs-sebaran__side {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    align-items: start;
+  }
+
+  .fs-sebaran__side-label {
+    grid-column: 1 / -1;
+  }
+
+  .fs-sebaran__ranks {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 0;
+  }
+
+  .fs-sebaran__legend {
+    grid-column: 1 / -1;
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .fs-sebaran__total {
+    grid-column: span 2;
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .fs-sebaran__note {
+    margin: 0;
+    align-self: end;
+  }
+}
+
+@media (max-width: 900px) {
+  .fs-hero {
+    min-height: 88vh;
+    padding: 140px 26px 120px;
+  }
+
+  .fs-sebaran__head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .fs-fenomena__grid,
+  .fs-cegah__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fs-cegah__grid {
+    gap: 26px;
+  }
+}
+
+@media (max-width: 640px) {
+  .fs-hero {
+    padding: 112px 20px 64px;
+  }
+
+  .fs-hero h1 {
+    font-size: clamp(32px, 10vw, 42px);
+  }
+
+  .fs-hero__more {
+    justify-content: center;
+    border-bottom: 0;
+  }
+
+  .fs-sebaran,
+  .fs-fenomena,
+  .fs-cegah {
+    padding-top: 54px;
+    padding-bottom: 58px;
+  }
+
+  .fs-sebaran__canvas {
+    height: 320px;
+  }
+
+  .fs-sebaran__side {
+    display: flex;
+  }
+
+  .fs-sebaran__ranks {
+    display: flex;
+  }
+
+  .fs-sebaran__total {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--fs-line);
+  }
+}

@@ -3,6 +3,7 @@ import { CONFIG } from '../config/constants';
 export class HotspotService {
   constructor() {
     this.mapKey = localStorage.getItem('nasa_firms_map_key') || CONFIG.DEFAULT_FIRMS_MAP_KEY;
+    this.isDemo = true;
     this.hotspots = this.generateIndonesiaHotspotDataset();
     this.filteredHotspots = [...this.hotspots];
     this.activeFilters = {
@@ -32,6 +33,7 @@ export class HotspotService {
         const liveData = await this.fetchLiveFirms(this.mapKey, 'VIIRS_SNPP_NRT', 2);
         if (liveData && liveData.length > 50) {
           this.hotspots = liveData;
+          this.isDemo = false;
           this.applyFilters();
           return this.filteredHotspots;
         }
@@ -43,6 +45,7 @@ export class HotspotService {
     if (!this.hotspots || this.hotspots.length === 0) {
       this.hotspots = this.generateIndonesiaHotspotDataset();
     }
+    this.isDemo = true;
     this.applyFilters();
     return this.filteredHotspots;
   }
@@ -165,30 +168,37 @@ export class HotspotService {
     let idCounter = 1;
     const now = new Date();
 
+    // Deterministic pseudo-random generator so demo data does not change on reload.
+    let seed = 20261128;
+    const rand = () => {
+      seed = (seed * 1664525 + 1013904223) % 4294967296;
+      return seed / 4294967296;
+    };
+
     clusters.forEach(c => {
       for (let i = 0; i < c.count; i++) {
-        const lat = Number((c.baseLat + (Math.random() - 0.5) * c.spread).toFixed(4));
-        const lon = Number((c.baseLon + (Math.random() - 0.5) * c.spread).toFixed(4));
+        const lat = Number((c.baseLat + (rand() - 0.5) * c.spread).toFixed(4));
+        const lon = Number((c.baseLon + (rand() - 0.5) * c.spread).toFixed(4));
 
-        const randTime = Math.random();
+        const randTime = rand();
         let daysAgo = 0;
         if (randTime < 0.6) daysAgo = 0;
         else if (randTime < 0.85) daysAgo = 1;
         else daysAgo = 2;
 
         const date = new Date(now.getTime() - daysAgo * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
-        const hour = String(Math.floor(Math.random() * 24)).padStart(2, '0');
-        const min = String(Math.floor(Math.random() * 60)).padStart(2, '0');
+        const hour = String(Math.floor(rand() * 24)).padStart(2, '0');
+        const min = String(Math.floor(rand() * 60)).padStart(2, '0');
 
-        const isViirs = Math.random() > 0.3;
-        const frp = Math.random() < 0.75 ? Number((Math.random() * 45 + 10).toFixed(1)) : Number((Math.random() * 95 + 50).toFixed(1));
+        const isViirs = rand() > 0.3;
+        const frp = rand() < 0.75 ? Number((rand() * 45 + 10).toFixed(1)) : Number((rand() * 95 + 50).toFixed(1));
 
         allPoints.push({
           id: `firms_${idCounter++}`,
           lat,
           lon,
           frp,
-          brightness: Number((318 + frp * 0.7 + Math.random() * 15).toFixed(1)),
+          brightness: Number((318 + frp * 0.7 + rand() * 15).toFixed(1)),
           confidence: isViirs ? 'nominal' : 'high',
           acqDate: date,
           acqTime: `${hour}:${min}`,

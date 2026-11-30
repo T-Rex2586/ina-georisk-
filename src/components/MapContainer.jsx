@@ -17,7 +17,11 @@ export default function MapContainer({
   flyToCoord = null,
   onSelectItem = () => {},
   onCursorMove = () => {},
-  windService = null
+  windService = null,
+  fitIndonesia = false,
+  mapPaddingLeft = 0,
+  enableThermal = false,
+  externalDetail = false
 }) {
   const mapRef = useRef(null);
   const mapInstanceRef = useRef(null);
@@ -29,6 +33,7 @@ export default function MapContainer({
 
   const baseLayersRef = useRef({});
   const layerGroupsRef = useRef({
+    hotspots: null,
     volcanoes: null,
     ashPlumes: null,
     airQuality: null,
@@ -45,7 +50,7 @@ export default function MapContainer({
     const defaultCfg = CONFIG.MAP_DEFAULT;
     const map = L.map(mapRef.current, {
       center: [-2.8, 118.0],
-      zoom: 5.2,
+      zoom: 5.7,
       minZoom: 4,
       maxZoom: 18,
       zoomControl: false
@@ -59,10 +64,9 @@ export default function MapContainer({
       maxZoom: 19
     });
 
-    const darkTile = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; CARTO Dark Matter',
-      subdomains: 'abcd',
-      maxZoom: 19
+    const darkTile = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+      attribution: '&copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors',
+      maxZoom: 16
     });
 
     const topoTile = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
@@ -78,6 +82,7 @@ export default function MapContainer({
     };
 
     // Layer Groups
+    layerGroupsRef.current.hotspots = L.layerGroup().addTo(map);
     layerGroupsRef.current.volcanoes = L.layerGroup().addTo(map);
     layerGroupsRef.current.ashPlumes = L.layerGroup().addTo(map);
     layerGroupsRef.current.airQuality = L.layerGroup().addTo(map);
@@ -91,6 +96,16 @@ export default function MapContainer({
       [12.0, 145.0]
     ]);
 
+    // Pastikan seluruh Indonesia masuk area peta yang terlihat.
+    if (fitIndonesia || window.innerWidth < 900) {
+      const wide = window.innerWidth >= 900;
+      const leftPadding = wide ? mapPaddingLeft : 0;
+      map.fitBounds([[-11, 95], [6, 141]], {
+        paddingTopLeft: [leftPadding + 24, 24],
+        paddingBottomRight: [24, 24]
+      });
+    }
+
     // Live Cursor Tracker
     map.on('mousemove', (e) => {
       onCursorMove({ lat: e.latlng.lat, lon: e.latlng.lng });
@@ -99,7 +114,7 @@ export default function MapContainer({
     mapInstanceRef.current = map;
 
     // Inisialisasi Thermal Canvas Engine
-    if (thermalCanvasRef.current) {
+    if (thermalCanvasRef.current && enableThermal) {
       thermalEngineRef.current = new ThermalHeatEngine(thermalCanvasRef.current, map);
       map.on('move', () => thermalEngineRef.current && thermalEngineRef.current.resize());
       map.on('zoom', () => thermalEngineRef.current && thermalEngineRef.current.resize());
@@ -155,9 +170,35 @@ export default function MapContainer({
 
   // 3. Update Hotspot Thermal Blooms
   useEffect(() => {
-    if (!thermalEngineRef.current) return;
+    if (!enableThermal || !thermalEngineRef.current) return;
     thermalEngineRef.current.setVisible(Boolean(layers.hotspots));
     thermalEngineRef.current.setHotspots(hotspots);
+  }, [hotspots, layers.hotspots, enableThermal]);
+
+  // 3b. Hotspot points (crisp markers on top of the thermal glow)
+  useEffect(() => {
+    const group = layerGroupsRef.current.hotspots;
+    if (!group) return;
+    group.clearLayers();
+    if (!layers.hotspots) return;
+
+    hotspots.forEach(hotspot => {
+      if (!hotspot || hotspot.lat === undefined || hotspot.lon === undefined) return;
+      const high = hotspot.frp >= 50;
+      const marker = L.circleMarker([hotspot.lat, hotspot.lon], {
+        radius: high ? 4 : 2.6,
+        color: high ? '#ffd2a8' : '#ff873d',
+        weight: 0.8,
+        opacity: 0.9,
+        fillColor: high ? '#ff5a36' : '#ff873d',
+        fillOpacity: 0.72
+      });
+      marker.bindTooltip(
+        `FRP ${hotspot.frp} MW · ${hotspot.sensor || 'VIIRS'}${hotspot.province ? ` · ${hotspot.province}` : ''}`,
+        { sticky: true }
+      );
+      group.addLayer(marker);
+    });
   }, [hotspots, layers.hotspots]);
 
   // 4. Toggle Wind Particles Engine
@@ -224,6 +265,7 @@ export default function MapContainer({
           </div>
         </div>
       `, { className: 'dark-leaflet-popup' });
+      if (externalDetail) marker.unbindPopup();
 
       marker.on('click', () => onSelectItem('volcano', v));
       vGroup.addLayer(marker);
@@ -285,6 +327,7 @@ export default function MapContainer({
           </div>
         </div>
       `, { className: 'dark-leaflet-popup' });
+      if (externalDetail) marker.unbindPopup();
 
       marker.on('click', () => onSelectItem('airQuality', st));
       aqiGroup.addLayer(marker);
@@ -395,6 +438,7 @@ export default function MapContainer({
           </div>
         </div>
       `, { className: 'dark-leaflet-popup' });
+      if (externalDetail) marker.unbindPopup();
 
       marker.on('click', () => onSelectItem('weather', st));
       weatherGroup.addLayer(marker);
