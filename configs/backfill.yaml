@@ -1,0 +1,125 @@
+# Konfigurasi backfill histori ke bronze (Azure Synapse/ADLS).
+#
+# Grain: 38 provinsi (satu titik ibu kota per provinsi).
+# `name` diisi NAMA PROVINSI, bukan nama ibu kota, supaya kolom `location`
+# di gold konsisten dengan semantik provinsi.
+#
+# Sensor FIRMS dikunci ke keluarga MODIS agar produk tidak berganti di tengah
+# seri 2023-2026: MODIS_SP (s.d. 2026-08-31) lalu MODIS_NRT (2026-09-01 dst).
+
+slot: "2023/01/01/0000"
+start: "2023-01-01"
+end: "2026-11-30"
+timezone: "UTC"
+
+# Slot besar tidak menduplikasi folder history/ (notebook hanya baca latest_*).
+history_copy: false
+
+# Eksekusi disarankan per batch, bukan sekaligus.
+batches:
+  "2026":
+    start: "2026-01-01"
+    end: "2026-11-30"
+    slot: "2026/01/01/0000"
+  "2025":
+    start: "2025-01-01"
+    end: "2025-12-31"
+    slot: "2025/01/01/0000"
+  "2024":
+    start: "2024-01-01"
+    end: "2024-12-31"
+    slot: "2024/01/01/0000"
+  "2023":
+    start: "2023-01-01"
+    end: "2023-12-31"
+    slot: "2023/01/01/0000"
+
+# Nama file & kolom mengikuti layout bronze yang berjalan sekarang.
+sources:
+  air_quality:
+    file: "latest_air_quality.csv"
+    history_prefix: "air_quality"
+  weather:
+    file: "latest_weather.csv"
+    history_prefix: "weather"
+  firms:
+    file: "latest_hotspots.csv"
+    history_prefix: "hotspots"
+  mcd_burned_scar:
+    file: "latest_burned_scar.csv"
+    history_prefix: "burned_scar"
+
+firms:
+  # Hanya MODIS. Jangan tambahkan VIIRS di sini tanpa mengganti seluruh seri
+  # 2023-2026, karena deteksi VIIRS jauh lebih padat daripada MODIS.
+  sensors:
+    - MODIS_SP
+    - MODIS_NRT
+  bbox: "94.5,-11.1,141.1,6.1"
+  window_days: 5
+
+openmeteo:
+  air_quality_url: "https://air-quality-api.open-meteo.com/v1/air-quality"
+  weather_archive_url: "https://archive-api.open-meteo.com/v1/archive"
+  weather_forecast_url: "https://api.open-meteo.com/v1/forecast"
+  air_quality_variables:
+    - pm10
+    - pm2_5
+    - carbon_monoxide
+    - nitrogen_dioxide
+    - sulphur_dioxide
+    - ozone
+    - us_aqi
+  weather_variables:
+    - temperature_2m
+    - relative_humidity_2m
+    - precipitation
+    - wind_speed_10m
+    - wind_direction_10m
+    - surface_pressure
+  chunk: "month"
+
+burned_scar:
+  stac_url: "https://planetarycomputer.microsoft.com/api/stac/v1/search"
+  collection: "modis-64A1-061"
+  bbox: "94.5,-11.1,141.1,6.1"
+
+cities:
+  - { name: Aceh, province: Aceh, capital: Banda Aceh, lat: 5.55, lon: 95.32 }
+  - { name: Sumatera Utara, province: Sumatera Utara, capital: Medan, lat: 3.59, lon: 98.67 }
+  - { name: Sumatera Barat, province: Sumatera Barat, capital: Padang, lat: -0.95, lon: 100.35 }
+  - { name: Riau, province: Riau, capital: Pekanbaru, lat: 0.51, lon: 101.45 }
+  - { name: Kepulauan Riau, province: Kepulauan Riau, capital: Tanjung Pinang, lat: 0.92, lon: 104.45 }
+  - { name: Jambi, province: Jambi, capital: Jambi, lat: -1.61, lon: 103.61 }
+  - { name: Sumatera Selatan, province: Sumatera Selatan, capital: Palembang, lat: -2.99, lon: 104.76 }
+  - { name: Bengkulu, province: Bengkulu, capital: Bengkulu, lat: -3.80, lon: 102.26 }
+  - { name: Lampung, province: Lampung, capital: Bandar Lampung, lat: -5.43, lon: 105.26 }
+  - { name: Kepulauan Bangka Belitung, province: Kepulauan Bangka Belitung, capital: Pangkal Pinang, lat: -2.13, lon: 106.11 }
+  - { name: DKI Jakarta, province: DKI Jakarta, capital: Jakarta, lat: -6.21, lon: 106.85 }
+  - { name: Banten, province: Banten, capital: Serang, lat: -6.12, lon: 106.15 }
+  - { name: Jawa Barat, province: Jawa Barat, capital: Bandung, lat: -6.91, lon: 107.61 }
+  - { name: Jawa Tengah, province: Jawa Tengah, capital: Semarang, lat: -6.97, lon: 110.42 }
+  - { name: DI Yogyakarta, province: DI Yogyakarta, capital: Yogyakarta, lat: -7.80, lon: 110.37 }
+  - { name: Jawa Timur, province: Jawa Timur, capital: Surabaya, lat: -7.25, lon: 112.75 }
+  - { name: Bali, province: Bali, capital: Denpasar, lat: -8.65, lon: 115.22 }
+  - { name: Nusa Tenggara Barat, province: Nusa Tenggara Barat, capital: Mataram, lat: -8.58, lon: 116.10 }
+  - { name: Nusa Tenggara Timur, province: Nusa Tenggara Timur, capital: Kupang, lat: -10.17, lon: 123.61 }
+  - { name: Kalimantan Barat, province: Kalimantan Barat, capital: Pontianak, lat: -0.02, lon: 109.34 }
+  - { name: Kalimantan Tengah, province: Kalimantan Tengah, capital: Palangka Raya, lat: -2.21, lon: 113.92 }
+  - { name: Kalimantan Selatan, province: Kalimantan Selatan, capital: Banjarbaru, lat: -3.44, lon: 114.83 }
+  - { name: Kalimantan Timur, province: Kalimantan Timur, capital: Samarinda, lat: -0.50, lon: 117.15 }
+  - { name: Kalimantan Utara, province: Kalimantan Utara, capital: Tanjung Selor, lat: 2.84, lon: 117.37 }
+  - { name: Sulawesi Utara, province: Sulawesi Utara, capital: Manado, lat: 1.49, lon: 124.85 }
+  - { name: Gorontalo, province: Gorontalo, capital: Gorontalo, lat: 0.54, lon: 123.06 }
+  - { name: Sulawesi Tengah, province: Sulawesi Tengah, capital: Palu, lat: -0.89, lon: 119.87 }
+  - { name: Sulawesi Barat, province: Sulawesi Barat, capital: Mamuju, lat: -2.67, lon: 118.89 }
+  - { name: Sulawesi Selatan, province: Sulawesi Selatan, capital: Makassar, lat: -5.14, lon: 119.41 }
+  - { name: Sulawesi Tenggara, province: Sulawesi Tenggara, capital: Kendari, lat: -3.99, lon: 122.51 }
+  - { name: Maluku, province: Maluku, capital: Ambon, lat: -3.70, lon: 128.18 }
+  - { name: Maluku Utara, province: Maluku Utara, capital: Sofifi, lat: 0.73, lon: 127.56 }
+  - { name: Papua, province: Papua, capital: Jayapura, lat: -2.53, lon: 140.72 }
+  - { name: Papua Barat, province: Papua Barat, capital: Manokwari, lat: -0.86, lon: 134.06 }
+  - { name: Papua Barat Daya, province: Papua Barat Daya, capital: Sorong, lat: -0.88, lon: 131.25 }
+  - { name: Papua Tengah, province: Papua Tengah, capital: Nabire, lat: -3.36, lon: 135.50 }
+  - { name: Papua Pegunungan, province: Papua Pegunungan, capital: Wamena, lat: -4.10, lon: 138.95 }
+  - { name: Papua Selatan, province: Papua Selatan, capital: Merauke, lat: -8.49, lon: 140.40 }

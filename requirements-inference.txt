@@ -1,0 +1,7 @@
+# Minimal untuk container scoring. Jangan tambahkan mlflow/azure-ai-ml di sini.
+# Versi harus konsisten dengan requirements.txt saat model dilatih.
+pandas>=2.2,<3
+numpy>=1.26,<3
+scikit-learn>=1.5,<2
+lightgbm>=4.3,<5
+pyarrow>=15,<22

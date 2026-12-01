@@ -1,0 +1,24 @@
+# Runtime inti. Dipakai di lokal DAN di environment Azure (training + inference).
+# Autentikasi memakai identitas Azure (DefaultAzureCredential), tanpa key/SAS.
+
+# Data & eksperimen
+pandas>=2.2,<3
+numpy>=1.26,<3
+pyarrow>=15,<22
+scikit-learn>=1.5,<2
+lightgbm>=4.3,<5
+mlflow>=2.16,<4
+
+# Azure ML (SDK v2) & storage
+azure-ai-ml>=1.24,<2
+azure-identity>=1.19,<2
+azure-storage-blob>=12.23,<13
+azure-mgmt-resource>=23,<24
+
+# Konfigurasi & utilitas
+pydantic-settings>=2.4,<3
+python-dotenv>=1.0,<2
+pyyaml>=6,<7
+requests>=2.32,<3
+tenacity>=9,<10
+tqdm>=4.66,<5
