@@ -34,7 +34,7 @@ function downloadCsv(filename, rows) {
 }
 
 export default function DataPage({ embedded = false }) {
-  const { hotspots, airQuality, loading, lastUpdated } = useEnvironment();
+  const { hotspots, airQuality, loading, isDemo, isAzure, lastUpdated } = useEnvironment();
   const [tab, setTab] = useState('hotspots');
   const [query, setQuery] = useState('');
   const [island, setIsland] = useState('all');
@@ -166,22 +166,29 @@ export default function DataPage({ embedded = false }) {
           <div>
             <span className="fs-eyebrow">DATA LINGKUNGAN</span>
             <h1>Data yang bisa diperiksa.</h1>
-            <p>Tabel titik panas dan kualitas udara dari sumber yang terhubung.</p>
+            <p>
+              Tabel titik panas dan kualitas udara dari sumber yang terhubung.
+              Data dibaca langsung dari Azure Gold; tidak ada data cadangan.
+            </p>
           </div>
           <div className="fs-page-head__meta">
+            <span className={`fs-data-tag ${isAzure ? 'is-live' : 'is-demo'}`}>
+              {isAzure ? 'Azure Gold' : 'Azure belum tersedia'}
+            </span>
             <span>Diperbarui {formatTimestamp(lastUpdated)}</span>
           </div>
         </header>
 
         <div className="fs-data-summary">
           <div className="fs-data-summary__stats">
-            <div><span>Total hotspot</span><strong>{formatNumber(hotspots.length)}</strong><small>titik panas</small></div>
+            <div><span>Total hotspot</span><strong>{formatNumber(hotspots.length)}</strong><small>{isAzure ? 'azure' : 'tidak tersedia'}</small></div>
             <div><span>FRP ≥ 50 MW</span><strong>{formatNumber(hotspots.filter(h => h.frp >= 50).length)}</strong><small>titik panas tinggi</small></div>
-            <div><span>Stasiun udara</span><strong>{formatNumber(airQuality.length)}</strong><small>Open-Meteo</small></div>
+            <div><span>Provinsi AQI</span><strong>{formatNumber(airQuality.length)}</strong><small>Azure Gold</small></div>
           </div>
           <div className="fs-data-summary__chart">
             <div className="fs-data-summary__chart-head">
               <span>Titik panas per pulau</span>
+              <small>{isAzure ? 'azure gold' : 'tidak tersedia'}</small>
             </div>
             {islandSummary.length === 0 ? (
               <p className="fs-data-bars-empty">Belum ada data pulau.</p>
@@ -294,7 +301,7 @@ export default function DataPage({ embedded = false }) {
                     <td>{station.category}</td>
                     <td>{station.pollutants.pm2_5.value} µg/m³</td>
                     <td>{station.pollutants.pm10.value} µg/m³</td>
-                    <td>{String(station.source).includes('Fallback') ? 'Cadangan' : 'Live'}</td>
+                    <td>{station.source || 'Azure Gold'}</td>
                   </tr>
                 ))}
               </tbody>
@@ -327,7 +334,7 @@ export default function DataPage({ embedded = false }) {
         </div>
 
         <p className="fs-data-note">
-          Catatan: data hotspot dapat berasal dari data cadangan bila NASA FIRMS tidak merespons.
+              Catatan: data hotspot dibaca dari Azure Gold (dashboard_fire_hotspots).
           Data wilayah administratif memakai dataset 2012.
         </p>
       </div>

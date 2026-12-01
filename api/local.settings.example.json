@@ -2,7 +2,9 @@
   "IsEncrypted": false,
   "Values": {
     "FUNCTIONS_WORKER_RUNTIME": "node",
-    "AzureWebJobsStorage": "",
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "GOLD_CONTAINER_SAS_URL": "https://georisk.blob.core.windows.net/gold?<SAS_READ_ONLY>",
+    "CACHE_TTL_SECONDS": "600",
     "SYNAPSE_SERVER": "synapse-georisk-ondemand.sql.azuresynapse.net",
     "SYNAPSE_DATABASE": "tcba_dashboard",
     "SYNAPSE_AUTH": "sql",

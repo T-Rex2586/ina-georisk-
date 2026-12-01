@@ -1,0 +1,63 @@
+/* Centered pill navigation, no logo */
+
+.fs-nav--pills .fs-nav__inner {
+  justify-content: center;
+}
+
+.fs-nav--pills .fs-nav__links {
+  margin: 0 auto;
+  padding: 4px;
+  gap: 2px;
+  border: 1px solid rgba(233, 237, 227, 0.16);
+  border-radius: 999px;
+  background: rgba(9, 29, 20, 0.58);
+  backdrop-filter: blur(12px);
+}
+
+.fs-nav--pills .fs-nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fs-muted);
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.fs-nav--pills .fs-nav__link:hover {
+  color: var(--fs-mist);
+  background: rgba(233, 237, 227, 0.07);
+}
+
+.fs-nav--pills .fs-nav__link.is-active {
+  background: var(--fs-ember);
+  color: #24160a;
+  font-weight: 800;
+}
+
+.fs-nav--pills .fs-nav__link.is-active::after {
+  display: none;
+}
+
+.fs-nav--pills .fs-nav__link svg {
+  color: inherit;
+}
+
+.fs-nav--pills .fs-nav__actions {
+  position: absolute;
+  right: 24px;
+}
+
+@media (max-width: 900px) {
+  .fs-nav--pills .fs-nav__inner {
+    justify-content: flex-end;
+  }
+
+  .fs-nav--pills .fs-nav__actions {
+    position: static;
+    margin-left: 0;
+  }
+}

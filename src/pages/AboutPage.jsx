@@ -52,16 +52,18 @@ export default function AboutPage() {
             <span className="fs-icon-box"><Layers size={20} /></span>
             <h2>Data & teknologi</h2>
             <p>
-              React, Vite, Leaflet, dan Chart.js di sisi antarmuka. Data berasal dari NASA FIRMS,
-              Open-Meteo Air Quality, Open-Meteo Weather, dan basis data status gunung api PVMBG.
+              React, Vite, Leaflet, dan Chart.js di sisi antarmuka. Data monitoring dibaca dari
+              Azure Gold (ADLS Gen2) melalui Azure Functions — diolah dari NASA FIRMS,
+              Open-Meteo, dan MAGMA/PVMBG.
             </p>
           </article>
           <article>
             <span className="fs-icon-box"><Code2 size={20} /></span>
             <h2>Batasan saat ini</h2>
             <p>
-              Belum ada backend sendiri, database, model prediksi, atau endpoint inference.
-              Beberapa data menggunakan data cadangan dan selalu diberi label.
+              Gunung, cuaca, AQI, dan hotspot mengikuti data Azure Gold (strict, tanpa data
+              cadangan). Prakiraan 7 hari tidak tersedia di Gold. Model prediksi ML belum memiliki
+              endpoint inference.
             </p>
           </article>
         </section>
@@ -72,9 +74,10 @@ export default function AboutPage() {
             <h2>Apa yang benar-benar terhubung.</h2>
           </div>
           <div className="fs-about-sources">
+            <div><Database size={18} /><h3>Azure Gold</h3><p>Sumber data monitoring utama (read-only) melalui Azure Functions.</p></div>
             <div><Database size={18} /><h3>NASA FIRMS</h3><p>Titik panas dan Fire Radiative Power dari satelit MODIS/VIIRS.</p></div>
             <div><Database size={18} /><h3>Open-Meteo</h3><p>Kualitas udara (AQI, PM2.5, PM10) serta cuaca dan angin.</p></div>
-            <div><Database size={18} /><h3>PVMBG</h3><p>Status aktivitas gunung api dan informasi vulkanik.</p></div>
+            <div><Database size={18} /><h3>MAGMA / PVMBG</h3><p>Status aktivitas gunung api dan informasi vulkanik.</p></div>
           </div>
           <p className="fs-data-note">
             BMKG belum terintegrasi. Data wilayah administratif memakai dataset 2012.
@@ -115,12 +118,12 @@ export default function AboutPage() {
             <div><span>Nama</span><b>FireSense</b></div>
             <div><span>Fokus</span><b>Pemantauan lingkungan & risiko karhutla</b></div>
             <div><span>Status</span><b>Prototipe / pengembangan</b></div>
-            <div><span>Data</span><b>Sumber publik + cadangan</b></div>
+            <div><span>Data</span><b>Azure Gold (read-only)</b></div>
           </div>
           <div className="fs-about-links">
             <Link to="/peta">Peta risiko <ArrowRight size={13} /></Link>
-            <Link to="/data">Data lingkungan <ArrowRight size={13} /></Link>
-            <Link to="/prediksi">Status prediksi <ArrowRight size={13} /></Link>
+            <Link to="/risiko">Risiko wilayah <ArrowRight size={13} /></Link>
+            <Link to="/wilayah">Data wilayah <ArrowRight size={13} /></Link>
           </div>
         </section>
 

@@ -1,5 +1,5 @@
-import sql from 'mssql';
-import { DefaultAzureCredential } from '@azure/identity';
+const sql = require('mssql');
+const { DefaultAzureCredential } = require('@azure/identity');
 
 function required(name) {
   const value = process.env[name];
@@ -76,7 +76,7 @@ function isTransient(error) {
   );
 }
 
-export async function query(text, params = {}, options = {}) {
+async function query(text, params = {}, options = {}) {
   const retries = options.retries ?? 2;
   let attempt = 0;
 
@@ -100,7 +100,9 @@ export async function query(text, params = {}, options = {}) {
   }
 }
 
-export async function healthCheck() {
+async function healthCheck() {
   const rows = await query('SELECT 1 AS ok');
   return rows[0]?.ok === 1;
 }
+
+module.exports = { query, healthCheck };

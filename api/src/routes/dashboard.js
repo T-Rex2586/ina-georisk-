@@ -1,6 +1,6 @@
-﻿import { app } from '@azure/functions';
-import { query } from '../db.js';
-import { getQuery, ok, serverError, toDateString, toIsoString, toNumber } from '../http.js';
+﻿const { app } = require('@azure/functions');
+const { query } = require('../db.js');
+const { getQuery, ok, serverError, toDateString, toIsoString, toNumber } = require('../http.js');
 
 const CACHE_TTL_MS = 60_000;
 let cache = { at: 0, payload: null };

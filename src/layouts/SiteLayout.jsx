@@ -6,6 +6,7 @@ import Footer from '../components/Footer';
 export default function SiteLayout() {
   const { pathname, hash } = useLocation();
   const isMapPage = pathname === '/peta';
+  const hideFooter = isMapPage || pathname === '/';
 
   useEffect(() => {
     if (hash) {
@@ -24,7 +25,7 @@ export default function SiteLayout() {
       <main className="fs-main">
         <Outlet />
       </main>
-      {!isMapPage && <Footer />}
+      {!hideFooter && <Footer />}
     </div>
   );
 }

@@ -38,8 +38,21 @@ npm run dev
 
 ## Catatan data
 
-- NASA FIRMS: titik panas dan FRP.
-- Open-Meteo: kualitas udara, cuaca, dan angin.
-- PVMBG: status gunung api.
-- Data cadangan selalu diberi label “cadangan”.
-- Prediksi risiko belum terhubung.
+- Web **strict Azure Gold**: semua data monitoring (hotspot, AQI, cuaca/angin, gunung api, skor risiko provinsi) dibaca read-only dari ADLS Gen2 `georisk` melalui Azure Functions di folder `api/`.
+- Tidak ada fallback ke data lokal/Open-Meteo/FIRMS; bila Gold tidak tersedia, UI menampilkan “Azure belum tersedia”.
+- Cakupan cuaca/AQI mengikuti 38 provinsi yang di-ingest pipeline; gunung api memakai koordinat dari Gold.
+- Prakiraan cuaca 7 hari tidak tersedia (Gold hanya menyimpan observasi hingga ~24 jam ke depan).
+- Tabel Gold yang dipakai: `dashboard_air_quality_weather`, `dashboard_fire_hotspots`, `dashboard_volcano_status`, `analytics_daily_national_kpi`, `analytics_province_risk_scorecard`, `analytics_volcano_summary`, `analytics_spatial_hotspot_grid`, `ml_karhutla_features`.
+- Data wilayah administratif & basemap peta tetap referensi lokal/pihak ketiga, bukan dataset Gold.
+
+### Menjalankan API lokal
+
+```bash
+cd api
+npm install
+copy local.settings.example.json local.settings.json   # isi GOLD_CONTAINER_SAS_URL (SAS read-only container gold)
+npm run verify:gold
+func start
+```
+
+Frontend cukup `npm run dev`; Vite mem-proxy `/api` ke `http://localhost:7071`.

@@ -19,21 +19,22 @@ export default function Footer() {
             Platform pemantauan lingkungan dan risiko kebakaran hutan dan lahan Indonesia.
             Data disajikan apa adanya, termasuk saat data belum tersedia.
           </p>
-          <span className="fs-footer__badge">Sebagian data cadangan · integrasi bertahap</span>
+          <span className="fs-footer__badge">Data dari Azure Gold</span>
         </div>
 
         <div className="fs-footer__col">
           <h4>Jelajahi</h4>
           <Link to="/">Beranda</Link>
           <Link to="/peta">Peta risiko</Link>
-          <Link to="/data">Data lingkungan</Link>
+          <Link to="/risiko">Risiko wilayah</Link>
         </div>
 
         <div className="fs-footer__col">
           <h4>Sumber data</h4>
+          <span>Azure Gold (utama)</span>
           <span>NASA FIRMS</span>
           <span>Open-Meteo</span>
-          <span>PVMBG</span>
+          <span>MAGMA / PVMBG</span>
           <span>Data wilayah: BPS 2012</span>
         </div>
       </div>

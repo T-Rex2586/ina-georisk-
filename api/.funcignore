@@ -1,0 +1,11 @@
+local.settings.json
+local.settings.example.json
+node_modules
+scripts
+*.log
+.git
+.gitignore
+.vscode
+test
+tests
+*.md

@@ -1,6 +1,6 @@
-import { app } from '@azure/functions';
-import { healthCheck } from '../db.js';
-import { ok, serverError } from '../http.js';
+const { app } = require('@azure/functions');
+const { healthCheck } = require('../db.js');
+const { ok, serverError } = require('../http.js');
 
 app.http('health', {
   methods: ['GET'],

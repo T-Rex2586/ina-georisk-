@@ -1,6 +1,6 @@
-import { app } from '@azure/functions';
-import { query } from '../db.js';
-import { ok, serverError, toDateString, toNumber } from '../http.js';
+const { app } = require('@azure/functions');
+const { query } = require('../db.js');
+const { ok, serverError, toDateString, toNumber } = require('../http.js');
 
 app.http('meta', {
   methods: ['GET'],
