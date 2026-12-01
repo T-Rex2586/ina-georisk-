@@ -1,7 +1,8 @@
-import React, { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight, MapPin, Search, Mountain, Flame, Wind } from 'lucide-react';
 import { useEnvironment } from '../context/EnvironmentContext';
+import RiskScoreCard from '../components/RiskScoreCard';
 import regionService from '../services/regionService';
 
 function formatNumber(value) {
@@ -9,12 +10,24 @@ function formatNumber(value) {
 }
 
 export default function RegionsPage() {
-  const { hotspots, volcanoes, airQuality, isDemo, loading } = useEnvironment();
+  const { hotspots, volcanoes, airQuality, isDemo, isAzure, loading } = useEnvironment();
   const provinces = useMemo(() => regionService.getAllProvinces(), []);
+  const [searchParams] = useSearchParams();
   const [query, setQuery] = useState('');
-  const [selectedCode, setSelectedCode] = useState(
-    () => provinces.find(province => province.name === 'Kalimantan Tengah')?.code || provinces[0]?.code || null
-  );
+  const [selectedCode, setSelectedCode] = useState(() => {
+    const requested = searchParams.get('province');
+    if (requested && provinces.some(province => String(province.code) === String(requested))) {
+      return requested;
+    }
+    return provinces.find(province => province.name === 'Kalimantan Tengah')?.code || provinces[0]?.code || null;
+  });
+
+  useEffect(() => {
+    const requested = searchParams.get('province');
+    if (requested && provinces.some(province => String(province.code) === String(requested))) {
+      setSelectedCode(requested);
+    }
+  }, [searchParams, provinces]);
 
   const filteredProvinces = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -68,8 +81,8 @@ export default function RegionsPage() {
             </p>
           </div>
           <div className="fs-page-head__meta">
-            <span className={`fs-data-tag ${isDemo ? 'is-demo' : 'is-live'}`}>
-              {isDemo ? 'Sebagian cadangan' : 'Data live'}
+            <span className={`fs-data-tag ${isAzure ? 'is-live' : 'is-demo'}`}>
+              {isAzure ? 'Azure Gold' : 'Azure belum tersedia'}
             </span>
             <span>34 provinsi · dataset 2012</span>
           </div>
@@ -130,6 +143,11 @@ export default function RegionsPage() {
                   <div><Wind size={16} /><strong>{detail.stations}</strong><span>stasiun udara</span></div>
                   <div><MapPin size={16} /><strong>{detail.regencies.length}</strong><span>kabupaten/kota</span></div>
                 </div>
+
+                <RiskScoreCard
+                  provinceCode={selectedProvince.code}
+                  provinceName={selectedProvince.name}
+                />
 
                 <div className="fs-region-substats">
                   <div><span>Kecamatan</span><b>{formatNumber(detail.districts)}</b></div>

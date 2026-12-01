@@ -2,9 +2,20 @@ import React, { useEffect, useRef } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { CONFIG } from '../config/constants';
-import { calculateAshPlumePolygon } from '../data/volcanoes';
 import { WindParticleEngine } from './WindParticleCanvas';
 import { ThermalHeatEngine } from './ThermalCanvasOverlay';
+
+// Semua gunung api memakai bentuk yang sama (segitiga); hanya warna yang
+// membedakan status.
+const VOLCANO_TRIANGLE_SIZE = 15;
+
+function volcanoShapeSvg(color) {
+  const box = VOLCANO_TRIANGLE_SIZE + 8;
+  const center = box / 2;
+  const radius = VOLCANO_TRIANGLE_SIZE / 2;
+  const body = `<polygon points="${center},${center - radius} ${center + radius},${center + radius} ${center - radius},${center + radius}" fill="${color}" stroke="#08120d" stroke-width="2" stroke-linejoin="round"/>`;
+  return `<svg width="${box}" height="${box}" viewBox="0 0 ${box} ${box}">${body}</svg>`;
+}
 
 export default function MapContainer({
   volcanoes = [],
@@ -21,7 +32,9 @@ export default function MapContainer({
   fitIndonesia = false,
   mapPaddingLeft = 0,
   enableThermal = false,
-  externalDetail = false
+  externalDetail = false,
+  provinceGeoJSON = null,
+  onSelectProvince = () => {}
 }) {
   const mapRef = useRef(null);
   const mapInstanceRef = useRef(null);
@@ -32,10 +45,11 @@ export default function MapContainer({
   const thermalEngineRef = useRef(null);
 
   const baseLayersRef = useRef({});
+  const labelLayersRef = useRef({});
+  const provinceLayerRef = useRef(null);
   const layerGroupsRef = useRef({
     hotspots: null,
     volcanoes: null,
-    ashPlumes: null,
     airQuality: null,
     windVectors: null,
     clouds: null,
@@ -69,22 +83,46 @@ export default function MapContainer({
       maxZoom: 16
     });
 
+    const lightTile = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+      attribution: '&copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors',
+      maxZoom: 16
+    });
+
     const topoTile = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
       attribution: '&copy; OpenTopoMap',
       maxZoom: 17
     });
 
+    const placeLabels = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
+      attribution: '&copy; Esri',
+      maxZoom: 19,
+      pane: 'overlayPane'
+    });
+
+    const darkLabels = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+      attribution: '&copy; Esri',
+      maxZoom: 16,
+      pane: 'overlayPane'
+    });
+
     satelliteTile.addTo(map);
+    placeLabels.addTo(map);
     baseLayersRef.current = {
       satellite: satelliteTile,
+      light: lightTile,
       dark: darkTile,
       topo: topoTile
+    };
+    labelLayersRef.current = {
+      satellite: placeLabels,
+      light: placeLabels,
+      dark: darkLabels,
+      topo: null
     };
 
     // Layer Groups
     layerGroupsRef.current.hotspots = L.layerGroup().addTo(map);
     layerGroupsRef.current.volcanoes = L.layerGroup().addTo(map);
-    layerGroupsRef.current.ashPlumes = L.layerGroup().addTo(map);
     layerGroupsRef.current.airQuality = L.layerGroup().addTo(map);
     layerGroupsRef.current.windVectors = L.layerGroup().addTo(map);
     layerGroupsRef.current.clouds = L.layerGroup().addTo(map);
@@ -143,7 +181,21 @@ export default function MapContainer({
     };
     window.addEventListener('resize', handleResize);
     const t1 = setTimeout(handleResize, 150);
-    const t2 = setTimeout(handleResize, 600);
+    const t2 = setTimeout(() => {
+      handleResize();
+      if (fitIndonesia) {
+        const wide = window.innerWidth >= 900;
+        if (wide && mapPaddingLeft > 0) {
+          map.setView([-2.6, 122], 5, { animate: false });
+        } else {
+          map.fitBounds([[-11, 95], [6, 141]], {
+            paddingTopLeft: [24, 24],
+            paddingBottomRight: [24, 24],
+            animate: false
+          });
+        }
+      }
+    }, 600);
 
     return () => {
       window.removeEventListener('resize', handleResize);
@@ -163,12 +215,58 @@ export default function MapContainer({
     Object.values(baseLayersRef.current).forEach(tile => {
       if (map.hasLayer(tile)) map.removeLayer(tile);
     });
+    Object.values(labelLayersRef.current).forEach(tile => {
+      if (tile && map.hasLayer(tile)) map.removeLayer(tile);
+    });
 
     const activeTile = baseLayersRef.current[baseMap] || baseLayersRef.current.satellite;
     map.addLayer(activeTile);
+
+    const activeLabels = labelLayersRef.current[baseMap];
+    if (activeLabels) map.addLayer(activeLabels);
   }, [baseMap]);
 
-  // 3. Update Hotspot Thermal Blooms
+  // 2b. Province boundaries (clickable)
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    if (!map) return;
+
+    if (provinceLayerRef.current) {
+      map.removeLayer(provinceLayerRef.current);
+      provinceLayerRef.current = null;
+    }
+
+    if (!provinceGeoJSON) return;
+
+    const layer = L.geoJSON(provinceGeoJSON, {
+      style: {
+        color: '#e07a3f',
+        weight: 1,
+        opacity: 0.55,
+        fillColor: '#e07a3f',
+        fillOpacity: 0.04
+      },
+      onEachFeature: (feature, featureLayer) => {
+        featureLayer.on('click', () => {
+          onSelectProvince(feature.properties?.Propinsi || '');
+        });
+        featureLayer.on('mouseover', () => {
+          featureLayer.setStyle({ weight: 2, opacity: 0.9, fillOpacity: 0.12 });
+        });
+        featureLayer.on('mouseout', () => {
+          featureLayer.setStyle({ weight: 1, opacity: 0.55, fillOpacity: 0.04 });
+        });
+      }
+    }).addTo(map);
+
+    provinceLayerRef.current = layer;
+
+    return () => {
+      if (map.hasLayer(layer)) map.removeLayer(layer);
+      provinceLayerRef.current = null;
+    };
+  }, [provinceGeoJSON]);
+
   useEffect(() => {
     if (!enableThermal || !thermalEngineRef.current) return;
     thermalEngineRef.current.setVisible(Boolean(layers.hotspots));
@@ -217,33 +315,36 @@ export default function MapContainer({
     if (!map) return;
 
     const vGroup = layerGroupsRef.current.volcanoes;
-    const pGroup = layerGroupsRef.current.ashPlumes;
-    if (!vGroup || !pGroup) return;
+    if (!vGroup) return;
 
     vGroup.clearLayers();
-    pGroup.clearLayers();
 
     if (!layers.volcanoes) return;
 
     volcanoes.forEach(v => {
+      if (!Number.isFinite(v.lat) || !Number.isFinite(v.lon)) return;
       const levelInfo = CONFIG.VOLCANO_LEVELS[v.level] || CONFIG.VOLCANO_LEVELS[1];
       const localWind = windService ? windService.getWindAtLocation(v.lat, v.lon) : { directionDeg: 220, speedKmH: 12 };
-      const ashDirDeg = v.currentAshDirectionDeg !== null ? v.currentAshDirectionDeg : localWind.directionDeg;
+      const ashDirDeg = Number.isFinite(v.currentAshDirectionDeg) ? v.currentAshDirectionDeg : localWind.directionDeg;
 
-      // Directional Ash Barb (garis vektor arah sebaran abu dinamis)
-      const barbSvgHtml = `
-        <div class="psn-volcano-barb" style="transform: rotate(${ashDirDeg}deg);">
-          <div class="barb-crater" style="background: ${levelInfo.color}; box-shadow: 0 0 8px ${levelInfo.color};"></div>
-          <div class="barb-stem" style="background: linear-gradient(to top, ${levelInfo.color}, transparent);"></div>
-          <div class="barb-head" style="border-bottom-color: ${levelInfo.color};"></div>
+      // Arah sebaran abu hanya relevan untuk gunung di atas Normal.
+      const showAshArm = v.level >= 2;
+      const markerHtml = `
+        <div class="psn-volcano-marker">
+          ${showAshArm ? `
+            <div class="psn-volcano-barb" style="transform: rotate(${ashDirDeg}deg);">
+              <span class="barb-stem" style="background: linear-gradient(to top, ${levelInfo.color}, transparent);"></span>
+              <span class="barb-head" style="border-bottom-color: ${levelInfo.color};"></span>
+            </div>` : ''}
+          <span class="psn-volcano-shape">${volcanoShapeSvg(levelInfo.color)}</span>
         </div>
       `;
 
       const customIcon = L.divIcon({
-        html: barbSvgHtml,
+        html: markerHtml,
         className: 'custom-div-icon',
-        iconSize: [28, 48],
-        iconAnchor: [14, 24]
+        iconSize: [44, 44],
+        iconAnchor: [22, 22]
       });
 
       const marker = L.marker([v.lat, v.lon], { icon: customIcon });
@@ -257,11 +358,11 @@ export default function MapContainer({
             </span>
           </div>
           <div class="popup-body">
-            <div class="popup-row"><span>Elevasi:</span> <strong>${v.elevation} mdpl</strong></div>
-            <div class="popup-row"><span>Provinsi:</span> <strong>${v.province}</strong></div>
-            <div class="popup-row"><span>Erupsi Terakhir:</span> <strong>${v.lastEruption}</strong></div>
-            <div class="popup-row"><span>Kolom Abu:</span> <strong>${v.ashColumnMeters} m (${v.currentAshDirection})</strong></div>
-            <div class="popup-row"><span>Zona Bahaya:</span> <strong style="color: #ef4444;">Radius ${v.dangerRadiusKm} km</strong></div>
+            ${v.elevation ? `<div class="popup-row"><span>Elevasi:</span> <strong>${v.elevation} mdpl</strong></div>` : ''}
+            <div class="popup-row"><span>Provinsi:</span> <strong>${v.province || '-'}</strong></div>
+            ${v.lastEruption ? `<div class="popup-row"><span>Erupsi Terakhir:</span> <strong>${v.lastEruption}</strong></div>` : ''}
+            ${v.ashColumnMeters ? `<div class="popup-row"><span>Kolom Abu:</span> <strong>${v.ashColumnMeters} m (${v.currentAshDirection || '-'})</strong></div>` : ''}
+            ${v.dangerRadiusKm ? `<div class="popup-row"><span>Zona Bahaya:</span> <strong style="color: #ef4444;">Radius ${v.dangerRadiusKm} km</strong></div>` : ''}
           </div>
         </div>
       `, { className: 'dark-leaflet-popup' });
@@ -269,25 +370,8 @@ export default function MapContainer({
 
       marker.on('click', () => onSelectItem('volcano', v));
       vGroup.addLayer(marker);
-
-      // Kerucut sebaran abu vulkanik
-      if (v.level >= 2 && layers.ashPlumes) {
-        const plumeDist = Math.min(80, Math.max(25, (v.ashColumnMeters / 45) + 20));
-        const plumeCoords = calculateAshPlumePolygon(v.lat, v.lon, ashDirDeg, plumeDist, 35);
-        if (plumeCoords) {
-          const plumePolygon = L.polygon(plumeCoords, {
-            color: levelInfo.color,
-            weight: 1.2,
-            dashArray: '3, 4',
-            fillColor: levelInfo.color,
-            fillOpacity: 0.18
-          });
-          plumePolygon.bindTooltip(`Sebaran Abu ${v.name}: ${v.currentAshDirection} (${ashDirDeg}°)`, { sticky: true });
-          pGroup.addLayer(plumePolygon);
-        }
-      }
     });
-  }, [volcanoes, layers.volcanoes, layers.ashPlumes, windService]);
+  }, [volcanoes, layers.volcanoes, windService]);
 
   // 6. Render Kualitas Udara
   useEffect(() => {

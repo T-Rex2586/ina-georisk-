@@ -29,7 +29,7 @@ function formatTime(value) {
 
 export default function DashboardLayout() {
   const { user, logout } = useAuth();
-  const { lastUpdated, isDemo } = useEnvironment();
+  const { lastUpdated, isAzure } = useEnvironment();
   const { pathname } = useLocation();
   const navigate = useNavigate();
 
@@ -92,8 +92,8 @@ export default function DashboardLayout() {
             <h1>{title}</h1>
           </div>
           <div className="fs-dash__meta">
-            <span className={`fs-data-tag ${isDemo ? 'is-demo' : 'is-live'}`}>
-              {isDemo ? 'Sebagian cadangan' : 'Data live'}
+            <span className={`fs-data-tag ${isAzure ? 'is-live' : 'is-demo'}`}>
+              {isAzure ? 'Azure Gold' : 'Azure belum tersedia'}
             </span>
             <span>Diperbarui {formatTime(lastUpdated)}</span>
           </div>

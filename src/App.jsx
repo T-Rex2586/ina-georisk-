@@ -9,7 +9,7 @@ import HomePage from './pages/HomePage';
 import MapPage from './pages/MapPage';
 import DataPage from './pages/DataPage';
 import RegionsPage from './pages/RegionsPage';
-import PredictionPage from './pages/PredictionPage';
+import RiskPage from './pages/RiskPage';
 import AboutPage from './pages/AboutPage';
 import LoginPage from './pages/LoginPage';
 import DashboardHomePage from './pages/DashboardHomePage';
@@ -22,9 +22,10 @@ export default function App() {
           <Route element={<SiteLayout />}>
             <Route index element={<HomePage />} />
             <Route path="peta" element={<MapPage />} />
-            <Route path="data" element={<DataPage />} />
+            <Route path="risiko" element={<RiskPage />} />
             <Route path="wilayah" element={<RegionsPage />} />
-            <Route path="prediksi" element={<PredictionPage />} />
+            <Route path="data" element={<Navigate to="/risiko" replace />} />
+            <Route path="prediksi" element={<Navigate to="/risiko" replace />} />
             <Route path="tentang" element={<AboutPage />} />
           </Route>
 

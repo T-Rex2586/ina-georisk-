@@ -1,6 +1,9 @@
 {
   "navigationFallback": {
     "rewrite": "/index.html",
-    "exclude": ["/images/*", "/assets/*", "*.{css,js,png,jpg,jpeg,svg,ico,woff2}"]
+    "exclude": ["/images/*", "/assets/*", "/api/*", "*.{css,js,png,jpg,jpeg,svg,ico,woff2}"]
+  },
+  "platform": {
+    "apiRuntime": "node:20"
   }
 }

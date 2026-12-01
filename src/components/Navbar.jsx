@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Flame, Menu, X, LockKeyhole } from 'lucide-react';
+import { NavLink, useLocation } from 'react-router-dom';
+import { Menu, X, LockKeyhole } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 const links = [
   { to: '/', label: 'Beranda', end: true },
   { to: '/peta', label: 'Peta' },
-  { to: '/data', label: 'Data' },
+  { to: '/risiko', label: 'Risiko' },
   { to: '/dashboard', label: 'Dashboard', restricted: true }
 ];
 
@@ -17,17 +17,8 @@ export default function Navbar() {
   const overHero = pathname === '/';
 
   return (
-    <header className={`fs-nav ${overHero ? 'fs-nav--hero' : 'fs-nav--solid'}`}>
+    <header className={`fs-nav fs-nav--pills ${overHero ? 'fs-nav--hero' : 'fs-nav--solid'}`}>
       <div className="fs-nav__inner">
-        <Link to="/" className="fs-brand" onClick={() => setOpen(false)}>
-          <span className="fs-brand__mark">
-            <Flame size={18} strokeWidth={2.2} />
-          </span>
-          <span className="fs-brand__text">
-            Fire<span>Sense</span>
-          </span>
-        </Link>
-
         <nav className="fs-nav__links" aria-label="Navigasi utama">
           {links.map(link => (
             <NavLink

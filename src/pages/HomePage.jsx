@@ -1,30 +1,11 @@
 import React, { useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, Activity, Flame, Wind, MapPinned } from 'lucide-react';
+import { ArrowRight, Activity } from 'lucide-react';
 import { useEnvironment } from '../context/EnvironmentContext';
 import MapContainer from '../components/MapContainer';
 
 function formatNumber(value) {
   return new Intl.NumberFormat('id-ID').format(value);
-}
-
-function formatTime(value) {
-  if (!value) return '—';
-  return new Intl.DateTimeFormat('id-ID', {
-    day: '2-digit',
-    month: 'short',
-    hour: '2-digit',
-    minute: '2-digit'
-  }).format(value);
-}
-
-function formatDate(value) {
-  if (!value) return '—';
-  return new Intl.DateTimeFormat('id-ID', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric'
-  }).format(value);
 }
 
 export default function HomePage() {
@@ -38,14 +19,13 @@ export default function HomePage() {
     stats,
     loading,
     isDemo,
-    lastUpdated
+    isAzure
   } = useEnvironment();
   const navigate = useNavigate();
 
   const layers = {
     hotspots: true,
     volcanoes: true,
-    ashPlumes: false,
     windVectors: false,
     airQuality: true,
     weather: false,
@@ -74,29 +54,15 @@ export default function HomePage() {
         <div className="fs-hero__glow" />
         <div className="fs-hero__content">
           <p className="fs-hero__lead">Kenali yang terbakar, lindungi yang tersisa.</p>
-          <h1>Karhutla Indonesia</h1>
+          <h1>Pemantauan Lingkungan</h1>
           <p className="fs-hero__sub">
-            Ringkasan titik panas, kualitas udara, dan gunung api · {formatDate(lastUpdated)}
+            Ringkasan titik panas, kualitas udara, dan gunung api.
           </p>
           <div className="fs-hero__actions">
             <Link to="/peta" className="fs-btn">
               Lihat Peta Risiko <ArrowRight size={16} />
             </Link>
-            <Link to="/data" className="fs-hero__more">
-              Jelajahi Data <ArrowRight size={14} />
-            </Link>
           </div>
-          <div className="fs-hero__meta">
-            <span className={`fs-mode-dot ${isDemo ? 'is-demo' : 'is-live'}`} />
-            {isDemo ? 'Data cadangan' : 'Data live'}
-          </div>
-        </div>
-
-        <div className="fs-hero__sources">
-          <span>SUMBER</span>
-          <b>NASA FIRMS</b>
-          <b>OPEN-METEO</b>
-          <b>PVMBG</b>
         </div>
 
         <aside className="fs-hero__status">
@@ -127,9 +93,9 @@ export default function HomePage() {
           <div className="fs-sebaran__head">
             <div className="fs-infographic-head">
               <span className="fs-eyebrow">PETA SEBARAN</span>
-              <h2>Api terlihat dari angkasa.</h2>
+              <h2>Titik panas, dalam satu pandangan.</h2>
               <p>
-                Titik panas satelit dipetakan bersama kualitas udara dan status wilayah,
+                Hotspot satelit, kualitas udara, dan status wilayah dipetakan bersama
                 supaya kondisi terbaca tanpa menebak.
               </p>
             </div>
@@ -142,7 +108,7 @@ export default function HomePage() {
             <div className="fs-sebaran__map">
               <div className="fs-sebaran__maphead">
                 <span>Peta risiko nasional</span>
-                <b>{isDemo ? 'Cadangan' : 'Live'}</b>
+                <b>{isAzure ? 'Azure Gold' : 'Azure belum tersedia'}</b>
               </div>
               <div className="fs-sebaran__canvas">
                 {loading ? (
@@ -158,7 +124,7 @@ export default function HomePage() {
                     windStations={windStations}
                     weatherStations={weatherStations}
                     layers={layers}
-                    baseMap="dark"
+                    baseMap="satellite"
                     flyToCoord={null}
                     onSelectItem={() => navigate('/peta')}
                     onCursorMove={() => {}}
@@ -167,10 +133,6 @@ export default function HomePage() {
                     externalDetail
                   />
                 )}
-              </div>
-              <div className="fs-sebaran__mapfoot">
-                <span>{formatNumber(stats.hotspotsTotal)} titik terpetakan · NASA FIRMS</span>
-                <Link to="/peta">Perbesar <ArrowRight size={12} /></Link>
               </div>
             </div>
 
@@ -202,57 +164,10 @@ export default function HomePage() {
                 <span><i className="is-volcano" /> Gunung api</span>
               </div>
 
-              <div className="fs-sebaran__total">
-                <span>Total titik panas</span>
-                <strong>{loading ? '…' : formatNumber(stats.hotspotsTotal)}</strong>
-                <small>{isDemo ? 'Data cadangan' : 'Data live'} · diperbarui {formatTime(lastUpdated)}</small>
-              </div>
-
               <p className="fs-sebaran__note">
                 Angka dihitung dari data yang sedang dimuat, bukan estimasi luas terbakar.
               </p>
             </aside>
-          </div>
-        </div>
-      </section>
-
-      <section className="fs-fenomena" id="fenomena">
-        <div className="fs-container">
-          <div className="fs-infographic-head">
-            <span className="fs-eyebrow">FENOMENA</span>
-            <h2>Api, asap, dan cuaca saling terkait.</h2>
-            <p>
-              Tiga hal yang perlu dibaca bersamaan saat memantau risiko karhutla di Indonesia.
-            </p>
-          </div>
-
-          <div className="fs-fenomena__grid">
-            <article className="fs-fenomena__card">
-              <span className="fs-fenomena__icon"><Flame size={20} /></span>
-              <span className="fs-fenomena__label">PEMICU</span>
-              <h3>Kekeringan & gambut</h3>
-              <p>Kekeringan, angin kencang, dan lahan gambut membuat api cepat meluas.</p>
-            </article>
-            <article className="fs-fenomena__card">
-              <span className="fs-fenomena__icon"><Wind size={20} /></span>
-              <span className="fs-fenomena__label">DAMPAK</span>
-              <h3>Udara memburuk</h3>
-              <p>
-                {stats.worstAqi ? `AQI terburuk ${stats.worstAqi} di ${stats.worstAqiStation?.name}.` : 'Data AQI belum tersedia.'}
-                {' '}Asap dapat menyebar lintas wilayah.
-              </p>
-            </article>
-            <article className="fs-fenomena__card">
-              <span className="fs-fenomena__icon"><MapPinned size={20} /></span>
-              <span className="fs-fenomena__label">SEBARAN</span>
-              <h3>{topIsland ? topIsland[0] : 'Wilayah'}</h3>
-              <p>
-                {topIsland
-                  ? `${formatNumber(topIsland[1])} titik panas terdeteksi pada data saat ini.`
-                  : 'Data sebaran belum tersedia.'}
-                {' '}Pantau wilayah lain lewat peta.
-              </p>
-            </article>
           </div>
         </div>
       </section>
@@ -267,22 +182,28 @@ export default function HomePage() {
             <div>
               <b>01</b>
               <h3>Pantau titik panas</h3>
-              <p>Lihat sebaran hotspot dan FRP pada peta interaktif.</p>
-              <Link to="/peta">Buka peta <ArrowRight size={13} /></Link>
+              <p>Cek sebaran hotspot dan FRP di sekitar wilayahmu sebelum beraktivitas di luar.</p>
             </div>
             <div>
               <b>02</b>
-              <h3>Cek kualitas udara</h3>
-              <p>Bandingkan AQI dan polutan utama di kota pantau.</p>
-              <Link to="/data">Lihat data <ArrowRight size={13} /></Link>
+              <h3>Lindungi diri dari asap</h3>
+              <p>
+                Saat AQI memburuk: tutup jendela, kurangi aktivitas luar, dan pakai masker.
+                Anak, lansia, dan penderita asma lebih rentan.
+              </p>
             </div>
             <div>
               <b>03</b>
-              <h3>Akses dashboard</h3>
-              <p>Ringkasan pemantauan untuk akses pemerintah yang terbatas.</p>
-              <Link to="/dashboard">Masuk dashboard <ArrowRight size={13} /></Link>
+              <h3>Lapor & ikuti info resmi</h3>
+              <p>
+                Melihat api atau asap tebal? Jangan mendekat. Laporkan ke BPBD setempat
+                atau 112, lalu ikuti arahan resmi.
+              </p>
             </div>
           </div>
+          <p className="fs-cegah__note">
+            FireSense adalah alat bantu, bukan pengganti peringatan resmi BMKG, PVMBG, atau BPBD.
+          </p>
         </div>
       </section>
     </div>

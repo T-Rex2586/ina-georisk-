@@ -4,6 +4,14 @@ export class AlertService {
 
     // 1. Evaluasi Gunung Api
     volcanoes.forEach(v => {
+      const detailParts = [];
+      if (v.ashColumnMeters) detailParts.push(`Kolom letusan ${v.ashColumnMeters} m`);
+      if (v.currentAshDirection) detailParts.push(`arah ${v.currentAshDirection}`);
+      if (v.dangerRadiusKm) detailParts.push(`zona bahaya radius ${v.dangerRadiusKm} km`);
+      const detailText = detailParts.length
+        ? `${detailParts.join(', ')}.`
+        : 'Status aktivitas dari PVMBG/MAGMA via Azure Gold.';
+
       if (v.level === 4) {
         list.push({
           id: `alert_volc_${v.id}`,
@@ -13,9 +21,9 @@ export class AlertService {
           location: `${v.province}`,
           lat: v.lat,
           lon: v.lon,
-          details: `Kolom letusan ${v.ashColumnMeters} m arah ${v.currentAshDirection}. Zona bahaya radius ${v.dangerRadiusKm} km wajib disterilkan.`,
+          details: detailText,
           actionText: 'Lihat Gunung Api',
-          timestamp: v.lastEruption
+          timestamp: v.lastEruption || v.updatedAt || null
         });
       } else if (v.level === 3) {
         list.push({
@@ -26,9 +34,9 @@ export class AlertService {
           location: `${v.province}`,
           lat: v.lat,
           lon: v.lon,
-          details: `Aktivitas vulkanik meningkat. Kolom hembusan ${v.ashColumnMeters} m arah ${v.currentAshDirection}. Hindari radius ${v.dangerRadiusKm} km.`,
+          details: detailText,
           actionText: 'Lihat Gunung Api',
-          timestamp: v.lastEruption
+          timestamp: v.lastEruption || v.updatedAt || null
         });
       }
     });

@@ -1,0 +1,19 @@
+{
+  "name": "ina-georisk-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Azure Functions API read-only untuk data Gold FireSense",
+  "main": "src/functions/*.js",
+  "scripts": {
+    "verify:gold": "node scripts/verify-gold.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@azure/functions": "^4.17.1",
+    "@azure/storage-blob": "~12.27.0",
+    "hyparquet": "^1.33.2",
+    "hyparquet-compressors": "^1.1.3"
+  }
+}

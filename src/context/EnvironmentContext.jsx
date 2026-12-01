@@ -1,10 +1,10 @@
 import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { VOLCANO_DATABASE } from '../data/volcanoes';
 import { AirQualityService } from '../services/airQualityService';
 import { HotspotService } from '../services/hotspotService';
 import { WindService } from '../services/windService';
 import { WeatherService } from '../services/weatherService';
 import { AlertService } from '../services/alertService';
+import { fetchDataset } from '../services/dataApi';
 
 const airQualityService = new AirQualityService();
 const hotspotService = new HotspotService();
@@ -13,6 +13,15 @@ const weatherService = new WeatherService();
 
 const EnvironmentContext = createContext(null);
 
+function settled(result, fallback) {
+  return result && result.status === 'fulfilled' ? result.value : fallback;
+}
+
+function dataset(result) {
+  const value = settled(result, null);
+  return value && Array.isArray(value.data) ? value.data : [];
+}
+
 export function EnvironmentProvider({ children }) {
   const started = useRef(false);
   const [state, setState] = useState({
@@ -20,11 +29,18 @@ export function EnvironmentProvider({ children }) {
     hotspots: [],
     windStations: [],
     weatherStations: [],
+    volcanoes: [],
+    provinceRisk: [],
+    nationalKpi: [],
+    volcanoSummary: [],
+    hotspotGrid: [],
+    mlFeatures: [],
     alerts: [],
     loading: true,
     error: null,
     lastUpdated: null,
-    isDemo: true
+    isAzure: false,
+    isDemo: false
   });
 
   useEffect(() => {
@@ -36,33 +52,69 @@ export function EnvironmentProvider({ children }) {
         airQualityService.fetchAllStations(),
         hotspotService.loadHotspots(),
         windService.fetchAllWindStations(),
-        weatherService.getRegionalWeatherStations()
+        weatherService.getRegionalWeatherStations(),
+        fetchDataset('/volcanoes'),
+        fetchDataset('/province-risk'),
+        fetchDataset('/national-kpi'),
+        fetchDataset('/volcano-summary'),
+        fetchDataset('/hotspot-grid'),
+        fetchDataset('/ml-features')
       ]);
 
-      const airQuality = results[0].status === 'fulfilled' ? results[0].value : [];
-      const hotspots = results[1].status === 'fulfilled' ? results[1].value : [];
-      const windStations = results[2].status === 'fulfilled' ? results[2].value : [];
-      const weatherStations = results[3].status === 'fulfilled' ? results[3].value : [];
+      const airQuality = settled(results[0], []);
+      const hotspots = settled(results[1], []);
+      const windStations = settled(results[2], []);
+      const weatherStations = settled(results[3], []);
+      const volcanoes = dataset(results[4]);
+      const provinceRisk = dataset(results[5]);
+      const nationalKpi = dataset(results[6]);
+      const volcanoSummary = dataset(results[7]);
+      const hotspotGrid = dataset(results[8]);
+      const mlFeatures = dataset(results[9]);
 
       const alerts = AlertService.evaluateAlerts({
-        volcanoes: VOLCANO_DATABASE,
+        volcanoes,
         airQualityStations: airQuality,
         hotspots
       });
 
-      const isDemo = hotspotService.isDemo || airQualityService.isDemo;
-      const hasAnyData = airQuality.length > 0 || hotspots.length > 0;
+      const hasAnyData =
+        airQuality.length > 0 ||
+        hotspots.length > 0 ||
+        volcanoes.length > 0 ||
+        weatherStations.length > 0 ||
+        provinceRisk.length > 0;
+
+      const isAzure = Boolean(
+        airQualityService.usedAzure ||
+        hotspotService.usedAzure ||
+        windService.usedAzure ||
+        weatherService.usedAzure ||
+        volcanoes.length > 0 ||
+        provinceRisk.length > 0 ||
+        nationalKpi.length > 0 ||
+        volcanoSummary.length > 0 ||
+        hotspotGrid.length > 0 ||
+        mlFeatures.length > 0
+      );
 
       setState({
         airQuality,
         hotspots,
         windStations,
         weatherStations,
+        volcanoes,
+        provinceRisk,
+        nationalKpi,
+        volcanoSummary,
+        hotspotGrid,
+        mlFeatures,
         alerts,
         loading: false,
-        error: hasAnyData ? null : 'Data lingkungan belum dapat dimuat.',
+        error: hasAnyData ? null : 'Data Azure Gold belum dapat dimuat.',
         lastUpdated: new Date(),
-        isDemo
+        isAzure,
+        isDemo: !isAzure
       });
     };
 
@@ -70,21 +122,28 @@ export function EnvironmentProvider({ children }) {
   }, []);
 
   const value = useMemo(() => {
-    const { hotspots, airQuality, isDemo, lastUpdated } = state;
+    const {
+      hotspots,
+      airQuality,
+      volcanoes,
+      isAzure,
+      isDemo,
+      lastUpdated
+    } = state;
+
     const hotspots24h = hotspots.filter(h => (h.daysAgo ?? 0) <= 1).length;
     const worstAqiStation = airQuality.reduce(
       (worst, station) => (!worst || station.aqi > worst.aqi ? station : worst),
       null
     );
-    const volcanoesWatched = VOLCANO_DATABASE.filter(v => v.level >= 2).length;
-    const volcanoesSiaga = VOLCANO_DATABASE.filter(v => v.level >= 3).length;
+    const volcanoesWatched = volcanoes.filter(v => v.level >= 2).length;
+    const volcanoesSiaga = volcanoes.filter(v => v.level >= 3).length;
 
     return {
       ...state,
-      volcanoes: VOLCANO_DATABASE,
       windService,
-      dataMode: isDemo ? 'demo' : 'live',
-      dataModeLabel: isDemo ? 'Sebagian cadangan' : 'Data live',
+      dataMode: isAzure ? 'azure' : 'unavailable',
+      dataModeLabel: isAzure ? 'Azure Gold' : 'Data Azure belum tersedia',
       stats: {
         hotspots24h,
         hotspotsTotal: hotspots.length,

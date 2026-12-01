@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { useEnvironment } from '../context/EnvironmentContext';
 import { CONFIG } from '../config/constants';
+import ModelMetaPanel from '../components/ModelMetaPanel';
 
 function formatNumber(value) {
   return new Intl.NumberFormat('id-ID').format(value);
@@ -33,6 +34,7 @@ export default function DashboardHomePage() {
     volcanoes,
     stats,
     isDemo,
+    isAzure,
     loading,
     lastUpdated
   } = useEnvironment();
@@ -67,7 +69,7 @@ export default function DashboardHomePage() {
           <Flame size={18} />
           <span>Titik panas 24 jam</span>
           <strong>{loading ? '…' : formatNumber(stats.hotspots24h)}</strong>
-          <small>{isDemo ? 'Sebagian cadangan' : 'NASA FIRMS'}</small>
+          <small>{isAzure ? 'Azure Gold' : 'Azure belum tersedia'}</small>
         </div>
         <div className="fs-dash-kpi">
           <Wind size={18} />
@@ -85,7 +87,7 @@ export default function DashboardHomePage() {
           <Activity size={18} />
           <span>Stasiun udara</span>
           <strong>{loading ? '…' : stats.stations}</strong>
-          <small>Open-Meteo</small>
+          <small>Azure Gold</small>
         </div>
       </div>
 
@@ -121,14 +123,14 @@ export default function DashboardHomePage() {
             </div>
           </div>
           <div className="fs-dash-status-list">
-            <div><Database size={15} /><span>NASA FIRMS</span><b>Hotspot</b></div>
-            <div><Wind size={15} /><span>Open-Meteo</span><b>Cuaca & AQI</b></div>
-            <div><ShieldAlert size={15} /><span>PVMBG</span><b>Gunung api</b></div>
+            <div><Database size={15} /><span>Azure Gold</span><b>Semua data monitoring</b></div>
+            <div><Wind size={15} /><span>Open-Meteo</span><b>Pipeline sumber cuaca & AQI</b></div>
+            <div><ShieldAlert size={15} /><span>MAGMA / PVMBG</span><b>Gunung api</b></div>
           </div>
           <div className="fs-dash-updated">
             <span>Pembaruan terakhir</span>
             <strong>{formatTime(lastUpdated)}</strong>
-            <small>{isDemo ? 'Sebagian data masih cadangan.' : 'Data live dari sumber terhubung.'}</small>
+            <small>{isAzure ? 'Data dari Azure Gold.' : 'Data Azure Gold belum tersedia.'}</small>
           </div>
         </section>
 
@@ -177,7 +179,7 @@ export default function DashboardHomePage() {
                     <small>{volcano.province}</small>
                   </div>
                   <span className="fs-dash-volcano__ash">
-                    {formatNumber(volcano.ashColumnMeters)} m
+                    {volcano.ashColumnMeters ? `${formatNumber(volcano.ashColumnMeters)} m` : '—'}
                   </span>
                 </div>
               );
@@ -185,6 +187,8 @@ export default function DashboardHomePage() {
             {activeVolcanoes.length === 0 && <p className="fs-data-bars-empty">Tidak ada gunung siaga.</p>}
           </div>
         </section>
+
+        <ModelMetaPanel />
       </div>
     </div>
   );

@@ -5,13 +5,7 @@
 
 export const CONFIG = {
   APP_NAME: 'FIRESENSE',
-  APP_TITLE: 'Platform Pemantauan dan Prediksi Risiko Kebakaran Hutan dan Lahan Indonesia',
-
-  // MAP KEY NASA FIRMS dari Pengguna
-  DEFAULT_FIRMS_MAP_KEY: 'b116c8e8a24077ed97e3cdba2266f3e8',
-
-  // Bounding box Indonesia (MinLon, MinLat, MaxLon, MaxLat)
-  FIRMS_BBOX: '95.0,-11.0,141.0,6.0',
+  APP_TITLE: 'Platform Pemantauan Lingkungan dan Risiko Kebakaran Hutan dan Lahan Indonesia',
 
   // Peta Default
   MAP_DEFAULT: {

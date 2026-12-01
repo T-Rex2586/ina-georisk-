@@ -369,7 +369,7 @@ export default function InspectorDrawer({
                 </div>
                 <h2 style={{ color: '#fff', margin: '8px 0 3px 0', fontSize: 20 }}>{data.name}</h2>
                 <div style={{ fontSize: 12, color: '#94a3b8' }}>
-                  {data.province} ({data.island}) • Elevasi {data.elevation} mdpl
+                  {data.province || 'Indonesia'}{data.island ? ` (${data.island})` : ''} • {data.elevation ? `Elevasi ${data.elevation} mdpl` : 'Azure Gold'}
                 </div>
               </div>
 
@@ -384,7 +384,7 @@ export default function InspectorDrawer({
                     className="btn-text-link"
                     onClick={() => onOpenWeatherModal(data)}
                   >
-                    Prakiraan 7 Hari <ExternalLink size={10} />
+                    Detail Cuaca <ExternalLink size={10} />
                   </button>
                 </div>
 
@@ -419,23 +419,23 @@ export default function InspectorDrawer({
                 <div className="info-grid">
                   <div className="info-box">
                     <span className="label">Erupsi Terakhir</span>
-                    <span className="val">{data.lastEruption}</span>
+                    <span className="val">{data.lastEruption || '—'}</span>
                   </div>
                   <div className="info-box">
                     <span className="label">Tinggi Kolom Abu</span>
-                    <span className="val" style={{ color: level?.color }}>{data.ashColumnMeters} m</span>
+                    <span className="val" style={{ color: level?.color }}>{data.ashColumnMeters ? `${data.ashColumnMeters} m` : '—'}</span>
                   </div>
                   <div className="info-box">
                     <span className="label">Arah Sebaran Abu</span>
-                    <span className="val">{data.currentAshDirection}</span>
+                    <span className="val">{data.currentAshDirection || '—'}</span>
                   </div>
                   <div className="info-box">
                     <span className="label">Radius Bahaya</span>
-                    <span className="val" style={{ color: '#ef4444' }}>{data.dangerRadiusKm} km</span>
+                    <span className="val" style={{ color: '#ef4444' }}>{data.dangerRadiusKm ? `${data.dangerRadiusKm} km` : '—'}</span>
                   </div>
                 </div>
                 <p style={{ fontSize: 11.5, color: '#cbd5e1', lineHeight: 1.5, marginTop: 8 }}>
-                  {data.activitySummary}
+                  {data.activitySummary || 'Detail aktivitas belum tersedia di Azure Gold.'}
                 </p>
               </div>
 
@@ -448,7 +448,7 @@ export default function InspectorDrawer({
                   <div><strong>Kecepatan Angin Puncak:</strong> {localWind.speedKmH} km/jam</div>
                   <div><strong>Arah Tiupan:</strong> {localWind.cardinalDirection} ({localWind.directionDeg}°)</div>
                   <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 4 }}>
-                    Tiupan angin ini mendorong partikulat abu vulkanik condong ke sektor {data.currentAshDirection}. Kawasan permukiman di jalur ini diimbau bersiap menghadapi potensi hujan abu.
+                    Tiupan angin ini mendorong partikulat abu vulkanik condong ke sektor {data.currentAshDirection || localWind.cardinalDirection}. Kawasan permukiman di jalur ini diimbau bersiap menghadapi potensi hujan abu.
                   </div>
                 </div>
               </div>
@@ -459,7 +459,7 @@ export default function InspectorDrawer({
                   <span>Rekomendasi PVMBG & BPBD</span>
                 </h4>
                 <div className="advisory-box" style={{ borderLeft: `3px solid ${level?.color}` }}>
-                  {data.recommendation}
+                  {data.recommendation || 'Rekomendasi resmi belum tersedia di Azure Gold. Ikuti arahan PVMBG/BPBD setempat.'}
                 </div>
               </div>
 
