@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import {
   X,
   CloudSun,
@@ -26,8 +26,7 @@ import {
   Map,
   Compass
 } from 'lucide-react';
-import { INDONESIA_CITIES } from '../data/cities';
-import { VOLCANO_DATABASE } from '../data/volcanoes';
+import { useEnvironment } from '../context/EnvironmentContext';
 
 // Helper pemetaan icon dinamis
 function renderWeatherIcon(iconName, size = 20, color = '#38bdf8') {
@@ -65,11 +64,11 @@ export default function WeatherModal({
   onFocusMap = () => {}
 }) {
   const [selectedTarget, setSelectedTarget] = useState(initialLocation || {
-    name: 'Jakarta',
+    name: 'DKI Jakarta',
     province: 'DKI Jakarta',
     lat: -6.2088,
     lon: 106.8456,
-    type: 'city'
+    type: 'province'
   });
 
   const [forecastData, setForecastData] = useState(null);
@@ -109,45 +108,33 @@ export default function WeatherModal({
     return () => { isMounted = false; };
   }, [isOpen, selectedTarget, weatherService]);
 
-  if (!isOpen) return null;
+  const { volcanoes, weatherStations } = useEnvironment();
 
-  const [selectedIsland, setSelectedIsland] = useState('all');
-  const [selectedProvince, setSelectedProvince] = useState('all');
-
-  // Daftar pulau untuk pemfilteran
-  const ISLANDS = ['all', 'Jawa', 'Sumatera', 'Bali & Nusa Tenggara', 'Kalimantan', 'Sulawesi', 'Maluku', 'Papua'];
-
-  // Filter daftar lokasi untuk pemilih cepat
   const filteredCities = useMemo(() => {
-    let list = INDONESIA_CITIES;
-    if (selectedIsland !== 'all') {
-      list = list.filter(c => c.island === selectedIsland);
-    }
-    if (selectedProvince !== 'all') {
-      list = list.filter(c => c.provinceCode === selectedProvince || c.province === selectedProvince);
-    }
+    let list = weatherStations;
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase();
       list = list.filter(c =>
-        c.name.toLowerCase().includes(q) ||
-        (c.capital && c.capital.toLowerCase().includes(q)) ||
-        c.province.toLowerCase().includes(q)
+        String(c.name || '').toLowerCase().includes(q) ||
+        String(c.province || '').toLowerCase().includes(q)
       );
     }
     return list.slice(0, 24);
-  }, [selectedIsland, selectedProvince, searchQuery]);
+  }, [weatherStations, searchQuery]);
 
   const filteredVolcanoes = useMemo(() => {
-    let list = VOLCANO_DATABASE;
+    let list = volcanoes.filter(v => Number.isFinite(v.lat) && Number.isFinite(v.lon));
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase();
       list = list.filter(v =>
-        v.name.toLowerCase().includes(q) ||
-        v.province.toLowerCase().includes(q)
+        String(v.name || '').toLowerCase().includes(q) ||
+        String(v.province || '').toLowerCase().includes(q)
       );
     }
     return list.slice(0, 16);
-  }, [searchQuery]);
+  }, [volcanoes, searchQuery]);
+
+  if (!isOpen) return null;
 
   const handleRefresh = async () => {
     if (!selectedTarget || !weatherService) return;
@@ -247,28 +234,7 @@ export default function WeatherModal({
             </div>
 
             {activeTab === 'cities' && (
-              <div className="location-filter-islands" style={{ display: 'flex', gap: '6px', overflowX: 'auto', padding: '4px 0 8px', scrollbarWidth: 'none' }}>
-                {ISLANDS.map(isl => (
-                  <button
-                    key={isl}
-                    className={`island-filter-pill ${selectedIsland === isl ? 'active' : ''}`}
-                    onClick={() => setSelectedIsland(isl)}
-                    style={{
-                      fontSize: '11px',
-                      padding: '3px 10px',
-                      borderRadius: '12px',
-                      border: '1px solid',
-                      borderColor: selectedIsland === isl ? '#38bdf8' : 'rgba(255,255,255,0.12)',
-                      background: selectedIsland === isl ? 'rgba(56, 189, 248, 0.2)' : 'rgba(255,255,255,0.04)',
-                      color: selectedIsland === isl ? '#38bdf8' : '#94a3b8',
-                      cursor: 'pointer',
-                      whiteSpace: 'nowrap'
-                    }}
-                  >
-                    {isl === 'all' ? '🗺️ Semua Pulau' : isl}
-                  </button>
-                ))}
-              </div>
+              <div className="location-filter-islands" style={{ display: 'none' }} />
             )}
 
             <div className="location-pill-carousel">
@@ -278,7 +244,7 @@ export default function WeatherModal({
                   <button
                     key={item.id || item.name}
                     className={`loc-pill ${isSelected ? 'selected' : ''}`}
-                    onClick={() => handleSelectLocation(item, activeTab === 'cities' ? 'city' : 'volcano')}
+                    onClick={() => handleSelectLocation(item, activeTab === 'cities' ? 'province' : 'volcano')}
                     title={item.province ? `${item.name} (${item.province})` : item.name}
                   >
                     {item.simpleName || item.name}
@@ -302,7 +268,7 @@ export default function WeatherModal({
                     <MapPin size={12} color="#38bdf8" />
                     <span>{selectedTarget.province || 'Indonesia'}</span>
                     <span className="dot-sep">•</span>
-                    <span>Elevasi ~{forecastData.location.elevation} mdpl</span>
+                    <span>Elevasi ~{forecastData.location.elevation || 0} mdpl</span>
                   </div>
                   <h1 className="hero-location-name">{selectedTarget.name}</h1>
                   <div className="hero-condition-row">
@@ -430,54 +396,6 @@ export default function WeatherModal({
                 </div>
               </div>
 
-              {/* 7-Day Extended Outlook */}
-              <div className="weather-section-block">
-                <div className="block-header">
-                  <div className="block-title">
-                    <Calendar size={14} color="#38bdf8" />
-                    <h4>Prakiraan Cuaca 7 Hari ke Depan</h4>
-                  </div>
-                  <span className="block-sub">Rentang Suhu Ekstrem & Akumulasi Hujan</span>
-                </div>
-
-                <div className="daily-forecast-grid">
-                  {forecastData.daily.map((d, idx) => (
-                    <div key={idx} className="daily-card">
-                      <div className="d-date-col">
-                        <span className="d-day">{d.day}</span>
-                        <span className="d-date">{d.date}</span>
-                      </div>
-
-                      <div className="d-condition-col">
-                        <div className="d-icon">
-                          {renderWeatherIcon(d.weatherIcon, 18, d.weatherColor)}
-                        </div>
-                        <span className="d-label">{d.weatherLabel}</span>
-                      </div>
-
-                      <div className="d-pop-col">
-                        <Umbrella size={12} color="#38bdf8" />
-                        <span>{d.pop}%</span>
-                        {d.rainSum > 0 && <small className="d-rain-sum">{d.rainSum} mm</small>}
-                      </div>
-
-                      <div className="d-temp-range-col">
-                        <span className="d-min">{d.minTemp}°</span>
-                        <div className="temp-range-bar">
-                          <div
-                            className="temp-bar-fill"
-                            style={{
-                              left: `${Math.max(0, Math.min(60, ((d.minTemp - 15) / 25) * 100))}%`,
-                              right: `${Math.max(0, Math.min(60, 100 - ((d.maxTemp - 15) / 25) * 100))}%`
-                            }}
-                          ></div>
-                        </div>
-                        <span className="d-max">{d.maxTemp}°</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
             </div>
           ) : (
             <div className="weather-empty-box">

@@ -44,3 +44,10 @@ $RECYCLE.BIN/
 .cache
 .parcel-cache
 .turbo
+.openchamber/
+
+# Azure Functions
+api/node_modules/
+api/local.settings.json
+api/.staging/
+api/uploaded_blobs.json
