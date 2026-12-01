@@ -26,6 +26,8 @@ class Preprocessor:
 
     @property
     def categorical_indices(self) -> list[int]:
+        if not self.categorical:
+            return []
         return [len(self.numeric)]
 
     def transform(self, frame: pd.DataFrame) -> np.ndarray:
@@ -46,9 +48,9 @@ class Preprocessor:
 
 def build_tree_preprocessor(numeric: tuple[str, ...], categorical: tuple[str, ...]) -> Preprocessor:
     """Untuk LightGBM: ordinal encoding, tanpa scaling."""
-    transformer = ColumnTransformer(
-        transformers=[
-            ("numeric", SimpleImputer(strategy="median"), list(numeric)),
+    transformers: list[tuple] = [("numeric", SimpleImputer(strategy="median"), list(numeric))]
+    if categorical:
+        transformers.append(
             (
                 "categorical",
                 Pipeline(
@@ -65,10 +67,9 @@ def build_tree_preprocessor(numeric: tuple[str, ...], categorical: tuple[str, ..
                     ]
                 ),
                 list(categorical),
-            ),
-        ],
-        remainder="drop",
-    )
+            )
+        )
+    transformer = ColumnTransformer(transformers=transformers, remainder="drop")
     return Preprocessor(transformer=transformer, numeric=numeric, categorical=categorical)
 
 
@@ -76,18 +77,20 @@ def build_linear_preprocessor(
     numeric: tuple[str, ...], categorical: tuple[str, ...]
 ) -> Preprocessor:
     """Untuk Logistic Regression: scaling + one-hot."""
-    transformer = ColumnTransformer(
-        transformers=[
-            (
-                "numeric",
-                Pipeline(
-                    steps=[
-                        ("imputer", SimpleImputer(strategy="median")),
-                        ("scaler", StandardScaler()),
-                    ]
-                ),
-                list(numeric),
+    transformers: list[tuple] = [
+        (
+            "numeric",
+            Pipeline(
+                steps=[
+                    ("imputer", SimpleImputer(strategy="median")),
+                    ("scaler", StandardScaler()),
+                ]
             ),
+            list(numeric),
+        )
+    ]
+    if categorical:
+        transformers.append(
             (
                 "categorical",
                 Pipeline(
@@ -97,8 +100,7 @@ def build_linear_preprocessor(
                     ]
                 ),
                 list(categorical),
-            ),
-        ],
-        remainder="drop",
-    )
+            )
+        )
+    transformer = ColumnTransformer(transformers=transformers, remainder="drop")
     return Preprocessor(transformer=transformer, numeric=numeric, categorical=categorical)

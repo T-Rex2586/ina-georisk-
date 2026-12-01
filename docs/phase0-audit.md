@@ -397,3 +397,36 @@ berbeda (8% vs 16%). Perbandingan hanya sah dalam split yang sama.
 Artifact: `models/lgbm/20261201T050749Z/` (model, preprocessor, feature list,
 metrics, metadata) + `artifacts/training/20261201T050749Z/importance.csv`.
 MLflow: 1 run di eksperimen `georisk-local`.
+
+## 17. Ablation `province` dan backup model
+
+Nama fitur pada `importance.csv` diperbaiki (sebelumnya `Column_26`). Urutan
+gain: `province`, `frp_lag_1d`, `day_of_year`, `precip_sum`, `humidity_min`.
+
+Model dilatih ulang tanpa `province`, split dan ambang sama:
+
+| Metrik | Penuh | Tanpa province | Selisih |
+|---|---|---|---|
+| PR-AUC test | 0,6353 | 0,6135 | −0,0218 |
+| ROC-AUC test | 0,8703 | 0,8523 | −0,0180 |
+| F1 test | 0,5834 | 0,5594 | −0,0240 |
+| Precision@100 | 0,9400 | 0,8800 | −0,0600 |
+
+Putusan: **sebagian memorisasi provinsi**. Model tidak sepenuhnya bergantung
+pada identitas wilayah (PR-AUC hanya turun 0,022), tetapi `province` tetap
+menambah nilai — kemungkinan sebagai proksi iklim/geografi.
+
+Artifact model penuh dibackup ke `georisk-ml/models/lgbm/20261201T050749Z/`
+(6 file + `backup-manifest.json`, sha256 terverifikasi).
+
+## 18. MAGMA dikeluarkan dari ML
+
+MAGMA tidak dipakai sebagai fitur model, dengan alasan:
+
+1. API hanya menyediakan status terkini — tidak bisa backfill 2023–2026.
+2. Parser pipeline live rusak: `volcano_name` berisi kalimat deskripsi,
+   `province` berisi indeks (`"0"`, `"2"`).
+3. Tabel gold gunung api milik Rexy karena itu tidak valid.
+
+Perannya hanya sebagai konteks dashboard di platform Rexy. Jika kelak ingin
+dipakai: perlu snapshot harian sejak sekarang dan perbaikan parser.

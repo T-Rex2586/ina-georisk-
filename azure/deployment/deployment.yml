@@ -1,0 +1,11 @@
+$schema: https://azuremlschemas.azureedge.net/latest/managedOnlineDeployment.schema.json
+name: blue
+endpoint_name: georisk-endpoint
+model: azureml:georisk-model@latest
+environment: azureml:georisk-inference-env@latest
+code_configuration:
+  # Relatif terhadap file YAML ini: akar repo, agar paket `src` ikut terbawa.
+  code: ../..
+  scoring_script: src/deployment/score.py
+instance_type: Standard_DS3_v2
+instance_count: 1

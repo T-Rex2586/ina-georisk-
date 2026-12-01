@@ -24,11 +24,17 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--config", default="configs/train.yaml")
     parser.add_argument("--gold", default="data/processed/gold/ml_georisk_features")
     parser.add_argument("--output", default="models/lgbm")
+    parser.add_argument(
+        "--drop-features",
+        default="",
+        help="daftar fitur yang dibuang, dipisah koma (mis. province)",
+    )
     parser.add_argument("--log-level", default="INFO")
     args = parser.parse_args(argv)
 
     configure_logging(args.log_level)
     settings = get_settings()
+    dropped = tuple(item.strip() for item in args.drop_features.split(",") if item.strip())
 
     try:
         result = train(
@@ -36,6 +42,7 @@ def main(argv: list[str] | None = None) -> int:
             gold_dir=_resolve(args.gold),
             output_dir=_resolve(args.output),
             settings=settings,
+            drop_features=dropped,
         )
     except (FileNotFoundError, ValueError, RuntimeError) as error:
         LOGGER.error("%s", error)

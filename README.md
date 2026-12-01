@@ -86,6 +86,13 @@ Rencana bertahap (lihat `C:\Users\Asus\.opencode\plan\lgbm-model-plan.md`):
 Model terbaik: `models/lgbm/20261201T050749Z/` (LightGBM, 27 fitur, ambang 0,2362).
 Baseline test PR-AUC: Dummy 0,160 · hotspot-only 0,419 · Logistic 0,588 · **LGBM 0,635**.
 
+Ablation tanpa `province`: PR-AUC 0,6135 (−0,022) — sebagian memorisasi provinsi.
+Model dibackup ke `georisk-ml/models/lgbm/20261201T050749Z/`.
+MAGMA tidak dipakai di ML (tidak ada histori + parser live rusak).
+
+Persiapan deployment: `src/deployment/score.py` + `azure/deployment/{env,endpoint,deployment}.yml`.
+Scoring lokal sudah diuji (probabilitas 0–1, flag sesuai ambang). Belum ada resource Azure dibuat.
+
 Konfigurasi aktif: 38 provinsi, 2023-01-01 .. 2026-11-30, target
 `target_fire_risk_next_day`, sensor FIRMS dikunci ke MODIS.
 

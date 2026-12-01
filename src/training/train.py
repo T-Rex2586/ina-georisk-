@@ -8,6 +8,7 @@ import json
 import logging
 import subprocess
 import warnings
+from dataclasses import replace
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -20,7 +21,7 @@ from src.shared.config import REPO_ROOT, Settings, get_settings
 from src.shared.configs import TrainConfig, load_train_config
 from src.shared.io import ensure_dir, utc_now_iso, write_json
 from src.training.baseline import run_baselines
-from src.training.dataset import load_gold, select_features, temporal_split
+from src.training.dataset import load_gold, temporal_split
 from src.training.evaluate import (
     best_threshold,
     binary_metrics,
@@ -96,6 +97,23 @@ def _tuning_grid(config: TrainConfig) -> list[dict]:
     return [dict(zip(keys, combo, strict=True)) for combo in itertools.product(*values)]
 
 
+def importance_frame(model, feature_names: list[str]) -> pd.DataFrame:
+    """Pentingnya fitur dengan nama asli (bukan Column_0..N)."""
+    names = list(feature_names)
+    if len(names) != int(model.n_features_in_):
+        raise ValueError(
+            f"Jumlah nama fitur ({len(names)}) != fitur model ({model.n_features_in_})"
+        )
+    booster = model.booster_
+    return pd.DataFrame(
+        {
+            "feature": names,
+            "gain": booster.feature_importance(importance_type="gain"),
+            "split": booster.feature_importance(importance_type="split"),
+        }
+    ).sort_values("gain", ascending=False)
+
+
 def _segment_metrics(frame: pd.DataFrame, proba: np.ndarray, threshold: float) -> dict[str, dict]:
     result = {}
     dates = pd.to_datetime(frame["date"])
@@ -123,6 +141,7 @@ def train(
     gold_dir: Path | None = None,
     output_dir: Path | None = None,
     settings: Settings | None = None,
+    drop_features: tuple[str, ...] = (),
 ) -> dict:
     settings = settings or get_settings()
     config = load_train_config(config_path)
@@ -133,23 +152,30 @@ def train(
     split = temporal_split(frame, config.split)
     LOGGER.info("Split: %s", json.dumps(split.summary(), default=str))
 
-    features = list(config.numeric_features) + list(config.categorical_features)
-    preprocessor = build_tree_preprocessor(config.numeric_features, config.categorical_features)
-    preprocessor.transformer.fit(select_features(split.train, config))
-    x_train = preprocessor.transform_matrix(select_features(split.train, config))
-    x_valid = preprocessor.transform_matrix(select_features(split.valid, config))
-    x_test = preprocessor.transform_matrix(select_features(split.test, config))
+    dropped = tuple(drop_features)
+    numeric = tuple(column for column in config.numeric_features if column not in dropped)
+    categorical = tuple(column for column in config.categorical_features if column not in dropped)
+    features = list(numeric) + list(categorical)
+    if not features:
+        raise ValueError("Semua fitur dibuang")
+
+    effective = replace(config, numeric_features=numeric, categorical_features=categorical)
+    preprocessor = build_tree_preprocessor(numeric, categorical)
+    preprocessor.transformer.fit(split.train[features])
+    x_train = preprocessor.transform_matrix(split.train[features])
+    x_valid = preprocessor.transform_matrix(split.valid[features])
+    x_test = preprocessor.transform_matrix(split.test[features])
 
     y_train = split.train["target_fire_risk_next_day"].to_numpy()
     y_valid = split.valid["target_fire_risk_next_day"].to_numpy()
     y_test = split.test["target_fire_risk_next_day"].to_numpy()
 
     LOGGER.info("Menjalankan baseline...")
-    baselines = run_baselines(split, config)
+    baselines = run_baselines(split, effective)
 
     base_params = dict(config.model.get("params") or {})
     rounds = int(config.model.get("early_stopping_rounds", 50))
-    categorical_index = len(config.numeric_features)
+    categorical_index = len(numeric)
     logger = logging.getLogger("train")
 
     tuning_results: list[dict] = []
@@ -200,13 +226,7 @@ def train(
     preprocessor.save(run_dir / "preprocessor.pkl")
     write_json(run_dir / "feature_list.json", {"features": features, "categorical": ["province"]})
 
-    importance = pd.DataFrame(
-        {
-            "feature": best_model.feature_name_,
-            "gain": best_model.booster_.feature_importance(importance_type="gain"),
-            "split": best_model.booster_.feature_importance(importance_type="split"),
-        }
-    ).sort_values("gain", ascending=False)
+    importance = importance_frame(best_model, features)
     importance.to_csv(artifact_dir / "importance.csv", index=False)
 
     metrics = {
@@ -234,6 +254,7 @@ def train(
         "data_hash": _data_hash(gold_path),
         "target": config.dataset["target"],
         "features": features,
+        "dropped_features": list(dropped),
         "split": split.summary(),
         "params": best_model.get_params(),
         "threshold": threshold,
