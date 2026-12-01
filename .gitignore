@@ -37,6 +37,8 @@ $RECYCLE.BIN/
 .env.production.local
 .env.local
 *.pem
+api/local.settings.json
+api/.func/
 
 # Build caches & temp
 .vite/

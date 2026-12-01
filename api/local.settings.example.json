@@ -4,6 +4,15 @@
     "FUNCTIONS_WORKER_RUNTIME": "node",
     "AzureWebJobsStorage": "UseDevelopmentStorage=true",
     "GOLD_CONTAINER_SAS_URL": "https://georisk.blob.core.windows.net/gold?<SAS_READ_ONLY>",
-    "CACHE_TTL_SECONDS": "600"
+    "CACHE_TTL_SECONDS": "600",
+    "SYNAPSE_SERVER": "synapse-georisk-ondemand.sql.azuresynapse.net",
+    "SYNAPSE_DATABASE": "tcba_dashboard",
+    "SYNAPSE_AUTH": "sql",
+    "SYNAPSE_USER": "georisk_api",
+    "SYNAPSE_PASSWORD": "<isi-password-api>",
+    "SYNAPSE_PORT": "1433",
+    "AZURE_TENANT_ID": "",
+    "AZURE_CLIENT_ID": "",
+    "AZURE_CLIENT_SECRET": ""
   }
 }

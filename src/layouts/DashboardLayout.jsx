@@ -3,17 +3,14 @@ import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   Flame,
   LayoutDashboard,
-  Map,
   Table2,
-  LogOut,
-  ShieldCheck
+  LogOut
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useEnvironment } from '../context/EnvironmentContext';
 
 const links = [
-  { to: '/dashboard', label: 'Ringkasan', icon: LayoutDashboard, end: true },
-  { to: '/dashboard/peta', label: 'Peta', icon: Map },
+  { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, end: true },
   { to: '/dashboard/data', label: 'Data', icon: Table2 }
 ];
 
@@ -29,15 +26,12 @@ function formatTime(value) {
 
 export default function DashboardLayout() {
   const { user, logout } = useAuth();
-  const { lastUpdated, isAzure } = useEnvironment();
+  const { lastUpdated } = useEnvironment();
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  const isGoldRoot = pathname === '/dashboard' || pathname === '/dashboard/';
 
-  const title = pathname.endsWith('/peta')
-    ? 'Peta pemantauan'
-    : pathname.endsWith('/data')
-      ? 'Data lingkungan'
-      : 'Ringkasan lingkungan';
+  const title = pathname.endsWith('/data') ? 'Data' : 'Dashboard';
 
   const handleLogout = () => {
     logout();
@@ -69,11 +63,6 @@ export default function DashboardLayout() {
           ))}
         </nav>
 
-        <div className="fs-dash__sidebar-note">
-          <ShieldCheck size={15} />
-          <span>Akses terbatas · demo</span>
-        </div>
-
         <div className="fs-dash__user">
           <div>
             <strong>{user?.name || 'Akses Pemerintah'}</strong>
@@ -91,12 +80,11 @@ export default function DashboardLayout() {
             <span className="fs-eyebrow">DASHBOARD PEMERINTAH</span>
             <h1>{title}</h1>
           </div>
-          <div className="fs-dash__meta">
-            <span className={`fs-data-tag ${isAzure ? 'is-live' : 'is-demo'}`}>
-              {isAzure ? 'Azure Gold' : 'Azure belum tersedia'}
-            </span>
-            <span>Diperbarui {formatTime(lastUpdated)}</span>
-          </div>
+          {!isGoldRoot && (
+            <div className="fs-dash__meta">
+              <span>Diperbarui {formatTime(lastUpdated)}</span>
+            </div>
+          )}
         </header>
 
         <main className="fs-dash__main">

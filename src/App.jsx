@@ -13,6 +13,7 @@ import RiskPage from './pages/RiskPage';
 import AboutPage from './pages/AboutPage';
 import LoginPage from './pages/LoginPage';
 import DashboardHomePage from './pages/DashboardHomePage';
+import DashboardDataPage from './pages/DashboardDataPage';
 
 export default function App() {
   return (
@@ -40,8 +41,8 @@ export default function App() {
             }
           >
             <Route index element={<DashboardHomePage />} />
-            <Route path="peta" element={<MapPage embedded />} />
-            <Route path="data" element={<DataPage embedded />} />
+            <Route path="peta" element={<Navigate to="/dashboard" replace />} />
+            <Route path="data" element={<DashboardDataPage />} />
           </Route>
 
           <Route path="*" element={<Navigate to="/" replace />} />

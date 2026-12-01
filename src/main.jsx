@@ -10,6 +10,7 @@ import './styles/map-improvements.css';
 import './styles/nav-pills.css';
 import './styles/mlops.css';
 import './styles/risk-page.css';
+import './styles/dashboard-gold.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
