@@ -10,6 +10,10 @@ export default defineConfig({
         target: 'https://firms.modaps.eosdis.nasa.gov',
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api\/firms/, '')
+      },
+      '/api': {
+        target: 'http://localhost:7071',
+        changeOrigin: true
       }
     }
   }

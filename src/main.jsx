@@ -6,6 +6,7 @@ import './index.css';
 import './styles/firesense.css';
 import './styles/unified-green.css';
 import './styles/home-poster.css';
+import './styles/dashboard-gold.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

@@ -34,7 +34,7 @@ function downloadCsv(filename, rows) {
 }
 
 export default function DataPage({ embedded = false }) {
-  const { hotspots, airQuality, loading, isDemo, lastUpdated } = useEnvironment();
+  const { hotspots, airQuality, loading, lastUpdated } = useEnvironment();
   const [tab, setTab] = useState('hotspots');
   const [query, setQuery] = useState('');
   const [island, setIsland] = useState('all');
@@ -166,29 +166,22 @@ export default function DataPage({ embedded = false }) {
           <div>
             <span className="fs-eyebrow">DATA LINGKUNGAN</span>
             <h1>Data yang bisa diperiksa.</h1>
-            <p>
-              Tabel titik panas dan kualitas udara dari sumber yang terhubung.
-              Data cadangan selalu diberi label agar tidak disalahartikan sebagai data live.
-            </p>
+            <p>Tabel titik panas dan kualitas udara dari sumber yang terhubung.</p>
           </div>
           <div className="fs-page-head__meta">
-            <span className={`fs-data-tag ${isDemo ? 'is-demo' : 'is-live'}`}>
-              {isDemo ? 'Sebagian cadangan' : 'Data live'}
-            </span>
             <span>Diperbarui {formatTimestamp(lastUpdated)}</span>
           </div>
         </header>
 
         <div className="fs-data-summary">
           <div className="fs-data-summary__stats">
-            <div><span>Total hotspot</span><strong>{formatNumber(hotspots.length)}</strong><small>{isDemo ? 'cadangan' : 'live'}</small></div>
+            <div><span>Total hotspot</span><strong>{formatNumber(hotspots.length)}</strong><small>titik panas</small></div>
             <div><span>FRP ≥ 50 MW</span><strong>{formatNumber(hotspots.filter(h => h.frp >= 50).length)}</strong><small>titik panas tinggi</small></div>
             <div><span>Stasiun udara</span><strong>{formatNumber(airQuality.length)}</strong><small>Open-Meteo</small></div>
           </div>
           <div className="fs-data-summary__chart">
             <div className="fs-data-summary__chart-head">
               <span>Titik panas per pulau</span>
-              <small>{isDemo ? 'sebagian cadangan' : 'data live'}</small>
             </div>
             {islandSummary.length === 0 ? (
               <p className="fs-data-bars-empty">Belum ada data pulau.</p>
