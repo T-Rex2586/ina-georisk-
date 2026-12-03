@@ -1,0 +1,2 @@
+data/backfill/_merged/2023/01/01/0000/air_quality/latest_air_quality.csv filter=lfs diff=lfs merge=lfs -text
+data/backfill/_merged/2023/01/01/0000/weather/latest_weather.csv filter=lfs diff=lfs merge=lfs -text

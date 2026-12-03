@@ -111,5 +111,5 @@ def test_train_config_rejects_target_as_feature(tmp_path) -> None:
 def test_base_config_is_valid_yaml() -> None:
     payload = load_yaml(BASE_PATH)
 
-    assert payload["dataset"]["table"] == "ml_karhutla_features"
+    assert payload["dataset"]["table"] == "ml_georisk_features"
     assert payload["split"]["strategy"] == "time"

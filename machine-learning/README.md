@@ -46,7 +46,7 @@ Container `bronze`/`silver`/`gold` utama dan Synapse milik pemilik akun tidak di
 
 ```
 configs/            base.yaml, backfill.yaml
-data/               raw, interim, processed (gitignored)
+data/               raw/interim (gitignored), backfill & processed (tracked)
 src/
   shared/           config.py, configs.py, logging.py, io.py
   data/             download & backfill
@@ -57,8 +57,33 @@ azure/              pipelines, functions, deployment (Fase 7-8)
 scripts/            utilitas CLI
 tests/              pytest
 docs/               audit & dokumentasi
-models/             artefak model (gitignored)
-artifacts/          metrik & metadata eksperimen (gitignored)
+models/             artefak model (tracked)
+artifacts/          metrik & metadata eksperimen (tracked)
+logs/               log eksperimen (tracked)
+mlruns/             metadata MLflow (tracked)
+build/              hasil build Function App (tracked)
+```
+
+## Data & artefak di repo
+
+Dataset, model, dan artefak eksperimen ikut di-commit agar repo bisa
+direproduksi. Dua file gabungan yang lebih besar dari 100 MB disimpan dengan
+**Git LFS**:
+
+- `data/backfill/_merged/2023/01/01/0000/air_quality/latest_air_quality.csv`
+- `data/backfill/_merged/2023/01/01/0000/weather/latest_weather.csv`
+
+Clone repo dengan Git LFS terpasang:
+
+```powershell
+git lfs install
+git clone https://github.com/rrrambatsigma/machine-learning-georisk.git
+```
+
+Kalau folder `_merged` perlu dibuat ulang dari data per tahun:
+
+```powershell
+python -m scripts.merge_slots --batches 2023,2024,2025,2026
 ```
 
 ## Setup
@@ -83,7 +108,7 @@ Tidak ada access key, connection string, atau SAS token di repo.
 
 ## Status
 
-Rencana bertahap (lihat `C:\Users\Asus\.opencode\plan\lgbm-model-plan.md`):
+Rencana bertahap (lihat dokumentasi di `docs/`):
 
 | Tahap | Isi | Status |
 |---|---|---|

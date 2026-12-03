@@ -1,0 +1,27 @@
+{
+  "full": {
+    "test_pr_auc": 0.6352601711194452,
+    "test_roc_auc": 0.8702778652281635,
+    "test_brier": 0.08932887643320665,
+    "test_f1": 0.5833520305137985,
+    "valid_pr_auc": 0.3419189587638649,
+    "precision_at_100": 0.94
+  },
+  "ablated": {
+    "test_pr_auc": 0.613468621769319,
+    "test_roc_auc": 0.8523017871881835,
+    "test_brier": 0.09164212996891315,
+    "test_f1": 0.5593807292727643,
+    "valid_pr_auc": 0.30754959809438004,
+    "precision_at_100": 0.88
+  },
+  "delta": {
+    "test_pr_auc": -0.0218,
+    "test_roc_auc": -0.018,
+    "test_brier": 0.0023,
+    "test_f1": -0.024,
+    "valid_pr_auc": -0.0344,
+    "precision_at_100": -0.06
+  },
+  "verdict": "sebagian memorisasi provinsi"
+}

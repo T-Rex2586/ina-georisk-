@@ -1,0 +1,28 @@
+{
+  "run_slot": "gate/firms",
+  "generated_at": "2026-12-01T00:26:34.101577+00:00",
+  "mode": "backfill-dry-run",
+  "backfill_range": {
+    "start": "2026-01-01",
+    "end": "2026-01-05"
+  },
+  "summary": {
+    "total_sources": 1,
+    "succeeded": 1,
+    "failed": 0
+  },
+  "totals": {
+    "records": 178
+  },
+  "sources": {
+    "firms": {
+      "status": "success",
+      "records": 178,
+      "output": "firms/latest_hotspots.csv",
+      "history": "firms/history/hotspots_20261201T002634Z.csv",
+      "sha256": "12d29dd10e3f4f68bdaf995e9dff27fb72107e2749e71e5412993c7dca38acd7",
+      "size_mb": 0.019
+    }
+  },
+  "written_at": "2026-12-01T00:26:40.479880+00:00"
+}

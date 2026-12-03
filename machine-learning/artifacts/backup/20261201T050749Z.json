@@ -1,0 +1,38 @@
+{
+  "created_at": "2026-12-01T05:28:20.531483+00:00",
+  "run_id": "20261201T050749Z",
+  "container": "georisk-ml",
+  "prefix": "models/lgbm/20261201T050749Z",
+  "files": [
+    {
+      "name": "feature_list.json",
+      "size_bytes": 619,
+      "sha256": "4ebc2d014d7ed8c1821b6b1d96365e6110b21218d7cab29b2afde71a3e5fe95a"
+    },
+    {
+      "name": "metadata.json",
+      "size_bytes": 2131,
+      "sha256": "99158f79d326bc17ee8d5c4b3de1c0aafad2b53c428ae488f59efb55adbafa2a"
+    },
+    {
+      "name": "metrics.json",
+      "size_bytes": 17932,
+      "sha256": "8633f3ea52c8712744988817324039b0802a33710a2fb690007473aa535be93a"
+    },
+    {
+      "name": "model.pkl",
+      "size_bytes": 671124,
+      "sha256": "0b820df9be71a14ff7ce90b4c7f71f7c4b420bfe74cf2a90c6cc0af0acf3f474"
+    },
+    {
+      "name": "preprocessor.pkl",
+      "size_bytes": 4880,
+      "sha256": "a0fc8a004262216a8e533e17f537d4964c3742a80396aef197545b1e4dc0661c"
+    },
+    {
+      "name": "importance.csv",
+      "size_bytes": 992,
+      "sha256": "ab36fbe24e965ed1c99a51c9ad7347bc27a7c685ae6a3821b32e265dbb91337f"
+    }
+  ]
+}

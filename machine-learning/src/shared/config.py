@@ -58,7 +58,7 @@ class Settings(BaseSettings):
     azure_bronze_container: str = "bronze"
     azure_silver_container: str = "silver"
     azure_gold_container: str = "gold"
-    azure_data_prefix: str = "ml_karhutla_features/"
+    azure_data_prefix: str = "ml_georisk_features/"
     azure_data_format: Literal["csv", "parquet"] = "parquet"
     azure_data_path_pattern: str = "year=*/month=*/*.parquet"
     azure_storage_auth_mode: Literal["azure_identity"] = "azure_identity"

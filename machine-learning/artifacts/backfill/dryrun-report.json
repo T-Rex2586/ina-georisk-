@@ -1,0 +1,186 @@
+{
+  "slot": "2023/01/01/0000",
+  "root": "data\\backfill\\_merged\\2023\\01\\01\\0000",
+  "summary": {
+    "pass": 34,
+    "warn": 1,
+    "fail": 0
+  },
+  "checks": [
+    {
+      "name": "manifest.summary",
+      "status": "pass",
+      "detail": "4 sukses, 0 gagal"
+    },
+    {
+      "name": "air_quality.rows",
+      "status": "pass",
+      "detail": "1304160 baris (harapan 1304160 = 38 kota x 1430 hari x 24 jam)"
+    },
+    {
+      "name": "air_quality.city_count",
+      "status": "pass",
+      "detail": "38 kota (harapan 38)"
+    },
+    {
+      "name": "air_quality.duplicates",
+      "status": "pass",
+      "detail": "0 duplikat (location, timestamp)"
+    },
+    {
+      "name": "air_quality.hours_per_day",
+      "status": "pass",
+      "detail": "0 dari 54340 kombinasi kota-hari tidak punya 24 jam"
+    },
+    {
+      "name": "air_quality.timestamps",
+      "status": "pass",
+      "detail": "0 timestamp tidak valid"
+    },
+    {
+      "name": "air_quality.pm10.null_rate",
+      "status": "pass",
+      "detail": "0.0000% null"
+    },
+    {
+      "name": "air_quality.pm2_5.null_rate",
+      "status": "pass",
+      "detail": "0.0000% null"
+    },
+    {
+      "name": "air_quality.carbon_monoxide.null_rate",
+      "status": "pass",
+      "detail": "0.0000% null"
+    },
+    {
+      "name": "air_quality.nitrogen_dioxide.null_rate",
+      "status": "pass",
+      "detail": "0.0000% null"
+    },
+    {
+      "name": "air_quality.sulphur_dioxide.null_rate",
+      "status": "pass",
+      "detail": "0.0000% null"
+    },
+    {
+      "name": "air_quality.ozone.null_rate",
+      "status": "pass",
+      "detail": "0.0000% null"
+    },
+    {
+      "name": "air_quality.us_aqi.null_rate",
+      "status": "pass",
+      "detail": "0.0000% null"
+    },
+    {
+      "name": "weather.rows",
+      "status": "pass",
+      "detail": "1304160 baris (harapan 1304160 = 38 kota x 1430 hari x 24 jam)"
+    },
+    {
+      "name": "weather.city_count",
+      "status": "pass",
+      "detail": "38 kota (harapan 38)"
+    },
+    {
+      "name": "weather.duplicates",
+      "status": "pass",
+      "detail": "0 duplikat (location, timestamp)"
+    },
+    {
+      "name": "weather.hours_per_day",
+      "status": "pass",
+      "detail": "0 dari 54340 kombinasi kota-hari tidak punya 24 jam"
+    },
+    {
+      "name": "weather.timestamps",
+      "status": "pass",
+      "detail": "0 timestamp tidak valid"
+    },
+    {
+      "name": "weather.temperature_2m.null_rate",
+      "status": "pass",
+      "detail": "0.0000% null"
+    },
+    {
+      "name": "weather.relative_humidity_2m.null_rate",
+      "status": "pass",
+      "detail": "0.0000% null"
+    },
+    {
+      "name": "weather.precipitation.null_rate",
+      "status": "pass",
+      "detail": "0.0000% null"
+    },
+    {
+      "name": "weather.wind_speed_10m.null_rate",
+      "status": "pass",
+      "detail": "0.0000% null"
+    },
+    {
+      "name": "weather.wind_direction_10m.null_rate",
+      "status": "pass",
+      "detail": "0.0000% null"
+    },
+    {
+      "name": "weather.surface_pressure.null_rate",
+      "status": "pass",
+      "detail": "0.0000% null"
+    },
+    {
+      "name": "firms.rows",
+      "status": "pass",
+      "detail": "253597 baris"
+    },
+    {
+      "name": "firms.duplicates",
+      "status": "pass",
+      "detail": "0 duplikat kunci"
+    },
+    {
+      "name": "firms.sensor_family",
+      "status": "pass",
+      "detail": "sensor: MODIS_NRT, MODIS_SP (keluarga: MODIS)"
+    },
+    {
+      "name": "firms.date_coverage",
+      "status": "pass",
+      "detail": "1425/1430 hari (99.7%)"
+    },
+    {
+      "name": "firms.latitude",
+      "status": "pass",
+      "detail": "0 null"
+    },
+    {
+      "name": "firms.longitude",
+      "status": "pass",
+      "detail": "0 null"
+    },
+    {
+      "name": "firms.acq_date",
+      "status": "pass",
+      "detail": "0 null"
+    },
+    {
+      "name": "scar.duplicates",
+      "status": "pass",
+      "detail": "0 duplikat item_id"
+    },
+    {
+      "name": "scar.month_coverage",
+      "status": "warn",
+      "detail": "40/47 bulan (85.1%) — kemungkinan jeda rilis MCD64A1"
+    },
+    {
+      "name": "slot.size_mb",
+      "status": "pass",
+      "detail": "343.9 MB (batas 400.0)"
+    },
+    {
+      "name": "slot.secret_scan",
+      "status": "pass",
+      "detail": "bersih"
+    }
+  ]
+}

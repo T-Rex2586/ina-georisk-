@@ -53,3 +53,8 @@ api/node_modules/
 api/local.settings.json
 api/.staging/
 api/uploaded_blobs.json
+
+# Machine-learning artifacts are tracked (datasets, models, logs)
+!machine-learning/logs/
+!machine-learning/logs/**
+

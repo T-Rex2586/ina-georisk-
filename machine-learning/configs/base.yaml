@@ -3,7 +3,7 @@
 
 dataset:
   # Tabel Gold yang dipakai untuk training & retraining.
-  table: "ml_karhutla_features"
+  table: "ml_georisk_features"
   time_column: "date"
   id_columns: ["location"]
   # Kandidat target (dipilih di Fase 2/3, bukan diasumsikan di sini).

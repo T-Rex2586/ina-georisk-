@@ -1,8 +1,8 @@
 # Konfigurasi training LightGBM (lokal).
-# Dataset: gold/ml_karhutla_features (grain: satu provinsi x satu hari).
+# Dataset: gold/ml_georisk_features (grain: satu provinsi x satu hari).
 
 dataset:
-  table: "ml_karhutla_features"
+  table: "ml_georisk_features"
   time_column: "date"
   entity_column: "location"
   target: "target_fire_risk_next_day"

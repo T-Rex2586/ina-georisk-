@@ -1,0 +1,36 @@
+{
+  "run_slot": "gate/aq-weather",
+  "generated_at": "2026-12-01T00:25:36.213671+00:00",
+  "mode": "backfill-dry-run",
+  "backfill_range": {
+    "start": "2026-01-02",
+    "end": "2026-01-05"
+  },
+  "summary": {
+    "total_sources": 2,
+    "succeeded": 2,
+    "failed": 0
+  },
+  "totals": {
+    "records": 1920
+  },
+  "sources": {
+    "air_quality": {
+      "status": "success",
+      "records": 960,
+      "output": "air_quality/latest_air_quality.csv",
+      "history": "air_quality/history/air_quality_20261201T002536Z.csv",
+      "sha256": "4d5f9ff5a68fc645ccf3cd267f29c84d13a9f6ba523d0a830087621ae33d75a2",
+      "size_mb": 0.115
+    },
+    "weather": {
+      "status": "success",
+      "records": 960,
+      "output": "weather/latest_weather.csv",
+      "history": "weather/history/weather_20261201T002536Z.csv",
+      "sha256": "91e735ffc8d4326745c887a4032685ce9136a2672fd968da58dba2e464709f05",
+      "size_mb": 0.116
+    }
+  },
+  "written_at": "2026-12-01T00:25:39.882332+00:00"
+}

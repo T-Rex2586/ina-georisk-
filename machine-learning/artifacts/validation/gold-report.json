@@ -1,0 +1,70 @@
+{
+  "gold": "data\\processed\\gold\\ml_georisk_features",
+  "summary": {
+    "pass": 11,
+    "warn": 1,
+    "fail": 0
+  },
+  "checks": [
+    {
+      "name": "schema",
+      "status": "pass",
+      "detail": "hilang=[] ekstra=[]"
+    },
+    {
+      "name": "row_count",
+      "status": "pass",
+      "detail": "54340 baris = 38 provinsi x 1430 hari"
+    },
+    {
+      "name": "provinces",
+      "status": "pass",
+      "detail": "38 provinsi"
+    },
+    {
+      "name": "dates",
+      "status": "pass",
+      "detail": "1430 hari"
+    },
+    {
+      "name": "duplicates",
+      "status": "pass",
+      "detail": "0 duplikat"
+    },
+    {
+      "name": "target_nulls",
+      "status": "pass",
+      "detail": "38 null (harap 38)"
+    },
+    {
+      "name": "target_integrity",
+      "status": "pass",
+      "detail": "0 baris tidak cocok dengan D+1"
+    },
+    {
+      "name": "target_binary",
+      "status": "pass",
+      "detail": "0 baris biner salah"
+    },
+    {
+      "name": "date_continuity",
+      "status": "pass",
+      "detail": "0 lompatan tanggal"
+    },
+    {
+      "name": "feature_nulls",
+      "status": "pass",
+      "detail": "null tertinggi: temp_mean 0.0000%"
+    },
+    {
+      "name": "positive_rate",
+      "status": "pass",
+      "detail": "11.01%"
+    },
+    {
+      "name": "parity",
+      "status": "warn",
+      "detail": "63 baris; selisih terbesar: co_mean=1.03e+03, pm2_5_max=131, wind_direction_mean=98.7 (co_mean maks)"
+    }
+  ]
+}

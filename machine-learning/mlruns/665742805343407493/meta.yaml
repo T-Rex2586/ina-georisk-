@@ -1,0 +1,9 @@
+artifact_location: file:E:/machine-learning-georisk/mlruns/665742805343407493
+creation_time: 1796101679981
+effective_trace_archival_retention: null
+experiment_id: '665742805343407493'
+last_update_time: 1796101679981
+lifecycle_stage: active
+name: georisk-local
+trace_location: null
+workspace: default
