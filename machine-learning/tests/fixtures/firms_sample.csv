@@ -1,0 +1,4 @@
+latitude,longitude,brightness,scan,track,acq_date,acq_time,satellite,instrument,confidence,version,frp,daynight,type
+1.06135,117.66885,312.91,1.0,1.0,2026-01-02,49,Terra,MODIS,66,6.1NRT,6.70,D,nominal
+1.10065,117.19391,312.15,1.0,1.0,2026-01-02,49,Terra,MODIS,45,6.1NRT,6.72,D,nominal
+-2.21000,113.90000,330.50,1.0,1.0,2026-01-03,120,Aqua,MODIS,80,6.1NRT,15.10,D,nominal

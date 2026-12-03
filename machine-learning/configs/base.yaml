@@ -1,0 +1,31 @@
+# Konfigurasi dasar proyek: kontrak dataset & strategi split.
+# Target belum ditetapkan; jangan diisi sebelum Fase 2 disetujui.
+
+dataset:
+  # Tabel Gold yang dipakai untuk training & retraining.
+  table: "ml_karhutla_features"
+  time_column: "date"
+  id_columns: ["location"]
+  # Kandidat target (dipilih di Fase 2/3, bukan diasumsikan di sini).
+  # - target_fire_risk_next_day      (klasifikasi biner)
+  # - target_hotspot_count_next_day  (regresi hitung)
+  target: null
+
+split:
+  # Data time series -> split kronologis, bukan acak.
+  strategy: "time"
+  test_size: 0.2
+  validation_size: 0.0
+  # Jarak minimal antar split agar tidak bocor lewat fitur lag/target.
+  purge_days: 1
+
+training:
+  random_seed: 42
+  models:
+    - "dummy"
+    - "logistic_regression"
+    - "random_forest"
+    - "lightgbm"
+
+evaluation:
+  primary_metric: null   # mis. "pr_auc" atau "f1" setelah target ditetapkan

@@ -1,0 +1,6 @@
+sensor,date,sp,nrt
+MODIS_SP,2026-01-01,true,false
+MODIS_SP,2026-01-02,true,false
+MODIS_SP,2026-01-03,true,false
+MODIS_SP,2026-01-04,true,false
+MODIS_SP,2026-01-05,false,true
