@@ -20,13 +20,27 @@ oleh repo ini. Notebook dan pipeline-nya tetap menjadi tanggung jawab platform d
 
 ## Sumber data
 
-| Layer | Container | Isi |
+| Layer | Lokasi di `georisk-ml` | Isi |
 |---|---|---|
-| Bronze | `bronze` | snapshot scraping: `runs/YYYY/MM/DD/HHMM/<sumber>/latest_*` |
-| Silver | `silver` | Parquet bersih: `air_quality`, `weather`, `firms`, `magma`, `mcd_burned_scar` |
-| Gold | `gold` | 8 tabel analitik + `ml_karhutla_features` (dataset ML) |
+| Bronze | `bronze/runs/2023/01/01/0000/` | 4 CSV mentah 2023–2026 (343,9 MB) |
+| Silver | `silver/` | Parquet per jam, 38 provinsi (41,1 MB) |
+| Gold | `gold/ml_georisk_features/` | 54.340 baris × 34 kolom |
+| Serving | `gold/_serving/` | `latest.parquet`, `history.parquet` untuk API |
+| Model | `models/lgbm/<run_id>/` | artifact LightGBM + manifest |
 
-Dataset ML: `gold/ml_karhutla_features`, grain `(location, date)`, 10 kota.
+Dataset ML: `ml_georisk_features`, grain `(location, date)`, 38 provinsi, 2023–2026.
+Container `bronze`/`silver`/`gold` utama dan Synapse milik pemilik akun tidak diubah.
+
+## Dokumentasi
+
+| Dokumen | Isi |
+|---|---|
+| `docs/bab4-hasil-pembahasan.md` | Bab 4 hasil dan pembahasan (siap laporan) |
+| `docs/rangkuman-func-app.md` | rangkuman kronologis sampai Function App |
+| `docs/laporan-proyek.md` | laporan lengkap seluruh fase |
+| `docs/phase0-audit.md` | audit dan hasil tiap tahap |
+| `docs/project-summary.md` | ringkasan proyek |
+| `docs/handoff-frontend.md` | panduan untuk tim frontend |
 
 ## Struktur repo
 
