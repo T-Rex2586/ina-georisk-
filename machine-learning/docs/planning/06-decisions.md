@@ -41,6 +41,7 @@
 | D-029 | Jadwal retraining | Bulanan tanggal 10 pukul 02.00 WIB | Memberi waktu latensi MCD64A1 | LOCKED |
 | D-030 | Deploy Function App | `--build-remote true` wajib untuk zip deploy | Zip biasa menghasilkan 404 karena dependency tidak terpasang | LOCKED |
 | D-031 | Identitas Azure | Workspace + cluster `Storage Blob Data Contributor` pada `georisk-ml`; Function App `Storage Blob Data Reader` | Tanpa account key | LOCKED |
+| D-032 | Bukti 3x retraining | Tiga fold rolling-origin: test 2024 H2, 2026 Q1, 2026 H2; hyperparameter tetap; fold historis tidak dipromosikan | Memenuhi syarat 3x retraining tanpa test leakage | LOCKED |
 
 ---
 
@@ -82,6 +83,7 @@ Keputusan ini final untuk Fase 0. Perubahan berikutnya dicatat sebagai `D-016`, 
 | 2026-12-04 | D-017..D-019 | Model lean + top-k + lift | Prevalence shift validasi vs test |
 | 2026-12-04 | D-020..D-022 | Deploy Function App baru + adapter web | Flex lama tidak mendukung zip deploy |
 | 2026-12-04 | D-023..D-031 | Automated retraining Azure ML + pointer model | Model otomatis, promote non-inferior, serving tanpa redeploy |
+| 2026-12-04 | D-032 | Tiga fold rolling-origin untuk bukti 3x retraining | Syarat dosen; test out-of-time tanpa tuning |
 
 ---
 

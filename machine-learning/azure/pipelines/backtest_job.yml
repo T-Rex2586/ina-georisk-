@@ -1,0 +1,43 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+type: command
+experiment_name: georisk-retrain-backtest
+display_name: georisk-backtest
+description: Retraining lean D-D+2 dengan split rolling-origin (tanpa promosi)
+code: ../../
+command: >-
+  python -m src.pipelines.retrain_lean
+  --dataset ${{inputs.data}}
+  --config experiments/lgbm-province-d0d2.yaml
+  --model-dir ${{outputs.model}}
+  --artifact-dir ${{outputs.artifacts}}
+  --train-end ${{inputs.train_end}}
+  --valid-start ${{inputs.valid_start}}
+  --valid-end ${{inputs.valid_end}}
+  --test-start ${{inputs.test_start}}
+  --test-end ${{inputs.test_end}}
+environment: azureml:georisk-training-env@latest
+compute: azureml:georisk-cluster
+inputs:
+  data:
+    type: uri_file
+    path: azureml:ml-province-day-local@latest
+  train_end:
+    type: string
+    default: "2025-12-31"
+  valid_start:
+    type: string
+    default: "2026-01-01"
+  valid_end:
+    type: string
+    default: "2026-06-30"
+  test_start:
+    type: string
+    default: "2026-07-01"
+  test_end:
+    type: string
+    default: "2026-09-28"
+outputs:
+  model:
+    type: uri_folder
+  artifacts:
+    type: uri_folder

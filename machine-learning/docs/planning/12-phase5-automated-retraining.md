@@ -176,7 +176,16 @@ az functionapp deployment source config-zip `
 
 ---
 
-## 8. Rollback
+## 8. Bukti 3x retraining
+
+Tiga siklus rolling-origin (2024 H2, 2026 Q1, 2026 H2) sudah dijalankan di
+Azure ML dan didokumentasikan di [`13-retraining-3x.md`](13-retraining-3x.md).
+Fold historis tidak dipromosikan; model production tetap mengikuti pointer
+`current.json`.
+
+---
+
+## 9. Rollback
 
 1. Baca `models/province-d0d2/champion.json` untuk run sebelumnya (jika disimpan).
 2. Ubah `current.json` ke `models/province-d0d2/lean-20261204` atau run yang valid.
@@ -185,7 +194,7 @@ az functionapp deployment source config-zip `
 
 ---
 
-## 9. Limitasi
+## 10. Limitasi
 
 - Retraining otomatis saat ini berarti **model** otomatis, bukan **data** otomatis.
 - Metrik test tetap prevalence-inflated; gunakan lift/top-k untuk klaim operasional.

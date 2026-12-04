@@ -12,6 +12,7 @@
 **Fase 3:** SELESAI 2026-12-04 — lihat [`10-phase3-model-audit.md`](10-phase3-model-audit.md).
 **Fase 4:** SELESAI 2026-12-04 — lihat [`11-phase4-deployment.md`](11-phase4-deployment.md).
 **Fase 5:** SELESAI (model retraining otomatis; data refresh belum) 2026-12-04 — lihat [`12-phase5-automated-retraining.md`](12-phase5-automated-retraining.md).
+**Bukti 3x retraining:** SELESAI 2026-12-04 — lihat [`13-retraining-3x.md`](13-retraining-3x.md).
 
 ---
 
@@ -53,6 +54,7 @@ Keputusan yang masih terbuka dan default sementaranya ada di [`06-decisions.md`]
 | [`10-phase3-model-audit.md`](10-phase3-model-audit.md) | Audit Fase 3: split, baseline, model, top-k, spatial |
 | [`11-phase4-deployment.md`](11-phase4-deployment.md) | Deployment Function App, endpoint, web |
 | [`12-phase5-automated-retraining.md`](12-phase5-automated-retraining.md) | Azure ML retraining otomatis, promosi, pointer, schedule |
+| [`13-retraining-3x.md`](13-retraining-3x.md) | Bukti 3 siklus retraining rolling-origin |
 | [`99-history/`](99-history/) | Planning sebelumnya (superseded, referensi) |
 
 ---

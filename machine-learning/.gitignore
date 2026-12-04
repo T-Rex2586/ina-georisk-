@@ -33,6 +33,7 @@ logs/azureml_*/
 logs/pipeline_*/
 logs/promote_*/
 logs/retrain_*/
+logs/backtest_*/
 logs/model_probe/
 logs/child_train*.json
 logs/functions_list.json

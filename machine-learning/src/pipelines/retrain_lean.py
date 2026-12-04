@@ -14,6 +14,11 @@ from src.shared.io import ensure_dir, utc_now_iso, write_json
 from src.training.evaluate import binary_metrics
 from src.training.province_model import (
     ISLAND_MAP,
+    TEST_END,
+    TEST_START,
+    TRAIN_END,
+    VALID_END,
+    VALID_START,
     _apply_calibration,
     _bootstrap_pr_auc,
     _ece,
@@ -85,13 +90,25 @@ def main() -> None:
     parser.add_argument("--account", default="georisk")
     parser.add_argument("--container", default="georisk-ml")
     parser.add_argument("--model-prefix", default="models/province-d0d2")
+    parser.add_argument("--train-end", default=TRAIN_END)
+    parser.add_argument("--valid-start", default=VALID_START)
+    parser.add_argument("--valid-end", default=VALID_END)
+    parser.add_argument("--test-start", default=TEST_START)
+    parser.add_argument("--test-end", default=TEST_END)
     args = parser.parse_args()
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(levelname)s | %(message)s")
     config = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
     features = [feature for feature in config["features"] if feature != "hotspot_count"]
     frame = load_dataset(Path(args.dataset))
-    train, valid, test = temporal_split(frame)
+    train, valid, test = temporal_split(
+        frame,
+        train_end=args.train_end,
+        valid_start=args.valid_start,
+        valid_end=args.valid_end,
+        test_start=args.test_start,
+        test_end=args.test_end,
+    )
 
     preprocessor = _fit_preprocessor(features, [], train)
     model = _fit_lgbm(PARAMS, preprocessor, train, valid, features, [])
@@ -130,6 +147,13 @@ def main() -> None:
             "excluded_features": ["hotspot_count", "province"],
             "features": features,
             "calibration": calibration["method"],
+            "split": {
+                "train_end": args.train_end,
+                "valid_start": args.valid_start,
+                "valid_end": args.valid_end,
+                "test_start": args.test_start,
+                "test_end": args.test_end,
+            },
         },
     )
     predictions = test[["province", "date", "label_d0_d2"]].copy()
@@ -138,6 +162,13 @@ def main() -> None:
 
     metrics = {
         "run_id": run_id,
+        "split": {
+            "train_end": args.train_end,
+            "valid_start": args.valid_start,
+            "valid_end": args.valid_end,
+            "test_start": args.test_start,
+            "test_end": args.test_end,
+        },
         "valid": binary_metrics(y_valid, p_valid),
         "test": binary_metrics(y_test, p_test),
         "ece_valid": _ece(y_valid, p_valid),
