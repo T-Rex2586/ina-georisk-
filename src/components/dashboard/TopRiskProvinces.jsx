@@ -1,11 +1,8 @@
-import React, { useEffect, useRef } from 'react';
+﻿import React, { useEffect, useRef } from 'react';
 import Chart from 'chart.js/auto';
+import { CHART_THEME, RISK_LEVEL_COLORS } from './chartTheme';
 
-const RISK_COLORS = {
-  Rendah: '#6fbf73',
-  Sedang: '#e3b341',
-  Tinggi: '#e5484d'
-};
+const RISK_COLORS = RISK_LEVEL_COLORS;
 
 export default function TopRiskProvinces({ rows = [], onSelectProvince }) {
   const canvasRef = useRef(null);
@@ -27,7 +24,7 @@ export default function TopRiskProvinces({ rows = [], onSelectProvince }) {
           {
             label: 'Composite risk',
             data: sorted.map((row) => row.compositeRiskScore),
-            backgroundColor: sorted.map((row) => RISK_COLORS[row.riskLevel] || '#8fb8d8'),
+            backgroundColor: sorted.map((row) => RISK_COLORS[row.riskLevel] || CHART_THEME.teal),
             borderRadius: 4,
             barPercentage: 0.7
           }
@@ -40,14 +37,14 @@ export default function TopRiskProvinces({ rows = [], onSelectProvince }) {
         plugins: {
           legend: { display: false },
           tooltip: {
-            backgroundColor: 'rgba(7, 19, 14, 0.95)',
-            borderColor: 'rgba(233, 237, 227, 0.18)',
+            backgroundColor: CHART_THEME.tooltipBg,
+            borderColor: CHART_THEME.tooltipBorder,
             borderWidth: 1,
             callbacks: {
               afterLabel: (context) => {
                 const row = sorted[context.dataIndex];
                 if (!row) return '';
-                return `Fire ${row.fireRiskScore ?? '—'} · Air ${row.airQualityRiskScore ?? '—'} · ${row.riskLevel}`;
+                return `Fire ${row.fireRiskScore ?? 'â€”'} Â· Air ${row.airQualityRiskScore ?? 'â€”'} Â· ${row.riskLevel}`;
               }
             }
           }
@@ -56,11 +53,11 @@ export default function TopRiskProvinces({ rows = [], onSelectProvince }) {
           x: {
             min: 0,
             max: 100,
-            ticks: { color: '#a6b5aa' },
-            grid: { color: 'rgba(233, 237, 227, 0.06)' }
+            ticks: { color: CHART_THEME.axis },
+            grid: { color: CHART_THEME.grid }
           },
           y: {
-            ticks: { color: '#e9ede3' },
+            ticks: { color: CHART_THEME.text },
             grid: { display: false }
           }
         },
@@ -90,3 +87,4 @@ export default function TopRiskProvinces({ rows = [], onSelectProvince }) {
     </div>
   );
 }
+

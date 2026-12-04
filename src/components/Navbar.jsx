@@ -6,7 +6,7 @@ import { useAuth } from '../context/AuthContext';
 const links = [
   { to: '/', label: 'Beranda', end: true },
   { to: '/peta', label: 'Peta' },
-  { to: '/risiko', label: 'Risiko' },
+  { to: '/risiko', label: 'Prediksi' },
   { to: '/dashboard', label: 'Dashboard', restricted: true }
 ];
 

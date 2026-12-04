@@ -5,6 +5,16 @@
     "AzureWebJobsStorage": "UseDevelopmentStorage=true",
     "GOLD_CONTAINER_SAS_URL": "https://georisk.blob.core.windows.net/gold?<SAS_READ_ONLY>",
     "CACHE_TTL_SECONDS": "600",
+    "ML_API_BASE_URL": "https://georisk-province-func.azurewebsites.net",
+    "ML_FUNCTION_KEY": "<isi-function-key-predict>",
+    "ML_TOKEN_SECRET": "<isi-secret-acak-panjang>",
+    "ML_REGISTRATION_KEY": "<isi-kunci-registrasi-eksternal>",
+    "ML_TOKEN_TTL_SECONDS": "43200",
+    "ML_RATE_LIMIT_PER_HOUR": "60",
+    "ML_SERIES_MAX_DAYS": "90",
+    "ML_PREDICT_MAX_ROWS": "100",
+    "DASHBOARD_SOURCE": "gold",
+    "DASHBOARD_HOTSPOT_DAYS": "14",
     "SYNAPSE_SERVER": "synapse-georisk-ondemand.sql.azuresynapse.net",
     "SYNAPSE_DATABASE": "tcba_dashboard",
     "SYNAPSE_AUTH": "sql",
@@ -31,7 +41,6 @@
     "ALERT_DAILY_DIGEST": "true",
     "ALERT_DIGEST_HOUR": "7",
     "ALERT_STATE_CONTAINER": "notifier-state",
-    "APP_BASE_URL": "https://wonderful-coast-09ea17000.4.azurestaticapps.net",
-    "ML_API_BASE_URL": "https://georisk-province-func.azurewebsites.net"
+    "APP_BASE_URL": "https://wonderful-coast-09ea17000.4.azurestaticapps.net"
   }
 }

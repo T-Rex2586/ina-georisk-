@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import Chart from 'chart.js/auto';
+import { CHART_THEME, alpha } from './chartTheme';
 
 function formatDateLabel(iso) {
   if (!iso) return '';
@@ -22,35 +23,28 @@ export default function NationalTrendChart({ rows = [] }) {
         labels: rows.map((row) => formatDateLabel(row.date)),
         datasets: [
           {
-            type: 'line',
-            label: 'Rata-rata PM2.5',
-            data: rows.map((row) => row.nationalAvgPm25),
-            borderColor: '#ff873d',
-            backgroundColor: 'rgba(255, 135, 61, 0.18)',
-            borderWidth: 2,
-            tension: 0.35,
-            pointRadius: 3,
-            yAxisID: 'y'
+            type: 'bar',
+            label: 'Total titik panas',
+            data: rows.map((row) => row.totalHotspots),
+            backgroundColor: alpha(CHART_THEME.amber, 0.42),
+            hoverBackgroundColor: alpha(CHART_THEME.amber, 0.65),
+            borderRadius: 4,
+            barPercentage: 0.55,
+            yAxisID: 'y1'
           },
           {
             type: 'line',
             label: 'AQI maksimum',
             data: rows.map((row) => row.nationalMaxAqi),
-            borderColor: '#e5484d',
-            backgroundColor: 'rgba(229, 72, 77, 0.14)',
+            borderColor: CHART_THEME.coral,
+            backgroundColor: alpha(CHART_THEME.coral, 0.14),
             borderWidth: 2,
             tension: 0.35,
             pointRadius: 3,
-            yAxisID: 'y1'
-          },
-          {
-            type: 'bar',
-            label: 'Total hotspot',
-            data: rows.map((row) => row.totalHotspots),
-            backgroundColor: 'rgba(227, 179, 65, 0.45)',
-            borderRadius: 4,
-            barPercentage: 0.55,
-            yAxisID: 'y1'
+            pointBackgroundColor: CHART_THEME.coral,
+            pointBorderColor: CHART_THEME.coral,
+            fill: true,
+            yAxisID: 'y'
           }
         ]
       },
@@ -60,30 +54,30 @@ export default function NationalTrendChart({ rows = [] }) {
         interaction: { mode: 'index', intersect: false },
         plugins: {
           legend: {
-            labels: { color: '#e9ede3', boxWidth: 12, usePointStyle: true }
+            labels: { color: CHART_THEME.legend, boxWidth: 12, usePointStyle: true }
           },
           tooltip: {
-            backgroundColor: 'rgba(7, 19, 14, 0.95)',
-            borderColor: 'rgba(233, 237, 227, 0.18)',
+            backgroundColor: CHART_THEME.tooltipBg,
+            borderColor: CHART_THEME.tooltipBorder,
             borderWidth: 1
           }
         },
         scales: {
           x: {
-            ticks: { color: '#a6b5aa' },
+            ticks: { color: CHART_THEME.axis },
             grid: { display: false }
           },
           y: {
             position: 'left',
-            ticks: { color: '#a6b5aa' },
-            grid: { color: 'rgba(233, 237, 227, 0.06)' },
-            title: { display: true, text: 'PM2.5', color: '#a6b5aa' }
+            ticks: { color: CHART_THEME.axis },
+            grid: { color: CHART_THEME.grid },
+            title: { display: true, text: 'AQI', color: CHART_THEME.muted }
           },
           y1: {
             position: 'right',
-            ticks: { color: '#a6b5aa' },
+            ticks: { color: CHART_THEME.axis },
             grid: { drawOnChartArea: false },
-            title: { display: true, text: 'AQI / Hotspot', color: '#a6b5aa' }
+            title: { display: true, text: 'Titik panas', color: CHART_THEME.muted }
           }
         }
       }

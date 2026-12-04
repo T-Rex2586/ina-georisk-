@@ -6,12 +6,9 @@ import {
   percentLegendLabels,
   withPercentages
 } from './chartPercentUtils';
+import { CHART_THEME, HOTSPOT_INTENSITY_COLORS } from './chartTheme';
 
-const COLORS = {
-  Rendah: '#facc15',
-  Sedang: '#fb923c',
-  Tinggi: '#dc2626'
-};
+const COLORS = HOTSPOT_INTENSITY_COLORS;
 
 export default function HotspotIntensityChart({ rows = [] }) {
   const canvasRef = useRef(null);
@@ -23,7 +20,7 @@ export default function HotspotIntensityChart({ rows = [] }) {
 
     const data = withPercentages(rows);
     const colors = data.map(
-      (row) => COLORS[row.intensityClass] || '#8fb8d8'
+      (row) => COLORS[row.intensityClass] || CHART_THEME.teal
     );
     const percentages = data.map((row) => row.percentage);
 
@@ -47,7 +44,7 @@ export default function HotspotIntensityChart({ rows = [] }) {
           legend: {
             position: 'bottom',
             labels: {
-              color: '#e9ede3',
+              color: CHART_THEME.legend,
               usePointStyle: true,
               boxWidth: 10,
               generateLabels: () =>
@@ -55,6 +52,9 @@ export default function HotspotIntensityChart({ rows = [] }) {
             }
           },
           tooltip: {
+            backgroundColor: CHART_THEME.tooltipBg,
+            borderColor: CHART_THEME.tooltipBorder,
+            borderWidth: 1,
             callbacks: {
               label: (context) => {
                 const row = data[context.dataIndex];

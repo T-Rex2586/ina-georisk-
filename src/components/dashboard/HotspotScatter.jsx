@@ -1,11 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import Chart from 'chart.js/auto';
+import { CHART_THEME, HOTSPOT_INTENSITY_COLORS } from './chartTheme';
 
-const COLORS = {
-  Rendah: '#facc15',
-  Sedang: '#fb923c',
-  Tinggi: '#dc2626'
-};
+const COLORS = HOTSPOT_INTENSITY_COLORS;
 
 export default function HotspotScatter({ rows = [] }) {
   const canvasRef = useRef(null);
@@ -31,7 +28,8 @@ export default function HotspotScatter({ rows = [] }) {
             pointRadius: 4,
             pointHoverRadius: 6,
             pointBackgroundColor: points.map(
-              (point) => COLORS[point.meta.fireIntensityClass] || '#8fb8d8'
+              (point) =>
+                COLORS[point.meta.fireIntensityClass] || CHART_THEME.blue
             )
           }
         ]
@@ -42,8 +40,8 @@ export default function HotspotScatter({ rows = [] }) {
         plugins: {
           legend: { display: false },
           tooltip: {
-            backgroundColor: 'rgba(7, 19, 14, 0.95)',
-            borderColor: 'rgba(233, 237, 227, 0.18)',
+            backgroundColor: CHART_THEME.tooltipBg,
+            borderColor: CHART_THEME.tooltipBorder,
             borderWidth: 1,
             callbacks: {
               label: (context) => {
@@ -59,14 +57,14 @@ export default function HotspotScatter({ rows = [] }) {
         },
         scales: {
           x: {
-            title: { display: true, text: 'FRP (MW)', color: '#a6b5aa' },
-            ticks: { color: '#a6b5aa' },
-            grid: { color: 'rgba(233, 237, 227, 0.06)' }
+            title: { display: true, text: 'FRP (MW)', color: CHART_THEME.muted },
+            ticks: { color: CHART_THEME.axis },
+            grid: { color: CHART_THEME.grid }
           },
           y: {
-            title: { display: true, text: 'Brightness (K)', color: '#a6b5aa' },
-            ticks: { color: '#a6b5aa' },
-            grid: { color: 'rgba(233, 237, 227, 0.06)' }
+            title: { display: true, text: 'Brightness (K)', color: CHART_THEME.muted },
+            ticks: { color: CHART_THEME.axis },
+            grid: { color: CHART_THEME.grid }
           }
         }
       }
