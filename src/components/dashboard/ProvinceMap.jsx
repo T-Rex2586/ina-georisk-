@@ -1,11 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import L from 'leaflet';
+import { CHART_THEME, RISK_LEVEL_COLORS } from './chartTheme';
 
-const RISK_COLORS = {
-  Rendah: '#6fbf73',
-  Sedang: '#e3b341',
-  Tinggi: '#e5484d'
-};
+const RISK_COLORS = RISK_LEVEL_COLORS;
 
 function escapeHtml(value) {
   return String(value ?? '')
@@ -42,7 +39,7 @@ export default function ProvinceMap({ rows = [], onSelectProvince }) {
       if (!Number.isFinite(Number(row.latitude)) || !Number.isFinite(Number(row.longitude))) {
         return;
       }
-      const color = RISK_COLORS[row.riskLevel] || '#8fb8d8';
+      const color = RISK_COLORS[row.riskLevel] || CHART_THEME.teal;
       const radius = 8 + Math.min(8, (Number(row.compositeRiskScore) || 0) / 12);
       const marker = L.circleMarker([Number(row.latitude), Number(row.longitude)], {
         radius,

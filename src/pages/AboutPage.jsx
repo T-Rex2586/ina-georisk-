@@ -122,7 +122,7 @@ export default function AboutPage() {
           </div>
           <div className="fs-about-links">
             <Link to="/peta">Peta risiko <ArrowRight size={13} /></Link>
-            <Link to="/risiko">Risiko wilayah <ArrowRight size={13} /></Link>
+            <Link to="/risiko">Prediksi risiko <ArrowRight size={13} /></Link>
             <Link to="/wilayah">Data wilayah <ArrowRight size={13} /></Link>
           </div>
         </section>

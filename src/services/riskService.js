@@ -1,11 +1,13 @@
-import { fetchJson } from './dataApi';
+import { fetchJson, postJson } from './dataApi';
 
 /**
  * Kontrak MLOps FireSense.
  *
- * Semua UI yang bergantung pada model hanya membaca dua endpoint ini:
- *   GET /api/risk?province=<kode>&days=<n>
- *   GET /api/model/meta
+ * Semua UI yang bergantung pada model membaca endpoint BFF:
+ *   GET /api/ml/risk?province=<kode>&days=<n>
+ *   GET /api/ml/risk/latest
+ *   GET /api/ml/risk/history?province=<nama>&days=<n>
+ *   GET /api/ml/model/meta
  *
  * Aturan: kalau endpoint belum ada atau bentuk responsnya tidak sesuai,
  * fungsi di sini mengembalikan null. Tidak ada angka pengganti, tidak ada
@@ -26,6 +28,9 @@ export const RISK_LEVELS = {
 
 const METRIC_LABELS = {
   auc: 'AUC',
+  pr_auc: 'PR-AUC',
+  roc_auc: 'ROC-AUC',
+  brier: 'Brier',
   f1: 'F1',
   precision: 'Presisi',
   recall: 'Recall',
@@ -73,10 +78,19 @@ export function normalizeRisk(payload) {
   const score = numberOrNull(data.score);
   if (score === null) return null;
 
+  const province =
+    data.province && typeof data.province === 'object'
+      ? data.province.name || null
+      : data.province || null;
+  const provinceCode =
+    data.province && typeof data.province === 'object'
+      ? data.province.code || null
+      : null;
   const levelKey = String(data.level || '').toLowerCase();
 
   return {
-    province: data.province || null,
+    province,
+    provinceCode,
     score: Math.max(0, Math.min(100, score)),
     level: RISK_LEVELS[levelKey] ? levelKey : null,
     confidence: ratioOrNull(data.confidence),
@@ -99,8 +113,8 @@ export function normalizeModelMeta(payload) {
     }))
     .filter(item => item.value !== null);
 
-  const features = Array.isArray(data.features)
-    ? data.features.filter(item => typeof item === 'string').slice(0, 12)
+  const allFeatures = Array.isArray(data.features)
+    ? data.features.filter((item) => typeof item === 'string')
     : [];
 
   return {
@@ -108,7 +122,8 @@ export function normalizeModelMeta(payload) {
     trainedAt: data.trainedAt ? String(data.trainedAt) : null,
     trainRows: numberOrNull(data.trainRows),
     metrics,
-    features,
+    features: allFeatures.slice(0, 12),
+    allFeatures,
     lastRun: data.lastRun && typeof data.lastRun === 'object'
       ? {
           status: data.lastRun.status ? String(data.lastRun.status) : null,
@@ -116,6 +131,109 @@ export function normalizeModelMeta(payload) {
         }
       : null
   };
+}
+
+export function normalizeLatestRisks(payload) {
+  const items = Array.isArray(payload?.predictions)
+    ? payload.predictions
+    : Array.isArray(payload?.items)
+      ? payload.items
+      : [];
+
+  return {
+    validDate: payload?.valid_date || null,
+    horizon: payload?.horizon || null,
+    modelVersion: payload?.model_version || null,
+    topk: payload?.topk || null,
+    items: items
+      .map((item) => ({
+        province: item.province ? String(item.province) : '',
+        date: item.date ? String(item.date) : null,
+        probability: ratioOrNull(item.risk_probability),
+        flag: item.risk_flag === 1 || item.risk_flag === true,
+        rank: numberOrNull(item.rank),
+        tier: item.tier ? String(item.tier) : null,
+        drivers: Array.isArray(item.top_drivers)
+          ? item.top_drivers.filter((value) => typeof value === 'string').slice(0, 5)
+          : []
+      }))
+      .filter((item) => item.province)
+  };
+}
+
+export function normalizeRiskHistory(payload) {
+  const points = Array.isArray(payload?.points) ? payload.points : [];
+
+  return {
+    province: payload?.province || null,
+    days: numberOrNull(payload?.days),
+    modelVersion: payload?.model_version || null,
+    points: points
+      .map((point) => ({
+        date: point.date ? String(point.date) : null,
+        probability: ratioOrNull(point.risk_probability),
+        flag: point.risk_flag === 1 || point.risk_flag === true,
+        tier: point.tier ? String(point.tier) : null,
+        actualNextDay:
+          point.actual_d0_d2 === null || point.actual_d0_d2 === undefined
+            ? null
+            : numberOrNull(point.actual_d0_d2)
+      }))
+      .filter((point) => point.date)
+  };
+}
+
+export function normalizeSeries(payload) {
+  const points = Array.isArray(payload?.points) ? payload.points : [];
+  const metrics = Array.isArray(payload?.metrics) ? payload.metrics : [];
+
+  return {
+    province: payload?.province || null,
+    metrics,
+    points: points
+      .map((point) => {
+        const row = { date: point.date ? String(point.date) : null };
+        metrics.forEach((metric) => {
+          row[metric] = numberOrNull(point[metric]);
+        });
+        return row;
+      })
+      .filter((point) => point.date)
+  };
+}
+
+export async function fetchSeries({
+  province,
+  metrics = ['hotspot_count', 'frp_max', 'scar_pixels_30d'],
+  start,
+  end
+} = {}) {
+  if (!mlopsEnabled) return null;
+
+  const name = String(province ?? '').trim();
+  if (!name) return null;
+
+  const params = new URLSearchParams();
+  params.set('province', name);
+  params.set('metrics', metrics.join(','));
+  if (start) params.set('start', start);
+  if (end) params.set('end', end);
+
+  try {
+    const payload = await fetchJson(`/ml/series?${params.toString()}`, {
+      timeoutMs: 30000
+    });
+    return normalizeSeries(payload);
+  } catch (err) {
+    console.info('[mlops] Endpoint /ml/series belum tersedia:', err.message);
+    return null;
+  }
+}
+
+export async function predictManual(payload) {
+  if (!mlopsEnabled) return null;
+
+  return postJson('/ml/predict', payload, { timeoutMs: 60000 });
 }
 
 export async function fetchRisk({ province, days = 7 } = {}) {
@@ -126,11 +244,12 @@ export async function fetchRisk({ province, days = 7 } = {}) {
 
   try {
     const payload = await fetchJson(
-      `/risk?province=${encodeURIComponent(code)}&days=${encodeURIComponent(days)}`
+      `/ml/risk?province=${encodeURIComponent(code)}&days=${encodeURIComponent(days)}`,
+      { timeoutMs: 30000 }
     );
     return normalizeRisk(payload);
   } catch (err) {
-    console.info('[mlops] Endpoint /risk belum tersedia:', err.message);
+    console.info('[mlops] Endpoint /ml/risk belum tersedia:', err.message);
     return null;
   }
 }
@@ -139,10 +258,40 @@ export async function fetchModelMeta() {
   if (!mlopsEnabled) return null;
 
   try {
-    const payload = await fetchJson('/model/meta');
+    const payload = await fetchJson('/ml/model/meta', { timeoutMs: 30000 });
     return normalizeModelMeta(payload);
   } catch (err) {
-    console.info('[mlops] Endpoint /model/meta belum tersedia:', err.message);
+    console.info('[mlops] Endpoint /ml/model/meta belum tersedia:', err.message);
+    return null;
+  }
+}
+
+export async function fetchLatestRisks() {
+  if (!mlopsEnabled) return null;
+
+  try {
+    const payload = await fetchJson('/ml/risk/latest', { timeoutMs: 30000 });
+    return normalizeLatestRisks(payload);
+  } catch (err) {
+    console.info('[mlops] Endpoint /ml/risk/latest belum tersedia:', err.message);
+    return null;
+  }
+}
+
+export async function fetchRiskHistory({ province, days = 30 } = {}) {
+  if (!mlopsEnabled) return null;
+
+  const name = String(province ?? '').trim();
+  if (!name) return null;
+
+  try {
+    const payload = await fetchJson(
+      `/ml/risk/history?province=${encodeURIComponent(name)}&days=${encodeURIComponent(days)}`,
+      { timeoutMs: 30000 }
+    );
+    return normalizeRiskHistory(payload);
+  } catch (err) {
+    console.info('[mlops] Endpoint /ml/risk/history belum tersedia:', err.message);
     return null;
   }
 }

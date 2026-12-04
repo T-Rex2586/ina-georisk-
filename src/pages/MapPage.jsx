@@ -528,7 +528,7 @@ export default function MapPage({ embedded = false }) {
       <div className="fs-map-hint">
         <span>Klik marker untuk detail</span>
         <Link to={embedded ? '/dashboard/data' : '/risiko'}>
-          {embedded ? 'Lihat tabel data' : 'Lihat skor risiko'} <ArrowRight size={13} />
+          {embedded ? 'Lihat tabel data' : 'Lihat prediksi risiko'} <ArrowRight size={13} />
         </Link>
       </div>
     </div>

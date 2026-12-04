@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Chart from 'chart.js/auto';
+import { AQI_CATEGORY_COLORS, CHART_THEME } from './chartTheme';
 
 const METRICS = [
   { key: 'temperature', label: 'Suhu (°C)' },
@@ -7,13 +8,6 @@ const METRICS = [
   { key: 'windSpeed', label: 'Angin (m/s)' },
   { key: 'precipitation', label: 'Presipitasi (mm)' }
 ];
-
-const COLORS = {
-  Baik: '#6fbf73',
-  Sedang: '#e3b341',
-  'Tidak Sehat (Sensitif)': '#f08c3a',
-  'Tidak Sehat': '#e5484d'
-};
 
 export default function WeatherScatter({ rows = [] }) {
   const [metric, setMetric] = useState('temperature');
@@ -41,7 +35,8 @@ export default function WeatherScatter({ rows = [] }) {
             pointRadius: 5,
             pointHoverRadius: 7,
             pointBackgroundColor: points.map(
-              (point) => COLORS[point.meta.aqiCategory] || '#8fb8d8'
+              (point) =>
+                AQI_CATEGORY_COLORS[point.meta.aqiCategory] || CHART_THEME.blue
             )
           }
         ]
@@ -52,8 +47,8 @@ export default function WeatherScatter({ rows = [] }) {
         plugins: {
           legend: { display: false },
           tooltip: {
-            backgroundColor: 'rgba(7, 19, 14, 0.95)',
-            borderColor: 'rgba(233, 237, 227, 0.18)',
+            backgroundColor: CHART_THEME.tooltipBg,
+            borderColor: CHART_THEME.tooltipBorder,
             borderWidth: 1,
             callbacks: {
               label: (context) => {
@@ -66,14 +61,14 @@ export default function WeatherScatter({ rows = [] }) {
         },
         scales: {
           x: {
-            title: { display: true, text: metricLabel, color: '#a6b5aa' },
-            ticks: { color: '#a6b5aa' },
-            grid: { color: 'rgba(233, 237, 227, 0.06)' }
+            title: { display: true, text: metricLabel, color: CHART_THEME.muted },
+            ticks: { color: CHART_THEME.axis },
+            grid: { color: CHART_THEME.grid }
           },
           y: {
-            title: { display: true, text: 'PM2.5 (µg/m³)', color: '#a6b5aa' },
-            ticks: { color: '#a6b5aa' },
-            grid: { color: 'rgba(233, 237, 227, 0.06)' }
+            title: { display: true, text: 'PM2.5 (µg/m³)', color: CHART_THEME.muted },
+            ticks: { color: CHART_THEME.axis },
+            grid: { color: CHART_THEME.grid }
           }
         }
       }
@@ -105,7 +100,7 @@ export default function WeatherScatter({ rows = [] }) {
           </select>
         </label>
         <div className="fs-gold-scatter__legend">
-          {Object.entries(COLORS).map(([label, color]) => (
+          {Object.entries(AQI_CATEGORY_COLORS).map(([label, color]) => (
             <span key={label}>
               <i style={{ background: color }} />
               {label}

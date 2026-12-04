@@ -6,12 +6,9 @@ import {
   percentLegendLabels,
   withPercentages
 } from './chartPercentUtils';
+import { CHART_THEME, RISK_LEVEL_COLORS } from './chartTheme';
 
-const COLORS = {
-  Rendah: '#6fbf73',
-  Sedang: '#e3b341',
-  Tinggi: '#e5484d'
-};
+const COLORS = RISK_LEVEL_COLORS;
 
 export default function RiskLevelDonut({ rows = [] }) {
   const canvasRef = useRef(null);
@@ -22,7 +19,9 @@ export default function RiskLevelDonut({ rows = [] }) {
     if (chartRef.current) chartRef.current.destroy();
 
     const data = withPercentages(rows);
-    const colors = data.map((row) => COLORS[row.riskLevel] || '#8fb8d8');
+    const colors = data.map(
+      (row) => COLORS[row.riskLevel] || CHART_THEME.teal
+    );
     const percentages = data.map((row) => row.percentage);
 
     chartRef.current = new Chart(canvasRef.current, {
@@ -45,7 +44,7 @@ export default function RiskLevelDonut({ rows = [] }) {
           legend: {
             position: 'bottom',
             labels: {
-              color: '#e9ede3',
+              color: CHART_THEME.legend,
               usePointStyle: true,
               boxWidth: 10,
               generateLabels: () =>
@@ -53,6 +52,9 @@ export default function RiskLevelDonut({ rows = [] }) {
             }
           },
           tooltip: {
+            backgroundColor: CHART_THEME.tooltipBg,
+            borderColor: CHART_THEME.tooltipBorder,
+            borderWidth: 1,
             callbacks: {
               label: (context) => {
                 const row = data[context.dataIndex];

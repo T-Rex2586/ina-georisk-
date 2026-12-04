@@ -184,6 +184,12 @@ function buildHotspotSummary(hotspots) {
     return latest;
   }, null);
 
+  const latestDate = byDate.length ? byDate[byDate.length - 1].date : null;
+  const dod =
+    byDate.length >= 2
+      ? byDate[byDate.length - 1].total - byDate[byDate.length - 2].total
+      : 0;
+
   return {
     total: hotspots.length,
     highIntensity: hotspots.filter(
@@ -202,7 +208,9 @@ function buildHotspotSummary(hotspots) {
       ).length
     })),
     byDate,
-    latestRun
+    latestRun,
+    latestDate,
+    dod
   };
 }
 

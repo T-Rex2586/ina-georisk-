@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { BrainCircuit } from 'lucide-react';
 import { fetchRisk, mlopsEnabled, RISK_LEVELS } from '../services/riskService';
+import { featureLabel, horizonLabel } from '../config/mlFeatureLabels';
 
 function formatDate(value) {
   if (!value) return null;
@@ -88,7 +89,7 @@ export default function RiskScoreCard({
         <span>/100</span>
         <em>
           {provinceName || 'Wilayah'}
-          {risk.horizonDays ? ` · ${risk.horizonDays} hari` : ''}
+          {risk.horizonDays ? ` · ${horizonLabel('D0-D2', risk.horizonDays)}` : ''}
         </em>
       </div>
 
@@ -104,15 +105,20 @@ export default function RiskScoreCard({
       )}
 
       {risk.drivers.length > 0 && (
-        <ul className="fs-risk-card__drivers">
-          {risk.drivers.map(driver => (
-            <li key={driver.label}>
-              <span>{driver.label}</span>
-              <div><i style={{ width: `${(driver.weight ?? 0) * 100}%` }} /></div>
-              {driver.weight !== null && <b>{Math.round(driver.weight * 100)}%</b>}
-            </li>
-          ))}
-        </ul>
+        <>
+          <p className="fs-risk-card__drivers-note">
+            Persentase adalah besarnya pengaruh fitur terhadap skor model.
+          </p>
+          <ul className="fs-risk-card__drivers">
+            {risk.drivers.map(driver => (
+              <li key={driver.label}>
+                <span>{featureLabel(driver.label)}</span>
+                <div><i style={{ width: `${(driver.weight ?? 0) * 100}%` }} /></div>
+                {driver.weight !== null && <b>{Math.round(driver.weight * 100)}%</b>}
+              </li>
+            ))}
+          </ul>
+        </>
       )}
 
       <div className="fs-risk-card__footer">

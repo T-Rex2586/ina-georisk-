@@ -1,3 +1,5 @@
+import { CHART_THEME } from './chartTheme';
+
 export function withPercentages(rows, countKey = 'count') {
   const total = rows.reduce(
     (sum, row) => sum + (Number(row[countKey]) || 0),
@@ -41,10 +43,10 @@ export function percentLabelsPlugin(percentages, { threshold = 5 } = {}) {
         ctx.font = '600 11px system-ui, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.shadowColor = 'rgba(7, 19, 14, 0.75)';
+        ctx.shadowColor = 'rgba(6, 17, 12, 0.75)';
         ctx.shadowBlur = 3;
         ctx.lineWidth = 2;
-        ctx.strokeStyle = 'rgba(7, 19, 14, 0.45)';
+        ctx.strokeStyle = 'rgba(6, 17, 12, 0.45)';
         ctx.strokeText(label, position.x, position.y);
         ctx.fillText(label, position.x, position.y);
         ctx.restore();
@@ -58,7 +60,7 @@ export function percentLegendLabels(items, colors, labelKey) {
     text: `${item[labelKey]} (${formatPercent(item.percentage, 0)})`,
     fillStyle: colors[index],
     strokeStyle: colors[index],
-    fontColor: '#e9ede3',
+    fontColor: CHART_THEME.legend,
     pointStyle: 'circle',
     lineWidth: 0,
     hidden: false,

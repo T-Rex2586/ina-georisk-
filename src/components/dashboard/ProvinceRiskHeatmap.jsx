@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { heatmapColor } from './chartTheme';
 
 const METRICS = [
   { key: 'composite', label: 'Composite risk', field: 'compositeRiskScore', digits: 0, max: 100 },
@@ -25,11 +26,7 @@ function formatValue(value, digits = 0) {
 }
 
 function colorForValue(value, maxValue) {
-  const numeric = Number(value);
-  if (!Number.isFinite(numeric)) return 'rgba(233, 237, 227, 0.05)';
-  const normalized = Math.max(0, Math.min(1, numeric / Math.max(1, maxValue)));
-  const hue = 120 - normalized * 120;
-  return `hsla(${hue}, 65%, 45%, 0.82)`;
+  return heatmapColor(value, maxValue);
 }
 
 export default function ProvinceRiskHeatmap({ rows = [] }) {
