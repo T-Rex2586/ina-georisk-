@@ -1,9 +1,13 @@
 # 14 — Phase 6: End-to-End Scheduling (Ingestion → ML)
 
-**Status:** LOCKED (rencana) — implementasi BELUM
+**Status:** LOCKED — SEBAGIAN DIEKSEKUSI 2026-12-04
 **Tanggal lock:** 2026-12-04
 **Ruang lingkup:** `machine-learning/`, Azure `rg-georisk`
 **Target MVP:** satu alur terjadwal dari pengambilan data eksternal sampai retraining dan serving.
+
+**Catatan status:** ingest, Synapse trigger, data asset version, dan retrain eksplisit
+sudah diuji. Feature refresh v2 dan eksekusi workflow GitHub Actions belum selesai;
+lihat bagian 9A.
 
 ---
 
@@ -235,17 +239,61 @@ az functionapp deployment source config-zip `
 | Item | Status |
 |---|---|
 | Ingest script lokal | ✅ ada |
-| Ingest job Azure ML | ❌ belum |
+| Ingest job Azure ML | ✅ `dynamic_steelpan_btfrvsqfvn`, `sad_garden_z60w3dpp1k` |
 | Synapse pipeline | ✅ ada |
-| Synapse trigger | ❌ belum |
-| Feature job + data asset otomatis | ❌ belum |
+| Synapse trigger | ✅ `trg_daily_bronze_to_gold` (Started) |
+| Synapse run uji slot baru | ✅ `29eaa4d1-efe3-11f1-b677-107c61676168` |
+| Feature job + data asset otomatis | ⚠️ data asset version sudah; feature refresh v2 belum |
 | Retraining schedule | ✅ ada |
-| Retrain dengan versi data eksplisit | ❌ belum |
+| Retrain dengan versi data eksplisit | ✅ `gentle_goat_28jm3v7w2c`, data `20261204T1310Z` |
 | Freshness gate | ❌ belum |
-| GitHub Actions CI ML | ❌ belum |
-| GitHub Actions CD Function App | ❌ belum |
-| End-to-end workflow | ❌ belum |
-| Serving pointer | ✅ ada |
+| GitHub Actions CI ML | ✅ ditulis, belum dijalankan |
+| GitHub Actions CD Function App | ✅ ditulis, belum dijalankan |
+| End-to-end workflow | ✅ ditulis, belum dijalankan penuh |
+| Serving pointer | ✅ ada; run `20261204T131417Z` |
+
+### 9A. Bukti eksekusi 2026-12-04
+
+1. **Ingest**
+   - Job sukses: `dynamic_steelpan_btfrvsqfvn` dan `sad_garden_z60w3dpp1k`.
+   - Bronze slot `runs/2026/12/04/0600/` berisi air quality, weather, firms,
+     scar, magma (reuse), dan manifest.
+   - `magma` di-reuse dari slot terakhir karena script ingest utama hanya
+     mengambil 4 sumber resmi.
+
+2. **Synapse**
+   - Trigger `trg_daily_bronze_to_gold` dibuat dan **Started**.
+   - Run manual slot `2026/12/04/0600` sukses:
+     `29eaa4d1-efe3-11f1-b677-107c61676168`.
+
+3. **Data asset + retrain**
+   - Data asset `ml-province-day-local:20261204T1310Z` dibuat.
+   - Retrain eksplisit sukses: `gentle_goat_28jm3v7w2c`.
+   - Pointer aktif: `models/province-d0d2/20261204T131417Z`.
+   - `/api/health` mengembalikan run tersebut.
+
+4. **CI/CD**
+   - Workflow ditulis:
+     - `.github/workflows/ml-ci.yml`
+     - `.github/workflows/deploy-function.yml`
+     - `.github/workflows/ml-pipeline.yml`
+   - Belum dijalankan karena butuh OIDC/service principal dan secret
+     `FIRMS_MAP_KEY` di GitHub.
+
+### 9B. Blocker utama
+
+Feature builder v2 (`ml_province_day`) masih memakai snapshot yang di-commit.
+Data historis v2 belum tersedia lengkap di Azure untuk dibangun ulang dari
+Bronze/Synapse. Akibatnya workflow harian saat ini membuat **versi data asset
+baru dari snapshot yang sama**, bukan fitur yang benar-benar di-refresh.
+
+Rencana penutup blocker:
+
+1. Port `build_province_daily` + `build_ml_province_day` ke job Azure ML.
+2. Simpan hasil Silver/Gold v2 ke Blob.
+3. Ganti langkah “Publish feature data asset” di workflow dengan output job
+   tersebut.
+4. Tambahkan freshness gate sebelum retrain.
 
 ---
 

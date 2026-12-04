@@ -13,7 +13,7 @@
 **Fase 4:** SELESAI 2026-12-04 — lihat [`11-phase4-deployment.md`](11-phase4-deployment.md).
 **Fase 5:** SELESAI (model retraining otomatis; data refresh belum) 2026-12-04 — lihat [`12-phase5-automated-retraining.md`](12-phase5-automated-retraining.md).
 **Bukti 3x retraining:** SELESAI 2026-12-04 — lihat [`13-retraining-3x.md`](13-retraining-3x.md).
-**Fase 6:** LOCKED (rencana; implementasi belum) 2026-12-04 — lihat [`14-phase6-end-to-end-scheduling.md`](14-phase6-end-to-end-scheduling.md).
+**Fase 6:** SEBAGIAN DIEKSEKUSI 2026-12-04 (ingest + Synapse + retrain eksplisit; feature refresh & CI/CD run belum) — lihat [`14-phase6-end-to-end-scheduling.md`](14-phase6-end-to-end-scheduling.md).
 
 ---
 
