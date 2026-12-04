@@ -1,10 +1,10 @@
 import React, { createContext, useCallback, useContext, useMemo, useState } from 'react';
 
 const AuthContext = createContext(null);
-const STORAGE_KEY = 'firesense_dashboard_session';
+const STORAGE_KEY = 'georisk_dashboard_session';
 
 const DEMO_USER = import.meta.env.VITE_DASHBOARD_USER || 'pemerintah';
-const DEMO_PASSWORD = import.meta.env.VITE_DASHBOARD_PASSWORD || 'firesense2026';
+const DEMO_PASSWORD = import.meta.env.VITE_DASHBOARD_PASSWORD || 'georisk2026';
 
 function readSession() {
   try {

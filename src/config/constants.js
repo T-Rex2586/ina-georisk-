@@ -4,7 +4,7 @@
  */
 
 export const CONFIG = {
-  APP_NAME: 'FIRESENSE',
+  APP_NAME: 'GEORISK',
   APP_TITLE: 'Platform Pemantauan Lingkungan dan Risiko Kebakaran Hutan dan Lahan Indonesia',
 
   // Peta Default
@@ -60,7 +60,7 @@ export const CONFIG = {
     }
   },
 
-  // Kategori AQI & ISPU Indonesia
+  // Kategori AQI (US EPA)
   AQI_CATEGORIES: [
     { min: 0, max: 50, label: 'Baik', color: '#10b981', textColor: '#ffffff', desc: 'Kualitas udara sangat sehat, risiko minimal bagi kesehatan.' },
     { min: 51, max: 100, label: 'Sedang', color: '#38bdf8', textColor: '#ffffff', desc: 'Kualitas udara dapat diterima bagi sebagian besar orang.' },

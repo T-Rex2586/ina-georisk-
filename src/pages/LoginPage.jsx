@@ -1,6 +1,13 @@
 import React, { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Flame, LockKeyhole, ShieldCheck } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Eye,
+  EyeOff,
+  LockKeyhole,
+  UserRound
+} from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 export default function LoginPage() {
@@ -11,6 +18,7 @@ export default function LoginPage() {
 
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
 
   if (isAuthenticated) {
@@ -27,70 +35,89 @@ export default function LoginPage() {
     navigate(from, { replace: true });
   };
 
+  const fillDemo = () => {
+    setUsername(demoUser);
+    setPassword(demoPassword);
+    setError('');
+  };
+
   return (
-    <div className="fs-login">
-      <div className="fs-login__bg" />
-      <header className="fs-login__top">
-        <Link to="/" className="fs-brand">
-          <span className="fs-brand__mark"><Flame size={18} /></span>
-          <span className="fs-brand__text">Fire<span>Sense</span></span>
-        </Link>
-        <Link to="/" className="fs-login__back">
-          <ArrowLeft size={14} /> Kembali ke beranda
-        </Link>
-      </header>
+    <div className="fs-auth">
+      <main className="fs-auth__stage">
+        <section className="fs-auth__card">
+          <div className="fs-auth__panel-head">
+            <span className="fs-auth__eyebrow">Dashboard Pemerintah</span>
+            <h2>Masuk ke dashboard</h2>
+            <p>Pantau titik panas, kualitas udara, dan risiko karhutla dalam satu tampilan.</p>
+          </div>
 
-      <main className="fs-login__main">
-        <div className="fs-login__card">
-          <div className="fs-login__icon"><LockKeyhole size={24} /></div>
-          <span className="fs-eyebrow">AKSES TERBATAS</span>
-          <h1>Dashboard Pemerintah</h1>
-          <p>
-            Area ini disiapkan untuk pemantauan internal. Publik tetap dapat menggunakan
-            halaman Peta dan Data tanpa login.
-          </p>
+          <form onSubmit={handleSubmit} className="fs-auth__form">
+            <label className="fs-auth__field" htmlFor="login-username">
+              <span>Username</span>
+              <div className="fs-auth__control">
+                <UserRound size={15} />
+                <input
+                  id="login-username"
+                  type="text"
+                  value={username}
+                  onChange={event => { setUsername(event.target.value); setError(''); }}
+                  placeholder="Masukkan username"
+                  autoComplete="username"
+                  required
+                />
+              </div>
+            </label>
 
-          <form onSubmit={handleSubmit} className="fs-login__form">
-            <label htmlFor="login-username">
-              Username
-              <input
-                id="login-username"
-                type="text"
-                value={username}
-                onChange={event => { setUsername(event.target.value); setError(''); }}
-                autoComplete="username"
-                required
-              />
+            <label className="fs-auth__field" htmlFor="login-password">
+              <span>Password</span>
+              <div className="fs-auth__control">
+                <LockKeyhole size={15} />
+                <input
+                  id="login-password"
+                  type={showPassword ? 'text' : 'password'}
+                  value={password}
+                  onChange={event => { setPassword(event.target.value); setError(''); }}
+                  placeholder="Masukkan password"
+                  autoComplete="current-password"
+                  required
+                />
+                <button
+                  type="button"
+                  className="fs-auth__peek"
+                  onClick={() => setShowPassword(value => !value)}
+                  aria-label={showPassword ? 'Sembunyikan password' : 'Tampilkan password'}
+                >
+                  {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
+                </button>
+              </div>
             </label>
-            <label htmlFor="login-password">
-              Password
-              <input
-                id="login-password"
-                type="password"
-                value={password}
-                onChange={event => { setPassword(event.target.value); setError(''); }}
-                autoComplete="current-password"
-                required
-              />
-            </label>
-            {error && <div className="fs-login__error">{error}</div>}
-            <button type="submit" className="fs-btn">Masuk ke Dashboard</button>
+
+            {error && <div className="fs-auth__error">{error}</div>}
+
+            <button type="submit" className="fs-auth__submit">
+              Masuk ke dashboard <ArrowRight size={15} />
+            </button>
           </form>
 
-          <div className="fs-login__demo">
-            <strong>Akun demo</strong>
-            <span>Username: <code>{demoUser}</code></span>
-            <span>Password: <code>{demoPassword}</code></span>
+          <div className="fs-auth__demo">
+            <div className="fs-auth__demo-head">
+              <span>Akun demo</span>
+              <button type="button" onClick={fillDemo}>Isi otomatis</button>
+            </div>
+            <div className="fs-auth__demo-row">
+              <span>Username</span>
+              <code>{demoUser}</code>
+            </div>
+            <div className="fs-auth__demo-row">
+              <span>Password</span>
+              <code>{demoPassword}</code>
+            </div>
           </div>
 
-          <div className="fs-login__note">
-            <ShieldCheck size={15} />
-            <p>
-              Login ini adalah gerbang demo, bukan keamanan produksi. Untuk akses pemerintah
-              yang sebenarnya, gunakan Microsoft Entra ID dan role-based access di Azure.
-            </p>
-          </div>
-        </div>
+          <Link to="/" className="fs-auth__back">
+            <ArrowLeft size={13} /> Kembali ke beranda
+          </Link>
+        </section>
       </main>
     </div>
   );

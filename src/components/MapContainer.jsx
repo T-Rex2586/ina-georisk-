@@ -17,6 +17,15 @@ function volcanoShapeSvg(color) {
   return `<svg width="${box}" height="${box}" viewBox="0 0 ${box} ${box}">${body}</svg>`;
 }
 
+const POLLUTANT_KEY_BY_LABEL = {
+  'PM2.5': 'pm2_5',
+  PM10: 'pm10',
+  SO2: 'so2',
+  CO: 'co',
+  O3: 'o3',
+  NO2: 'no2'
+};
+
 export default function MapContainer({
   volcanoes = [],
   airQuality = [],
@@ -71,6 +80,12 @@ export default function MapContainer({
     });
 
     L.control.zoom({ position: 'topleft' }).addTo(map);
+
+    // Pane khusus supaya titik panas tidak tertutup badge cuaca/AQI.
+    if (!map.getPane('hotspotPane')) {
+      const hotspotPane = map.createPane('hotspotPane');
+      hotspotPane.style.zIndex = '650';
+    }
 
     // Tile Layers
     const satelliteTile = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
@@ -248,7 +263,7 @@ export default function MapContainer({
       },
       onEachFeature: (feature, featureLayer) => {
         featureLayer.on('click', () => {
-          onSelectProvince(feature.properties?.Propinsi || '');
+          onSelectProvince(feature.properties?.province || feature.properties?.Propinsi || '');
         });
         featureLayer.on('mouseover', () => {
           featureLayer.setStyle({ weight: 2, opacity: 0.9, fillOpacity: 0.12 });
@@ -283,18 +298,31 @@ export default function MapContainer({
     hotspots.forEach(hotspot => {
       if (!hotspot || hotspot.lat === undefined || hotspot.lon === undefined) return;
       const high = hotspot.frp >= 50;
+
+      // Halo lembut menambah kontras di atas basemap satelit yang ramai.
+      const halo = L.circleMarker([hotspot.lat, hotspot.lon], {
+        radius: high ? 9.5 : 7.5,
+        stroke: false,
+        fillColor: high ? '#ff4a24' : '#ff7a2f',
+        fillOpacity: high ? 0.24 : 0.16,
+        interactive: false,
+        pane: 'hotspotPane'
+      });
+
       const marker = L.circleMarker([hotspot.lat, hotspot.lon], {
-        radius: high ? 4 : 2.6,
-        color: high ? '#ffd2a8' : '#ff873d',
-        weight: 0.8,
-        opacity: 0.9,
-        fillColor: high ? '#ff5a36' : '#ff873d',
-        fillOpacity: 0.72
+        radius: high ? 5.6 : 4.2,
+        color: '#fff7ed',
+        weight: 1.2,
+        opacity: 0.95,
+        fillColor: high ? '#ff3b1f' : '#ff7a2f',
+        fillOpacity: 0.95,
+        pane: 'hotspotPane'
       });
       marker.bindTooltip(
         `FRP ${hotspot.frp} MW · ${hotspot.sensor || 'VIIRS'}${hotspot.province ? ` · ${hotspot.province}` : ''}`,
         { sticky: true }
       );
+      group.addLayer(halo);
       group.addLayer(marker);
     });
   }, [hotspots, layers.hotspots]);
@@ -382,6 +410,18 @@ export default function MapContainer({
     if (!layers.airQuality) return;
 
     airQuality.forEach(st => {
+      const validAt = st.timestamp
+        ? new Intl.DateTimeFormat('id-ID', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+          }).format(new Date(st.timestamp))
+        : '—';
+      const dominantKey = POLLUTANT_KEY_BY_LABEL[st.dominantPollutant];
+      const dominantValue = dominantKey ? st.pollutants?.[dominantKey]?.value : null;
+      const dominantIndex = dominantKey ? st.ispuSubIndices?.[dominantKey] : null;
       const iconHtml = `
         <div class="psn-aqi-bubble" style="background: ${st.color}cc; border: 1.5px solid #fff; box-shadow: 0 0 10px ${st.color};">
           <span>${st.aqi}</span>
@@ -401,13 +441,18 @@ export default function MapContainer({
           <div class="popup-header" style="border-left: 4px solid ${st.color};">
             <h4>${st.name}</h4>
             <span class="popup-badge" style="background: ${st.color}25; color: ${st.color}; border: 1px solid ${st.color};">
-              AQI ${st.aqi} • ${st.category}
+              AQI (US) ${st.aqi} • ${st.category}
             </span>
           </div>
           <div class="popup-body">
-            <div class="popup-row"><span>ISPU Indonesia:</span> <strong>${st.ispu}</strong></div>
+            <div class="popup-row"><span>ISPU:</span> <strong>${st.ispu ?? '—'}${st.ispuCategory ? ` • ${st.ispuCategory}` : ''}</strong></div>
+            <div class="popup-row"><span>Pemicu ISPU:</span> <strong>${st.dominantPollutant || '—'}${dominantValue != null ? ` ${dominantValue} μg/m³` : ''}${dominantIndex != null ? ` • sub-indeks ${dominantIndex}` : ''}</strong></div>
+            <div class="popup-row"><span>Metode ISPU:</span> <strong>Permen LHK 14/2020</strong></div>
+            <div class="popup-row"><span>Polutan dominan:</span> <strong>${st.dominantPollutant || '—'}</strong></div>
             <div class="popup-row"><span>PM2.5:</span> <strong>${st.pollutants.pm2_5.value} μg/m³</strong></div>
             <div class="popup-row"><span>PM10:</span> <strong>${st.pollutants.pm10.value} μg/m³</strong></div>
+            <div class="popup-row"><span>Waktu data:</span> <strong>${validAt}${st.isForecast ? ' • prakiraan' : ''}</strong></div>
+            <div class="popup-row"><span>Sumber:</span> <strong>Open-Meteo/CAMS</strong></div>
           </div>
         </div>
       `, { className: 'dark-leaflet-popup' });

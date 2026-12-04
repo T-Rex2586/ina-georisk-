@@ -291,8 +291,8 @@ export default function InspectorDrawer({
                     <span className="val" style={{ color: aqiCat.color }}>{data.pollutants?.pm2_5?.value || Math.round(aqi * 0.45)} µg/m³</span>
                   </div>
                   <div className="info-box">
-                    <span className="label">ISPU Indonesia</span>
-                    <span className="val">{data.ispu || Math.round(aqi * 0.9)}</span>
+                    <span className="label">ISPU</span>
+                    <span className="val">{data.ispu ?? '—'}{data.ispuCategory ? ` · ${data.ispuCategory}` : ''}</span>
                   </div>
                 </div>
               </div>

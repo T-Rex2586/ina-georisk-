@@ -140,7 +140,7 @@ export default function RegionExplorerModal({
                 </span>
               </div>
               <div style={{ fontSize: 12, color: '#94a3b8', marginTop: 2 }}>
-                Hirarki Administratif Lengkap: <strong>34 Provinsi</strong> • <strong>514 Kabupaten & Kota</strong> • <strong>7.093 Kecamatan</strong> • <strong>82.043 Desa</strong>
+                Hirarki Administratif Lengkap: <strong>38 Provinsi</strong> • <strong>514 Kabupaten & Kota</strong> • <strong>7.093 Kecamatan</strong> • <strong>82.043 Desa</strong>
               </div>
             </div>
           </div>

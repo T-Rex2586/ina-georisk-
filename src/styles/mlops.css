@@ -104,13 +104,35 @@
   gap: 6px;
 }
 
+.fs-risk-card__drivers-wrap {
+  margin-top: 10px;
+}
+
+.fs-risk-card__drivers-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7f8f83;
+}
+
 .fs-risk-card__drivers li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 52px auto;
+  display: flex;
   align-items: center;
   gap: 8px;
   font-size: 10px;
   color: var(--fs-muted);
+}
+
+.fs-risk-card__drivers li::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--fs-ember);
 }
 
 .fs-risk-card__drivers li > span {
@@ -119,23 +141,12 @@
   white-space: nowrap;
 }
 
-.fs-risk-card__drivers li > div {
-  height: 3px;
-  border-radius: 999px;
-  background: rgba(233, 237, 227, 0.1);
-  overflow: hidden;
-}
-
-.fs-risk-card__drivers li > div i {
+.fs-risk-card__drivers-note {
   display: block;
-  height: 100%;
-  border-radius: 999px;
-  background: var(--fs-ember);
-}
-
-.fs-risk-card__drivers li b {
-  color: var(--fs-mist);
-  font-weight: 600;
+  margin-top: 6px;
+  font-style: normal;
+  font-size: 9px;
+  color: #7f8f83;
 }
 
 .fs-risk-card__footer {

@@ -3,7 +3,7 @@ import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App';
 import './index.css';
-import './styles/firesense.css';
+import './styles/georisk.css';
 import './styles/unified-green.css';
 import './styles/home-poster.css';
 import './styles/map-improvements.css';

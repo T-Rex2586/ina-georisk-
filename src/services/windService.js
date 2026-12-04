@@ -1,5 +1,10 @@
 import { fetchDataset } from './dataApi';
 
+export async function fetchWindForDate(date) {
+  const { data } = await fetchDataset(`/wind?date=${encodeURIComponent(date)}`);
+  return Array.isArray(data) ? data : [];
+}
+
 export class WindService {
   constructor() {
     this.cacheKey = 'ina_wind_cache_v4';

@@ -82,7 +82,7 @@ export default function DashboardLayout() {
           </div>
           {!isGoldRoot && (
             <div className="fs-dash__meta">
-              <span>Diperbarui {formatTime(lastUpdated)}</span>
+              <span>Dimuat {formatTime(lastUpdated)}</span>
             </div>
           )}
         </header>

@@ -9,6 +9,20 @@ function formatDate(value) {
   return new Intl.DateTimeFormat('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }).format(date);
 }
 
+function formatScore(value) {
+  const number = Number(value);
+  if (!Number.isFinite(number)) return '–';
+  return Number(number.toFixed(1)).toLocaleString('id-ID');
+}
+
+function formatConfidence(value) {
+  const number = Number(value);
+  if (!Number.isFinite(number)) return null;
+  const percent = number * 100;
+  if (percent > 0 && percent < 1) return '<1%';
+  return `${Math.round(percent)}%`;
+}
+
 /**
  * Kartu skor risiko dari model MLOps.
  *
@@ -37,7 +51,7 @@ export default function RiskScoreCard({
     let active = true;
     setState({ status: 'loading', risk: null });
 
-    fetchRisk({ province: provinceCode }).then(risk => {
+    fetchRisk({ province: provinceCode, provinceName }).then(risk => {
       if (!active) return;
       setState({ status: risk ? 'ready' : 'empty', risk });
     });
@@ -45,7 +59,7 @@ export default function RiskScoreCard({
     return () => {
       active = false;
     };
-  }, [provinceCode]);
+  }, [provinceCode, provinceName]);
 
   if (state.status === 'off') return null;
   if (!mlopsEnabled) return null;
@@ -61,7 +75,7 @@ export default function RiskScoreCard({
         <div className="fs-risk-card__placeholder">
           {state.status === 'loading'
             ? 'Memuat skor risiko…'
-            : 'Belum aktif — menunggu endpoint /api/risk dari pipeline MLOps.'}
+            : 'Belum aktif — endpoint model ML belum merespons.'}
         </div>
       </section>
     );
@@ -84,7 +98,7 @@ export default function RiskScoreCard({
       </div>
 
       <div className="fs-risk-card__score">
-        <strong style={{ color }}>{Math.round(risk.score)}</strong>
+        <strong style={{ color }}>{formatScore(risk.score)}</strong>
         <span>/100</span>
         <em>
           {provinceName || 'Wilayah'}
@@ -99,26 +113,30 @@ export default function RiskScoreCard({
       {risk.confidence !== null && (
         <div className="fs-risk-card__meta">
           <span>Keyakinan model</span>
-          <b>{Math.round(risk.confidence * 100)}%</b>
+          <b>{formatConfidence(risk.confidence)}</b>
         </div>
       )}
 
       {risk.drivers.length > 0 && (
-        <ul className="fs-risk-card__drivers">
-          {risk.drivers.map(driver => (
-            <li key={driver.label}>
-              <span>{driver.label}</span>
-              <div><i style={{ width: `${(driver.weight ?? 0) * 100}%` }} /></div>
-              {driver.weight !== null && <b>{Math.round(driver.weight * 100)}%</b>}
-            </li>
-          ))}
-        </ul>
+        <div className="fs-risk-card__drivers-wrap">
+          <span className="fs-risk-card__drivers-label">Faktor yang dipakai model</span>
+          <ul className="fs-risk-card__drivers">
+            {risk.drivers.map(driver => (
+              <li key={driver.key}>
+                <span>{driver.label}</span>
+              </li>
+            ))}
+          </ul>
+          <em className="fs-risk-card__drivers-note">
+            Urutan faktor dari model, bukan persentase kontribusi.
+          </em>
+        </div>
       )}
 
       <div className="fs-risk-card__footer">
         <span>
           {risk.model
-            ? `${risk.model.name || 'Model'} v${risk.model.version}${trained ? ` · dilatih ${trained}` : ''}`
+            ? `${risk.model.version}${trained ? ` · dilatih ${trained}` : ''}`
             : 'Versi model tidak disebutkan'}
         </span>
         <em>Skor model, bukan peringatan resmi BMKG/BPBD.</em>
