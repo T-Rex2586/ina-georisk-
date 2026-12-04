@@ -8,21 +8,60 @@ import {
   LockKeyhole,
   UserRound
 } from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
+import { homePathForRoles, useAuth } from '../context/AuthContext';
 
 export default function LoginPage() {
-  const { isAuthenticated, login, demoUser, demoPassword } = useAuth();
+  const {
+    user,
+    isAuthenticated,
+    loading,
+    authMode,
+    login,
+    loginWithSwa,
+    demoUser,
+    demoPassword,
+    demoAdminUser,
+    demoAdminPassword
+  } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
-  const from = location.state?.from || '/dashboard';
+  const requestedFrom = location.state?.from || null;
 
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
 
+  const targetForUser = nextUser => {
+    const home = homePathForRoles(nextUser?.roles);
+    if (!requestedFrom) return home;
+
+    const isAdmin = nextUser?.roles?.includes('admin');
+    if (isAdmin) {
+      return requestedFrom.startsWith('/admin') ? requestedFrom : home;
+    }
+
+    return requestedFrom.startsWith('/admin') ? home : requestedFrom;
+  };
+
   if (isAuthenticated) {
-    return <Navigate to={from} replace />;
+    return <Navigate to={targetForUser(user)} replace />;
+  }
+
+  if (loading) {
+    return (
+      <div className="fs-auth">
+        <main className="fs-auth__stage">
+          <section className="fs-auth__card">
+            <div className="fs-auth__panel-head">
+              <span className="fs-auth__eyebrow">Akses Web GeoRisk</span>
+              <h2>Memeriksa sesi…</h2>
+              <p>Menghubungkan ke Azure Static Web Apps.</p>
+            </div>
+          </section>
+        </main>
+      </div>
+    );
   }
 
   const handleSubmit = event => {
@@ -32,7 +71,7 @@ export default function LoginPage() {
       setError(result.error);
       return;
     }
-    navigate(from, { replace: true });
+    navigate(targetForUser(result.user), { replace: true });
   };
 
   const fillDemo = () => {
@@ -41,14 +80,56 @@ export default function LoginPage() {
     setError('');
   };
 
+  const fillAdmin = () => {
+    setUsername(demoAdminUser);
+    setPassword(demoAdminPassword);
+    setError('');
+  };
+
+  if (authMode === 'swa') {
+    return (
+      <div className="fs-auth">
+        <main className="fs-auth__stage">
+          <section className="fs-auth__card">
+            <div className="fs-auth__panel-head">
+              <span className="fs-auth__eyebrow">Akses Web GeoRisk</span>
+              <h2>Masuk ke GeoRisk</h2>
+              <p>Gunakan akun Microsoft yang sudah diberi role pemerintah atau admin.</p>
+            </div>
+
+            <button
+              type="button"
+              className="fs-auth__submit"
+              onClick={() => loginWithSwa(requestedFrom || '/masuk')}
+            >
+              Masuk dengan Microsoft <ArrowRight size={15} />
+            </button>
+
+            <p className="fs-auth__note">
+              Login dan role dikelola oleh Azure Static Web Apps. Pemerintah masuk
+              ke dashboard, admin masuk ke area admin.
+            </p>
+
+            <Link to="/" className="fs-auth__back">
+              <ArrowLeft size={13} /> Kembali ke beranda
+            </Link>
+          </section>
+        </main>
+      </div>
+    );
+  }
+
   return (
     <div className="fs-auth">
       <main className="fs-auth__stage">
         <section className="fs-auth__card">
           <div className="fs-auth__panel-head">
-            <span className="fs-auth__eyebrow">Dashboard Pemerintah</span>
-            <h2>Masuk ke dashboard</h2>
-            <p>Pantau titik panas, kualitas udara, dan risiko karhutla dalam satu tampilan.</p>
+            <span className="fs-auth__eyebrow">Akses Web GeoRisk</span>
+            <h2>Masuk ke GeoRisk</h2>
+            <p>
+              Gunakan akun pemerintah atau admin. Setiap role memiliki halaman awal
+              yang berbeda.
+            </p>
           </div>
 
           <form onSubmit={handleSubmit} className="fs-auth__form">
@@ -95,23 +176,37 @@ export default function LoginPage() {
             {error && <div className="fs-auth__error">{error}</div>}
 
             <button type="submit" className="fs-auth__submit">
-              Masuk ke dashboard <ArrowRight size={15} />
+              Masuk ke GeoRisk <ArrowRight size={15} />
             </button>
           </form>
 
           <div className="fs-auth__demo">
             <div className="fs-auth__demo-head">
               <span>Akun demo</span>
-              <button type="button" onClick={fillDemo}>Isi otomatis</button>
+              <div className="fs-auth__demo-actions">
+                <button type="button" onClick={fillDemo}>Pemerintah</button>
+                <button type="button" onClick={fillAdmin}>Admin</button>
+              </div>
             </div>
             <div className="fs-auth__demo-row">
-              <span>Username</span>
+              <span>Akun pemerintah</span>
               <code>{demoUser}</code>
             </div>
             <div className="fs-auth__demo-row">
               <span>Password</span>
               <code>{demoPassword}</code>
             </div>
+            <div className="fs-auth__demo-row">
+              <span>Akun admin</span>
+              <code>{demoAdminUser}</code>
+            </div>
+            <div className="fs-auth__demo-row">
+              <span>Password admin</span>
+              <code>{demoAdminPassword}</code>
+            </div>
+            <p className="fs-auth__demo-note">
+              Akun pemerintah dan admin memakai password berbeda.
+            </p>
           </div>
 
           <Link to="/" className="fs-auth__back">

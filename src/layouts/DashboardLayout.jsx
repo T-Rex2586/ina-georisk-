@@ -24,7 +24,7 @@ function getInitials(name) {
 }
 
 export default function DashboardLayout() {
-  const { user, logout } = useAuth();
+  const { user, logout, authMode } = useAuth();
   const { pathname } = useLocation();
   const navigate = useNavigate();
 
@@ -32,8 +32,10 @@ export default function DashboardLayout() {
   const userName = user?.name || 'Akses Pemerintah';
 
   const handleLogout = () => {
+    if (authMode !== 'swa') {
+      navigate('/masuk', { replace: true, state: { from: null } });
+    }
     logout();
-    navigate('/masuk', { replace: true });
   };
 
   return (
@@ -42,7 +44,7 @@ export default function DashboardLayout() {
         <div className="fs-dash__brand">
           <span className="fs-brand__mark"><Flame size={18} /></span>
           <div>
-            <strong>Fire<span>Sense</span></strong>
+            <strong>Geo<span>Risk</span></strong>
             <small>DASHBOARD PEMERINTAH</small>
           </div>
         </div>

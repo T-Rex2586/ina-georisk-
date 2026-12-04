@@ -13,6 +13,7 @@ import AboutPage from './pages/AboutPage';
 import LoginPage from './pages/LoginPage';
 import DashboardHomePage from './pages/DashboardHomePage';
 import DashboardDataPage from './pages/DashboardDataPage';
+import AdminPage from './pages/AdminPage';
 
 export default function App() {
   return (
@@ -27,6 +28,14 @@ export default function App() {
             <Route path="data" element={<Navigate to="/risiko" replace />} />
             <Route path="prediksi" element={<Navigate to="/risiko" replace />} />
             <Route path="tentang" element={<AboutPage />} />
+            <Route
+              path="admin"
+              element={
+                <RequireAuth roles={['admin']}>
+                  <AdminPage />
+                </RequireAuth>
+              }
+            />
           </Route>
 
           <Route path="masuk" element={<LoginPage />} />
@@ -34,7 +43,7 @@ export default function App() {
           <Route
             path="dashboard"
             element={
-              <RequireAuth>
+              <RequireAuth roles={['pemerintah', 'admin']}>
                 <DashboardLayout />
               </RequireAuth>
             }

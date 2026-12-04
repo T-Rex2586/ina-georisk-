@@ -19,6 +19,7 @@ jobs:
       - name: Build and Deploy
         uses: Azure/static-web-apps-deploy@v1
         env:
+          VITE_AUTH_MODE: "swa"
           VITE_ML_API_BASE_URL: https://georisk-province-func.azurewebsites.net
           VITE_SHOW_MLOPS: "true"
         with:

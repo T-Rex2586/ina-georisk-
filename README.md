@@ -8,26 +8,63 @@ Platform pemantauan lingkungan dan risiko kebakaran hutan dan lahan Indonesia.
 - `/peta` — Peta
 - `/data` — Data
 
-## Dashboard pemerintah
+## Dashboard pemerintah dan RBAC
 
-Dashboard berada di `/dashboard` dan terlihat sebagai tab di navbar publik.
-Karena aksesnya terbatas, pengguna diarahkan ke `/masuk` terlebih dahulu.
+Dashboard berada di `/dashboard` dan hanya boleh diakses role `pemerintah` atau
+`admin`. Halaman publik tetap terbuka tanpa login.
 
-Akun demo:
+| Role | Akses web | Akses API |
+|---|---|---|
+| Publik | Beranda, Peta, Prediksi read-only | `/api/ml/series` maksimal 30 hari |
+| `pemerintah` | Dashboard dan data dashboard | `/api/dashboard` |
+| `admin` | Area admin + semua akses pemerintah + prediksi manual | `/api/ml/predict` |
+| Klien eksternal | Tidak lewat login web | Register → Bearer token 12 jam → `/api/ext/*` |
 
-- Username: `pemerintah`
-- Password: `georisk2026`
+### Mode demo lokal
+
+`VITE_AUTH_MODE=demo` adalah default untuk pengembangan lokal. Akun demo:
+
+- `pemerintah` / `georisk2026` — role `pemerintah`, diarahkan ke `/dashboard`
+- `admin` / `admin2026` — role `admin` dan `pemerintah`, diarahkan ke `/admin`
+
+Keduanya memakai halaman login yang sama (`/masuk`), tetapi password dan halaman
+awalnya berbeda. Admin tetap boleh membuka dashboard pemerintah lewat pintasan.
 
 Dapat diganti lewat environment variable:
 
 ```bash
+VITE_AUTH_MODE=demo
 VITE_DASHBOARD_USER=pemerintah
+VITE_DASHBOARD_ADMIN_USER=admin
 VITE_DASHBOARD_PASSWORD=georisk2026
+VITE_DASHBOARD_ADMIN_PASSWORD=admin2026
 ```
 
-> Login ini hanya gerbang demo di sisi klien. Untuk akses pemerintah yang sebenarnya,
-> gunakan Microsoft Entra ID + role-based access di Azure Static Web Apps, dan proteksi
-> juga di sisi API/data.
+### Auth produksi: SWA + Microsoft Entra ID
+
+Untuk produksi, build dengan `VITE_AUTH_MODE=swa` (sudah diatur di workflow
+`.github/workflows/azure-static-web-apps.yml`). Aplikasi membaca `/.auth/me` dari
+Azure Static Web Apps dan memakai `userRoles` dari sana.
+
+Langkah konfigurasi di Azure:
+
+1. Aktifkan provider **Microsoft Entra ID** di Static Web App → Authentication.
+2. Tetapkan custom role `pemerintah` atau `admin` ke akun yang berhak melalui
+   Role management Static Web App. Nama role harus sama persis (huruf kecil).
+3. Pastikan route berikut ada di `public/staticwebapp.config.json`:
+   - `/admin` dan `/admin/*` → `admin`
+   - `/dashboard` dan `/dashboard/*` → `pemerintah`, `admin`
+   - `/api/dashboard` → `pemerintah`, `admin`
+   - `/api/ml/predict` → `admin`
+4. Deploy ulang frontend + API. Perubahan role di SWA berlaku setelah user login ulang.
+
+Proteksi tidak hanya di UI. Function API juga membaca header
+`x-ms-client-principal` dan menolak request tanpa role yang sesuai pada environment
+produksi. Di lokal (tanpa `WEBSITE_SITE_NAME`), pengecekan role dilewati agar
+`func start` + mode demo tetap bisa dipakai; set `SWA_ROLE_CHECK=on` bila ingin
+memaksa pengecekan role secara lokal.
+
+> Jangan menaruh secret, registration key, atau function key di variabel `VITE_*`.
 
 ## Menjalankan
 
@@ -79,7 +116,9 @@ Untuk halaman Prediksi, isi `ML_API_BASE_URL` di `api/local.settings.json` dan s
 
 ### Akses API eksternal (token 12 jam)
 
-Web publik tetap memakai `/api/ml/*` tanpa token. Konsumen eksternal yang ingin mengambil data besar harus registrasi:
+Web publik tetap memakai `/api/ml/*` tanpa token, tetapi `/api/ml/series` dibatasi
+maksimal 30 hari. Konsumen eksternal yang ingin mengambil data besar (hingga 90 hari)
+harus registrasi:
 
 ```bash
 curl -X POST "http://localhost:7071/api/ext/register" \
@@ -99,7 +138,10 @@ curl -X POST "http://localhost:7071/api/ext/ml/predict" \
   -d "{\"data\":[{...34 fitur...}]}"
 ```
 
-Batas eksternal: series maksimal 90 hari, predict maksimal 100 baris, rate limit 60 request/jam per token. Setelah 12 jam, registrasi ulang. `ML_TOKEN_SECRET` dan `ML_REGISTRATION_KEY` hanya di `api/local.settings.json`/App Settings, bukan di frontend.
+Batas eksternal: series maksimal 90 hari, predict maksimal 100 baris, rate limit 60 request/jam per token. Token berlaku 12 jam (`ML_TOKEN_TTL_SECONDS=43200`); setelah kedaluwarsa, registrasi ulang. `ML_TOKEN_SECRET` dan `ML_REGISTRATION_KEY` hanya di `api/local.settings.json`/App Settings, bukan di frontend.
+
+Ringkasnya: data publik ≤30 hari, data besar >30 hari wajib token 12 jam lewat
+`/api/ext/*`, sedangkan dashboard pemerintah memakai login SWA dengan role.
 
 ## Notifikasi Telegram otomatis
 

@@ -137,7 +137,9 @@ export default function MlPredictPanel({ features = [], modelVersion }) {
           <div className="fs-risk-predict__result-head">
             <strong>Hasil prediksi</strong>
             <span>
-              Threshold {formatProbability(result.threshold)} ·{' '}
+              {result.threshold !== undefined && result.threshold !== null
+                ? `Threshold ${formatProbability(result.threshold)} · `
+                : ''}
               {result.count ?? predictions.length} baris
             </span>
           </div>

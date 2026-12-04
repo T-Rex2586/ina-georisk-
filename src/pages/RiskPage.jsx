@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import {
   Activity,
@@ -8,9 +9,11 @@ import {
   CircleDashed,
   Gauge,
   RefreshCw,
-  ShieldAlert
+  ShieldAlert,
+  X
 } from 'lucide-react';
 import { useMlRisk } from '../hooks/useMlRisk';
+import { useAuth } from '../context/AuthContext';
 import RiskTrendChart from '../components/RiskTrendChart';
 import RiskScoreCard from '../components/RiskScoreCard';
 import RiskFeatureSeriesChart from '../components/RiskFeatureSeriesChart';
@@ -59,11 +62,13 @@ function formatThreshold(value) {
 }
 
 export default function RiskPage() {
+  const { isAuthenticated, hasRole } = useAuth();
   const [selectedProvince, setSelectedProvince] = useState(null);
   const [tierFilter, setTierFilter] = useState('ALL');
   const [query, setQuery] = useState('');
   const [showAll, setShowAll] = useState(false);
   const [manualOpen, setManualOpen] = useState(false);
+  const canManualPredict = isAuthenticated && hasRole('admin');
   const mlRisk = useMlRisk({
     province: selectedProvince === 'ALL' ? null : selectedProvince,
     historyDays: HISTORY_DAYS
@@ -81,6 +86,25 @@ export default function RiskPage() {
       setSelectedProvince(rows[0].province);
     }
   }, [rows, selectedProvince]);
+
+  useEffect(() => {
+    if (!manualOpen || !canManualPredict) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setManualOpen(false);
+    };
+    const previousOverflow = document.body.style.overflow;
+    const previousHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+    document.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+      document.documentElement.style.overflow = previousHtmlOverflow;
+    };
+  }, [manualOpen, canManualPredict]);
 
   const latest = mlRisk.latest;
   const topk = latest?.topk || {};
@@ -117,7 +141,7 @@ export default function RiskPage() {
   const average = rows.length
     ? rows.reduce((sum, row) => sum + (Number(row.probability) || 0), 0) / rows.length
     : null;
-  const visibleRows = showAll ? filteredRows : filteredRows.slice(0, 10);
+  const visibleRows = showAll ? filteredRows : filteredRows.slice(0, 5);
 
   const resetFilters = () => {
     setSelectedProvince(rows[0]?.province || null);
@@ -129,18 +153,17 @@ export default function RiskPage() {
   return (
     <div className="fs-page fs-risk-page">
       <div className="fs-container">
-        <header className="fs-page-head">
-          <div>
-            <span className="fs-eyebrow">PREDIKSI RISIKO</span>
-            <h1>Peluang risiko kebakaran per wilayah.</h1>
+        <section className="fs-risk-hero">
+          <div className="fs-risk-hero__content">
+            <h1>Peluang risiko kebakaran <em>per wilayah.</em></h1>
           </div>
-          <div className="fs-page-head__meta">
-            <span className={`fs-data-tag ${latest ? 'is-live' : 'is-demo'}`}>
-              {latest ? 'Model ML' : 'Model belum aktif'}
+          <div className="fs-risk-hero__side">
+            <span className={`fs-risk-status ${latest ? 'is-live' : 'is-off'}`}>
+              <i /> {latest ? 'MODEL ML' : 'MODEL BELUM AKTIF'}
             </span>
-            {validDate && <span>Data per {validDate}</span>}
+            {validDate && <span className="fs-risk-date">Snapshot {validDate}</span>}
           </div>
-        </header>
+        </section>
 
         <div className="fs-risk-toolbar">
           <label className="fs-risk-filter">
@@ -233,7 +256,7 @@ export default function RiskPage() {
           </section>
         ) : (
           <>
-            <div className="fs-risk-kpis">
+            <div className="fs-risk-kpis" id="prediksi-ringkasan">
               <div>
                 <ShieldAlert size={16} />
                 <span>Provinsi berisiko</span>
@@ -268,7 +291,7 @@ export default function RiskPage() {
             </div>
 
             <div className="fs-risk-layout">
-              <section className="fs-risk-rank">
+              <section className="fs-risk-rank" id="prediksi-peringkat">
                 <div className="fs-risk-rank__head">
                   <h2>Peringkat peluang risiko</h2>
                   <span>
@@ -342,14 +365,14 @@ export default function RiskPage() {
                     Tidak ada provinsi yang cocok dengan filter.
                   </p>
                 )}
-                {filteredRows.length > 10 && (
+                {filteredRows.length > 5 && (
                   <button
                     type="button"
                     className="fs-risk-rank__more"
                     onClick={() => setShowAll((value) => !value)}
                   >
                     {showAll
-                      ? 'Tampilkan 10 teratas'
+                      ? 'Tampilkan 5 teratas'
                       : `Tampilkan semua (${filteredRows.length} provinsi)`}
                   </button>
                 )}
@@ -388,7 +411,7 @@ export default function RiskPage() {
 
             {hasProvince ? (
               <div className="fs-risk-charts">
-                <section className="fs-risk-trend">
+                <section className="fs-risk-trend" id="prediksi-tren">
                   <div className="fs-risk-trend__head">
                     <div>
                       <span className="fs-eyebrow">TREN PREDIKSI</span>
@@ -406,11 +429,11 @@ export default function RiskPage() {
                   </p>
                 </section>
 
-                <section className="fs-risk-trend">
+                <section className="fs-risk-trend" id="prediksi-fitur">
                   <div className="fs-risk-trend__head">
                     <div>
                       <span className="fs-eyebrow">FITUR HARIAN</span>
-                      <h2>Hotspot, FRP, dan scar - {selectedProvince}</h2>
+                      <h2>Hotspot, FRP, dan bekas terbakar · {selectedProvince}</h2>
                     </div>
                     <span>{latest?.validDate || '—'}</span>
                   </div>
@@ -431,43 +454,16 @@ export default function RiskPage() {
                 </p>
               </section>
             )}
-
-            <section className="fs-risk-trend fs-risk-manual">
-              <div className="fs-risk-trend__head">
-                <div>
-                  <span className="fs-eyebrow">PREDIKSI MANUAL</span>
-                  <h2>POST /api/predict</h2>
-                </div>
-                <button
-                  type="button"
-                  className="fs-risk-rank__more"
-                  onClick={() => setManualOpen((value) => !value)}
-                  aria-expanded={manualOpen}
-                >
-                  {manualOpen ? 'Tutup panel' : 'Buka panel'}
-                </button>
-              </div>
-              {manualOpen ? (
-                <MlPredictPanel
-                  features={mlRisk.meta?.allFeatures || []}
-                  modelVersion={mlRisk.meta?.version}
-                />
-              ) : (
-                <p className="fs-risk-trend__empty">
-                  Panel POST disembunyikan. Buka untuk mengirim prediksi manual.
-                </p>
-              )}
-            </section>
           </>
         )}
 
-        <section className="fs-risk-model">
+        <section className="fs-risk-model" id="prediksi-model">
           <div className="fs-risk-model__main">
             <span className="fs-eyebrow">MODEL</span>
             {mlRisk.meta ? (
               <>
                 <h3>
-                  {mlRisk.meta.version} - dilatih{' '}
+                  {mlRisk.meta.version} · dilatih{' '}
                   {formatDate(mlRisk.meta.trainedAt) || '-'}
                 </h3>
                 <div className="fs-risk-model__metrics">
@@ -497,11 +493,31 @@ export default function RiskPage() {
           <div className="fs-risk-model__side">
             <span className="fs-eyebrow">RINGKASAN</span>
             <p className="fs-risk-model__features">
-              Horizon {HORIZON_LABEL} - {mlRisk.meta?.allFeatures?.length || 0} fitur
+              Horizon {HORIZON_LABEL} · {mlRisk.meta?.allFeatures?.length || 0} fitur
               dari hotspot &amp; FRP, area terbakar, cuaca, dan kualitas udara.
             </p>
           </div>
         </section>
+
+        {canManualPredict && (
+          <section className="fs-risk-manual-card">
+            <div>
+              <span className="fs-eyebrow">PREDIKSI MANUAL</span>
+              <h2>Uji model dengan 34 fitur</h2>
+              <p>
+                Kirim satu baris fitur ke <code>/api/ml/predict</code>. Panel dibuka di
+                modal supaya halaman tetap ringkas.
+              </p>
+            </div>
+            <button
+              type="button"
+              className="fs-risk-manual-card__btn"
+              onClick={() => setManualOpen(true)}
+            >
+              Buka prediksi manual
+            </button>
+          </section>
+        )}
 
         <div className="fs-prediction-disclaimer">
           <ShieldAlert size={18} />
@@ -511,6 +527,48 @@ export default function RiskPage() {
             dan BPBD setempat.
           </p>
         </div>
+
+        {canManualPredict && manualOpen && createPortal(
+          <div
+            className="fs-risk-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="prediksi-manual-title"
+          >
+            <div
+              className="fs-risk-modal__backdrop"
+              onClick={() => setManualOpen(false)}
+              aria-hidden="true"
+            />
+            <div className="fs-risk-modal__panel">
+              <header className="fs-risk-modal__head">
+                <div>
+                  <span className="fs-eyebrow">PREDIKSI MANUAL</span>
+                  <h2 id="prediksi-manual-title">POST /api/ml/predict</h2>
+                  <p>
+                    Isi fitur lalu kirim. Function key tetap di server dan tidak
+                    pernah dikirim ke browser.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  className="fs-risk-modal__close"
+                  onClick={() => setManualOpen(false)}
+                  aria-label="Tutup prediksi manual"
+                >
+                  <X size={18} />
+                </button>
+              </header>
+              <div className="fs-risk-modal__body">
+                <MlPredictPanel
+                  features={mlRisk.meta?.allFeatures || []}
+                  modelVersion={mlRisk.meta?.version}
+                />
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
       </div>
     </div>
   );

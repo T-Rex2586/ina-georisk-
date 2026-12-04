@@ -11,6 +11,7 @@
     "ML_REGISTRATION_KEY": "<isi-kunci-registrasi-eksternal>",
     "ML_TOKEN_TTL_SECONDS": "43200",
     "ML_RATE_LIMIT_PER_HOUR": "60",
+    "PUBLIC_ML_SERIES_MAX_DAYS": "30",
     "ML_SERIES_MAX_DAYS": "90",
     "ML_PREDICT_MAX_ROWS": "100",
     "DASHBOARD_SOURCE": "gold",

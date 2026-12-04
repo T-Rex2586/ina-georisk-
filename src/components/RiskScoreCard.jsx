@@ -122,46 +122,26 @@ export default function RiskScoreCard({
 
       {risk.confidence !== null && (
         <div className="fs-risk-card__meta">
-          <span>Keyakinan model</span>
+          <span>Probabilitas model</span>
           <b>{formatConfidence(risk.confidence)}</b>
         </div>
       )}
 
-      {risk.drivers.length > 0 &&
-        (isPrediction ? (
-          <>
-            <p className="fs-risk-card__drivers-note">
-              Persentase adalah besarnya pengaruh fitur terhadap skor model.
-            </p>
-            <ul className="fs-risk-card__drivers">
-              {risk.drivers.map(driver => (
-                <li key={driver.key || driver.label}>
-                  <span>{featureLabel(driver.key || driver.label)}</span>
-                  <div>
-                    <i style={{ width: `${(driver.weight ?? 0) * 100}%` }} />
-                  </div>
-                  {Number.isFinite(driver.weight) && (
-                    <b>{Math.round(driver.weight * 100)}%</b>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </>
-        ) : (
-          <div className="fs-risk-card__drivers-wrap">
-            <span className="fs-risk-card__drivers-label">Faktor yang dipakai model</span>
-            <ul className="fs-risk-card__drivers">
-              {risk.drivers.map(driver => (
-                <li key={driver.key || driver.label}>
-                  <span>{driver.label}</span>
-                </li>
-              ))}
-            </ul>
-            <em className="fs-risk-card__drivers-note">
-              Urutan faktor dari model, bukan persentase kontribusi.
-            </em>
-          </div>
-        ))}
+      {risk.drivers.length > 0 && (
+        <div className="fs-risk-card__drivers-wrap">
+          <span className="fs-risk-card__drivers-label">Faktor yang dipakai model</span>
+          <ul className="fs-risk-card__drivers">
+            {risk.drivers.map(driver => (
+              <li key={driver.key || driver.label}>
+                <span>{featureLabel(driver.key || driver.label)}</span>
+              </li>
+            ))}
+          </ul>
+          <em className="fs-risk-card__drivers-note">
+            Urutan faktor dari model, bukan persentase kontribusi.
+          </em>
+        </div>
+      )}
 
       <div className="fs-risk-card__footer">
         <span>

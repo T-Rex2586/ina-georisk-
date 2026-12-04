@@ -12,7 +12,7 @@ export default function Footer() {
               <Flame size={18} strokeWidth={2.2} />
             </span>
             <span className="fs-brand__text">
-              Fire<span>Sense</span>
+              Geo<span>Risk</span>
             </span>
           </Link>
           <p>
