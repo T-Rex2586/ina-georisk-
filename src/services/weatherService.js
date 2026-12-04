@@ -12,6 +12,11 @@ export const WMO_WEATHER_CODES = {
   95: { label: 'Badai Petir', icon: 'Zap', color: '#f59e0b', desc: 'Hujan disertai petir dan konveksi kuat' }
 };
 
+export async function fetchWeatherForDate(date) {
+  const { data } = await fetchDataset(`/weather?date=${encodeURIComponent(date)}`);
+  return Array.isArray(data) ? data : [];
+}
+
 function haversineKm(lat1, lon1, lat2, lon2) {
   const toRad = value => (value * Math.PI) / 180;
   const dLat = toRad(lat2 - lat1);

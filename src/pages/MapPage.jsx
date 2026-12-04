@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Flame,
@@ -19,6 +19,9 @@ import DateRangePicker from '../components/DateFilterPicker';
 import RiskScoreCard from '../components/RiskScoreCard';
 import { CONFIG } from '../config/constants';
 import regionService from '../services/regionService';
+import { fetchAirQualityForDate } from '../services/airQualityService';
+import { fetchWeatherForDate } from '../services/weatherService';
+import { fetchWindForDate, WindService } from '../services/windService';
 
 const layerLabels = [
   { key: 'hotspots', label: 'Titik panas', icon: Flame },
@@ -45,6 +48,35 @@ function formatDateTime(value) {
   }).format(date);
 }
 
+function formatDateLabel(key) {
+  if (!key) return '—';
+  const date = new Date(`${key}T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return key;
+  return new Intl.DateTimeFormat('id-ID', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC'
+  }).format(date);
+}
+
+const WIB_OFFSET_MS = 7 * 60 * 60 * 1000;
+
+function toWibDateKey(value) {
+  if (!value) return null;
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return null;
+  return new Date(date.getTime() + WIB_OFFSET_MS).toISOString().slice(0, 10);
+}
+
+function hotspotWibDate(hotspot) {
+  if (!hotspot?.acqDate) return null;
+  const time = /^\d{2}:\d{2}/.test(hotspot.acqTime || '') ? hotspot.acqTime : '00:00';
+  const date = new Date(`${hotspot.acqDate}T${time}:00Z`);
+  if (Number.isNaN(date.getTime())) return hotspot.acqDate;
+  return new Date(date.getTime() + WIB_OFFSET_MS).toISOString().slice(0, 10);
+}
+
 /** Hanya field gunung api yang benar-benar ada isinya. */
 function volcanoFields(volcano) {
   if (!volcano) return [];
@@ -63,7 +95,6 @@ export default function MapPage({ embedded = false }) {
     windStations,
     weatherStations,
     volcanoes,
-    windService,
     stats,
     loading
   } = useEnvironment();
@@ -87,6 +118,15 @@ export default function MapPage({ embedded = false }) {
   const [flyTo, setFlyTo] = useState(null);
   const [provinceGeo, setProvinceGeo] = useState(null);
   const [showProvinceBorders, setShowProvinceBorders] = useState(true);
+  const [dateLayers, setDateLayers] = useState(null);
+  const [dateLoading, setDateLoading] = useState(false);
+  const [dateError, setDateError] = useState(null);
+  const windServiceRef = useRef(null);
+  if (!windServiceRef.current) windServiceRef.current = new WindService();
+
+  const mapAirQuality = dateLayers ? dateLayers.airQuality : airQuality;
+  const mapWeather = dateLayers ? dateLayers.weather : weatherStations;
+  const mapWind = dateLayers ? dateLayers.wind : windStations;
 
   const provinces = useMemo(() => regionService.getAllProvinces(), []);
   const selectedProvince = provinces.find(
@@ -135,11 +175,10 @@ export default function MapPage({ embedded = false }) {
           withCoords.reduce((sum, regency) => sum + Number(regency.lat), 0) / withCoords.length,
           withCoords.reduce((sum, regency) => sum + Number(regency.lon), 0) / withCoords.length
         ]
-      : null;
-    const spots = hotspots.filter(
-      hotspot => String(hotspot.province || '').toLowerCase() === name
-    );
-    const stations = airQuality.filter(
+      : (Number.isFinite(Number(selectedProvince.lat)) && Number.isFinite(Number(selectedProvince.lon))
+          ? [Number(selectedProvince.lat), Number(selectedProvince.lon)]
+          : null);
+    const stations = mapAirQuality.filter(
       station => String(station.province || '').toLowerCase() === name
     );
     const worst = stations.reduce(
@@ -150,16 +189,18 @@ export default function MapPage({ embedded = false }) {
       const value = String(volcano.province || '').toLowerCase();
       return value.includes(name) || name.includes(value.split('/')[0].trim());
     });
+    const siaga = mountains.filter(volcano => volcano.level >= 3).length;
 
     return {
       regencies,
       center,
-      spots: spots.length,
       stations: stations.length,
       worst,
-      mountains: mountains.length
+      worstAqi: worst ? worst.aqi : null,
+      mountains: mountains.length,
+      siaga
     };
-  }, [selectedProvince, hotspots, airQuality, volcanoes]);
+  }, [selectedProvince, mapAirQuality, volcanoes]);
 
   useEffect(() => {
     if (!selectedProvince) {
@@ -180,7 +221,16 @@ export default function MapPage({ embedded = false }) {
     setTimeout(() => window.dispatchEvent(new Event('resize')), 280);
   };
 
-  const availableDates = useMemo(() => {
+  const hotspotDates = useMemo(() => {
+    const set = new Set();
+    hotspots.forEach(hotspot => {
+      const date = hotspotWibDate(hotspot);
+      if (date) set.add(date);
+    });
+    return [...set].sort().reverse();
+  }, [hotspots]);
+
+  const hotspotUtcDates = useMemo(() => {
     const set = new Set();
     hotspots.forEach(hotspot => {
       if (hotspot.acqDate) set.add(hotspot.acqDate);
@@ -188,29 +238,116 @@ export default function MapPage({ embedded = false }) {
     return [...set].sort().reverse();
   }, [hotspots]);
 
+  const aqiDates = useMemo(
+    () => airQuality.map(station => toWibDateKey(station.timestamp)).filter(Boolean),
+    [airQuality]
+  );
+  const weatherDates = useMemo(
+    () => weatherStations.map(station => toWibDateKey(station.timestamp)).filter(Boolean),
+    [weatherStations]
+  );
+  const windDates = useMemo(
+    () => windStations.map(station => toWibDateKey(station.time)).filter(Boolean),
+    [windStations]
+  );
+
+  const availableDates = useMemo(() => {
+    const set = new Set([...hotspotDates, ...aqiDates, ...weatherDates, ...windDates]);
+    return [...set].sort().reverse();
+  }, [hotspotDates, aqiDates, weatherDates, windDates]);
+
+  const hotspotBounds = useMemo(() => ({
+    min: hotspotUtcDates.length ? hotspotUtcDates[hotspotUtcDates.length - 1] : null,
+    max: hotspotUtcDates.length ? hotspotUtcDates[0] : null
+  }), [hotspotUtcDates]);
+
   const bounds = useMemo(() => ({
     min: availableDates.length ? availableDates[availableDates.length - 1] : null,
     max: availableDates.length ? availableDates[0] : null
   }), [availableDates]);
 
-  const rangeStart = range.start || bounds.min;
-  const rangeEnd = range.end || bounds.max;
+  // Filter tanggal: titik panas memakai rentang, sedangkan AQI/cuaca/angin
+  // memakai tanggal akhir (default tetap tanggal terakhir hotspot).
+  const rangeStart = range.start || hotspotBounds.min || bounds.min;
+  const rangeEnd = range.end || hotspotBounds.max || bounds.max;
+
+  useEffect(() => {
+    if (!rangeEnd) {
+      setDateLayers(null);
+      setDateLoading(false);
+      setDateError(null);
+      return undefined;
+    }
+
+    let active = true;
+    setDateLoading(true);
+    setDateError(null);
+    setSelected(null);
+    setDateLayers({ airQuality: [], weather: [], wind: [] });
+
+    Promise.allSettled([
+      fetchAirQualityForDate(rangeEnd),
+      fetchWeatherForDate(rangeEnd),
+      fetchWindForDate(rangeEnd)
+    ]).then(([aqiRes, weatherRes, windRes]) => {
+      if (!active) return;
+      if (aqiRes.status === 'rejected' && weatherRes.status === 'rejected' && windRes.status === 'rejected') {
+        setDateError('Gagal memuat data tanggal ini.');
+      }
+      setDateLayers({
+        airQuality: aqiRes.status === 'fulfilled' ? aqiRes.value : [],
+        weather: weatherRes.status === 'fulfilled' ? weatherRes.value : [],
+        wind: windRes.status === 'fulfilled' ? windRes.value : []
+      });
+    }).finally(() => {
+      if (active) setDateLoading(false);
+    });
+
+    return () => {
+      active = false;
+    };
+  }, [rangeEnd]);
+
+  const missingLayers = useMemo(() => {
+    if (!dateLayers) return [];
+    const missing = [];
+    if (!dateLayers.airQuality.length) missing.push('AQI');
+    if (!dateLayers.weather.length) missing.push('cuaca');
+    if (!dateLayers.wind.length) missing.push('angin');
+    return missing;
+  }, [dateLayers]);
+
+  useEffect(() => {
+    if (windServiceRef.current) windServiceRef.current.windData = mapWind;
+  }, [mapWind]);
 
   const visibleHotspots = useMemo(() => {
     return hotspots.filter(hotspot => {
-      if (rangeStart && hotspot.acqDate && hotspot.acqDate < rangeStart) return false;
-      if (rangeEnd && hotspot.acqDate && hotspot.acqDate > rangeEnd) return false;
+      const hotspotDate = hotspotWibDate(hotspot);
+      if (rangeStart && hotspotDate && hotspotDate < rangeStart) return false;
+      if (rangeEnd && hotspotDate && hotspotDate > rangeEnd) return false;
       if (selectedProvince) {
         const name = selectedProvince.name.toLowerCase();
-        if (hotspot.province) {
-          if (String(hotspot.province).toLowerCase() !== name) return false;
-        } else if (selectedProvince.island && hotspot.island) {
-          if (hotspot.island !== selectedProvince.island) return false;
-        }
+        if (!hotspot.province) return false;
+        if (String(hotspot.province).toLowerCase() !== name) return false;
       }
       return true;
     });
   }, [hotspots, rangeStart, rangeEnd, selectedProvince]);
+
+  const nationalWorstAqi = useMemo(
+    () => mapAirQuality.reduce(
+      (worst, station) => (worst === null || station.aqi > worst ? station.aqi : worst),
+      null
+    ),
+    [mapAirQuality]
+  );
+
+  const dominantKey = selected?.type === 'airQuality'
+    ? { 'PM2.5': 'pm2_5', PM10: 'pm10', SO2: 'so2', CO: 'co', O3: 'o3', NO2: 'no2' }[selected.data.dominantPollutant]
+    : null;
+  const dominantValue = dominantKey ? selected.data.pollutants?.[dominantKey]?.value : null;
+  const dominantIndex = dominantKey ? selected.data.ispuSubIndices?.[dominantKey] : null;
 
   const toggleLayer = key => {
     setLayers(previous => ({ ...previous, [key]: !previous[key] }));
@@ -226,16 +363,16 @@ export default function MapPage({ embedded = false }) {
         ) : (
           <MapContainer
             volcanoes={volcanoes}
-            airQuality={airQuality}
+            airQuality={mapAirQuality}
             hotspots={visibleHotspots}
-            windStations={windStations}
-            weatherStations={weatherStations}
+            windStations={mapWind}
+            weatherStations={mapWeather}
             layers={layers}
             baseMap={baseMap}
             flyToCoord={flyTo}
             onSelectItem={(type, data) => setSelected({ type, data })}
             onCursorMove={setCoords}
-            windService={windService}
+            windService={windServiceRef.current}
             fitIndonesia
             mapPaddingLeft={320}
             externalDetail
@@ -265,9 +402,21 @@ export default function MapPage({ embedded = false }) {
 
         <div className="fs-map-stats">
           <div><strong>{formatNumber(visibleHotspots.length)}</strong><span>titik panas</span></div>
-          <div><strong>{stats.worstAqi ?? '—'}</strong><span>AQI terburuk</span></div>
-          <div><strong>{stats.volcanoesSiaga}</strong><span>gunung siaga</span></div>
+          <div>
+            <strong>{selectedProvince ? (provinceInfo?.worstAqi ?? '—') : (nationalWorstAqi ?? '—')}</strong>
+            <span>AQI terburuk</span>
+          </div>
+          <div>
+            <strong>{selectedProvince ? (provinceInfo?.siaga ?? 0) : stats.volcanoesSiaga}</strong>
+            <span>gunung siaga</span>
+          </div>
         </div>
+
+        <p className="fs-map-scope">
+          Cakupan <b>{selectedProvince ? selectedProvince.name : 'Nasional'}</b>
+          {' · '}Tanggal <b>{formatDateLabel(rangeEnd)}</b>
+          {dateLoading ? ' · memuat…' : ''}
+        </p>
 
         <div className="fs-panel-section">
           <div className="fs-panel-title"><MapPin size={13} /> Wilayah</div>
@@ -291,10 +440,20 @@ export default function MapPage({ embedded = false }) {
             end={rangeEnd}
             min={bounds.min}
             max={bounds.max}
+            resetStart={hotspotBounds.min || bounds.min}
+            resetEnd={hotspotBounds.max || bounds.max}
             onChange={setRange}
           />
           {!availableDates.length && (
             <p className="fs-filter-hint">Belum ada tanggal yang tersedia di Azure Gold.</p>
+          )}
+          {!dateLoading && dateError && (
+            <p className="fs-filter-hint">{dateError}</p>
+          )}
+          {!dateLoading && dateLayers && missingLayers.length > 0 && (
+            <p className="fs-filter-hint">
+              Data {missingLayers.join(', ')} untuk {formatDateLabel(rangeEnd)} tidak tersedia di Azure Gold.
+            </p>
           )}
         </div>
 
@@ -347,7 +506,8 @@ export default function MapPage({ embedded = false }) {
         </div>
 
         <div className="fs-map-legend">
-          {CONFIG.AQI_CATEGORIES.slice(0, 4).map(category => (
+          <span className="fs-map-legend__title">AQI (US EPA)</span>
+          {CONFIG.AQI_CATEGORIES.map(category => (
             <span key={category.label}>
               <i style={{ background: category.color }} />
               {category.label}
@@ -355,17 +515,20 @@ export default function MapPage({ embedded = false }) {
           ))}
         </div>
 
+        <div className="fs-map-legend">
+          <span className="fs-map-legend__title">Titik panas (FIRMS)</span>
+          <span>
+            <i style={{ background: '#ff7a2f' }} />
+            FRP biasa
+          </span>
+          <span>
+            <i style={{ background: '#ff4a24' }} />
+            FRP ≥ 50 MW
+          </span>
+        </div>
+
         <div className="fs-map-legend-note">
           <span>Gunung api</span>
-          {[1, 2, 3, 4].map(level => (
-            <span key={level}>
-              <i
-                className="fs-volcano-dot"
-                style={{ background: CONFIG.VOLCANO_LEVELS[level]?.color }}
-              />
-              {CONFIG.VOLCANO_LEVELS[level]?.short}
-            </span>
-          ))}
         </div>
       </aside>
 
@@ -390,7 +553,7 @@ export default function MapPage({ embedded = false }) {
           <div className="fs-province-card__stats">
             <div>
               <Flame size={13} />
-              <strong>{formatNumber(provinceInfo.spots)}</strong>
+              <strong>{formatNumber(visibleHotspots.length)}</strong>
               <span>titik panas</span>
             </div>
             <div>
@@ -404,19 +567,11 @@ export default function MapPage({ embedded = false }) {
               <span>gunung api</span>
             </div>
           </div>
-          <p>
-            {provinceInfo.regencies.length} kabupaten/kota · {provinceInfo.stations} stasiun udara
-            {provinceInfo.spots === 0 && hotspots.some(hotspot => !hotspot.province)
-              ? ' · hotspot live tidak memuat provinsi'
-              : ''}
-          </p>
+          <p>{provinceInfo.stations} titik grid udara</p>
           <RiskScoreCard
             provinceCode={selectedProvince.code}
             provinceName={selectedProvince.name}
           />
-          <Link to={`/wilayah?province=${selectedProvince.code}`}>
-            Lihat detail wilayah <ArrowRight size={13} />
-          </Link>
         </aside>
       )}
 
@@ -483,30 +638,58 @@ export default function MapPage({ embedded = false }) {
           {selected.type === 'airQuality' && (
             <>
               <span className="fs-status-badge" style={{ color: selected.data.color, borderColor: selected.data.color }}>
-                AQI {selected.data.aqi} · {selected.data.category}
+                AQI (US) {selected.data.aqi} · {selected.data.category}
               </span>
               <h2>{selected.data.name}</h2>
-              <p className="fs-detail-panel__sub">{selected.data.province}</p>
+              <p className="fs-detail-panel__sub">Model Open-Meteo/CAMS · titik grid provinsi</p>
               <div className="fs-detail-grid">
-                <div><span>ISPU</span><b>{selected.data.ispu}</b></div>
+                <div>
+                  <span>ISPU</span>
+                  <b>{selected.data.ispu ?? '—'}{selected.data.ispuCategory ? ` · ${selected.data.ispuCategory}` : ''}</b>
+                </div>
+                <div><span>Polutan dominan ISPU</span><b>{selected.data.dominantPollutant || '—'}</b></div>
                 <div><span>PM2.5</span><b>{selected.data.pollutants.pm2_5.value} µg/m³</b></div>
                 <div><span>PM10</span><b>{selected.data.pollutants.pm10.value} µg/m³</b></div>
-                <div><span>Sumber</span><b>{selected.data.source || 'Azure Gold'}</b></div>
               </div>
               <p className="fs-detail-panel__text">{selected.data.categoryDesc}</p>
+              {selected.data.ispuCategoryDesc && (
+                <p className="fs-detail-panel__text">ISPU: {selected.data.ispuCategoryDesc}</p>
+              )}
+              {selected.data.dominantPollutant && (
+                <p className="fs-detail-panel__meta">
+                  Pemicu ISPU: {selected.data.dominantPollutant}
+                  {dominantValue != null ? ` ${dominantValue} µg/m³` : ''}
+                  {dominantIndex != null ? ` → sub-indeks ${dominantIndex}` : ''}
+                </p>
+              )}
+              <p className="fs-detail-panel__meta">
+                AQI dari Open-Meteo (US AQI). ISPU dihitung dari konsentrasi polutan · Permen LHK 14/2020.
+              </p>
+              {formatDateTime(selected.data.timestamp) && (
+                <p className="fs-detail-panel__meta">
+                  Waktu data {formatDateTime(selected.data.timestamp)}
+                  {selected.data.isForecast ? ' · prakiraan' : ''} · {selected.data.source || 'Azure Gold'}
+                </p>
+              )}
             </>
           )}
           {selected.type === 'weather' && (
             <>
               <span className="fs-status-badge">{selected.data.current?.weatherLabel || 'Cuaca'}</span>
               <h2>{selected.data.name}</h2>
-              <p className="fs-detail-panel__sub">Stasiun cuaca regional</p>
+              <p className="fs-detail-panel__sub">Model Open-Meteo/CAMS · titik grid provinsi</p>
               <div className="fs-detail-grid">
                 <div><span>Suhu</span><b>{selected.data.current?.temp ?? '—'}°C</b></div>
                 <div><span>Kelembapan</span><b>{selected.data.current?.humidity ?? '—'}%</b></div>
                 <div><span>Angin</span><b>{selected.data.current?.windSpeed ?? '—'} km/j</b></div>
                 <div><span>Hujan</span><b>{selected.data.current?.precipitation ?? '—'} mm</b></div>
               </div>
+              {formatDateTime(selected.data.timestamp) && (
+                <p className="fs-detail-panel__meta">
+                  Waktu data {formatDateTime(selected.data.timestamp)}
+                  {selected.data.isForecast ? ' · prakiraan' : ''} · {selected.data.source || 'Azure Gold'}
+                </p>
+              )}
             </>
           )}
         </aside>

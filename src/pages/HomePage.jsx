@@ -202,7 +202,7 @@ export default function HomePage() {
             </div>
           </div>
           <p className="fs-cegah__note">
-            FireSense adalah alat bantu, bukan pengganti peringatan resmi BMKG, PVMBG, atau BPBD.
+            GeoRisk adalah alat bantu, bukan pengganti peringatan resmi BMKG, PVMBG, atau BPBD.
           </p>
         </div>
       </section>

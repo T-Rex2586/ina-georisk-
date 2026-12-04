@@ -187,13 +187,7 @@ export default function RiskPage() {
                   return (
                     <div className="fs-risk-rank__row" key={`${row.province}-${index}`}>
                       <em>{String(index + 1).padStart(2, '0')}</em>
-                      {row.provinceCode ? (
-                        <Link to={`/wilayah?province=${row.provinceCode}`} className="fs-risk-rank__name">
-                          {row.province}
-                        </Link>
-                      ) : (
-                        <span className="fs-risk-rank__name">{row.province}</span>
-                      )}
+                      <span className="fs-risk-rank__name">{row.province}</span>
                       <div className="fs-risk-rank__bar">
                         <i style={{ width: `${row.score}%`, background: color }} />
                       </div>
