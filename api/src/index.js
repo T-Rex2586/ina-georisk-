@@ -10,6 +10,7 @@ require('./functions/volcanoSummary.js');
 require('./functions/volcanoes.js');
 require('./functions/weather.js');
 require('./functions/wind.js');
+require('./functions/telegramAlerts.js');
 
 require('./routes/health.js');
 require('./routes/meta.js');
