@@ -32,6 +32,15 @@
 | D-020 | Hosting serving | **Azure Function App `georisk-province-func`** (Linux Consumption) | Flex lama menolak zip/Kudu deploy | LOCKED |
 | D-021 | Kontrak web | Adapter `/api/risk` dan `/api/model/meta` | Web lama memakai kontrak berbeda | LOCKED |
 | D-022 | CORS | `*` sementara untuk demo | Web origin belum ditetapkan | OPEN |
+| D-023 | Retraining | Azure ML workspace `georisk-ml-ws`, cluster `georisk-cluster` (`Standard_DS3_v2`, min 0/max 1) | Cukup untuk data provinsi; idle tanpa biaya compute | LOCKED |
+| D-024 | Data retraining | Data asset `ml-province-day-local:1` dari Gold v2 snapshot | Cepat dan reprodusibel; rebuild Gold menyusul | LOCKED |
+| D-025 | Model retraining | LightGBM lean tanpa `province` dan `hotspot_count` | Konsisten dengan model serving | LOCKED |
+| D-026 | Promosi | Non-inferiority: PR-AUC ≥ champion − 0,005, Brier ≤ champion + 0,005, PR-AUC ≥ 0,5 | Menolak model jelas lebih buruk; toleransi kecil untuk variasi retrain | LOCKED |
+| D-027 | Pointer model | `models/province-d0d2/current.json` + `champion.json` | Function App tidak perlu redeploy saat model berubah | LOCKED |
+| D-028 | Refresh serving | Function App cek pointer tiap 300 detik, fallback `MODEL_PATH` | Promosi terbaca tanpa restart | LOCKED |
+| D-029 | Jadwal retraining | Bulanan tanggal 10 pukul 02.00 WIB | Memberi waktu latensi MCD64A1 | LOCKED |
+| D-030 | Deploy Function App | `--build-remote true` wajib untuk zip deploy | Zip biasa menghasilkan 404 karena dependency tidak terpasang | LOCKED |
+| D-031 | Identitas Azure | Workspace + cluster `Storage Blob Data Contributor` pada `georisk-ml`; Function App `Storage Blob Data Reader` | Tanpa account key | LOCKED |
 
 ---
 
@@ -72,6 +81,7 @@ Keputusan ini final untuk Fase 0. Perubahan berikutnya dicatat sebagai `D-016`, 
 | 2026-12-04 | D-016 | 35 fitur final | VIF berhenti di 35 karena max VIF <10 |
 | 2026-12-04 | D-017..D-019 | Model lean + top-k + lift | Prevalence shift validasi vs test |
 | 2026-12-04 | D-020..D-022 | Deploy Function App baru + adapter web | Flex lama tidak mendukung zip deploy |
+| 2026-12-04 | D-023..D-031 | Automated retraining Azure ML + pointer model | Model otomatis, promote non-inferior, serving tanpa redeploy |
 
 ---
 

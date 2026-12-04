@@ -28,6 +28,19 @@ data/interim/*
 # File besar dideklarasikan di .gitattributes (Git LFS).
 mlflow.db
 
+# Log lokal dari eksekusi Azure ML (jangan di-commit)
+logs/azureml_*/
+logs/pipeline_*/
+logs/promote_*/
+logs/retrain_*/
+logs/model_probe/
+logs/child_train*.json
+logs/functions_list.json
+logs/schedule_show.json
+logs/risk_latest*.json
+logs/functionapp_logs.zip
+logs/*_failed*.json
+
 # ===== Arsip snapshot (data besar) =====
 archive/
 

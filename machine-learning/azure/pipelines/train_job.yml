@@ -1,0 +1,26 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+type: command
+experiment_name: georisk-retrain
+display_name: georisk-retrain-lean
+description: Retraining LGBM lean provinsi D-D+2
+code: ../../
+command: >-
+  python -m src.pipelines.retrain_lean
+  --dataset ${{inputs.data}}
+  --config experiments/lgbm-province-d0d2.yaml
+  --model-dir ${{outputs.model}}
+  --artifact-dir ${{outputs.artifacts}}
+  --promote
+  --account georisk
+  --container georisk-ml
+environment: azureml:georisk-training-env@latest
+compute: azureml:georisk-cluster
+inputs:
+  data:
+    type: uri_file
+    path: azureml:ml-province-day-local@latest
+outputs:
+  model:
+    type: uri_folder
+  artifacts:
+    type: uri_folder

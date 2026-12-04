@@ -33,7 +33,7 @@ VITE_SHOW_MLOPS=true
 
 | Method | Path | Kegunaan |
 |---|---|---|
-| GET | `/api/health` | status + model path |
+| GET | `/api/health` | status + model pointer/path/run_id |
 | GET | `/api/provinces` | 38 provinsi + centroid |
 | GET | `/api/risk/latest` | 38 provinsi + probability/rank/tier |
 | GET | `/api/risk/latest?province=Riau` | filter satu provinsi |
@@ -53,7 +53,7 @@ VITE_SHOW_MLOPS=true
 {
   "valid_date": "2026-11-30",
   "horizon": "D0-D2",
-  "model_version": "lgbm-province-lean-20261204",
+  "model_version": "lgbm-province-lean-20261204T055403Z",
   "topk": {"siaga": 5, "waspada": 10, "min_probability_siaga": 0.1, "min_probability_waspada": 0.05},
   "count": 38,
   "predictions": [
@@ -69,6 +69,9 @@ VITE_SHOW_MLOPS=true
   ]
 }
 ```
+
+`model_version` dapat berubah setelah retraining otomatis; frontend tidak boleh
+meng-hardcode nilai ini. Ambang top-k tetap 5/10.
 
 Tier:
 - `SIAGA`: rank 1–5 dan probability ≥ 0,10.
@@ -92,7 +95,7 @@ Adapter untuk komponen UI lama (`RiskScoreCard`):
     "drivers": [{"label": "days_since_scar", "weight": 0.333}],
     "model": {
       "name": "lgbm-province-lean",
-      "version": "lgbm-province-lean-20261204",
+      "version": "lgbm-province-lean-20261204T055403Z",
       "trainedAt": null
     }
   },
@@ -105,8 +108,8 @@ Adapter untuk komponen UI lama (`RiskScoreCard`):
 ```json
 {
   "data": {
-    "version": "lgbm-province-lean-20261204",
-    "trainedAt": "2026-12-04T01:54:03+00:00",
+    "version": "lgbm-province-lean-20261204T055403Z",
+    "trainedAt": "2026-12-04T05:54:03+00:00",
     "trainRows": null,
     "metrics": {"pr_auc": 0.9079, "roc_auc": 0.9474, "brier": 0.0847},
     "features": ["n_night", "frp_mean", "scar_pixels_cum", "..."],

@@ -2,7 +2,7 @@
 
 **Status:** SELESAI
 **Tanggal:** 2026-12-04
-**Model:** `lgbm-province-lean-20261204`
+**Model:** pointer `models/province-d0d2/current.json` (aktif: `lgbm-province-lean-20261204T055403Z`)
 **Endpoint:** `https://georisk-province-func.azurewebsites.net`
 
 ---
@@ -15,7 +15,8 @@
 | Resource group | `rg-georisk` |
 | Plan | Linux Consumption (East Asia) |
 | Runtime | Python 3.12 |
-| Model path (blob) | `georisk-ml/models/province-d0d2/lean-20261204/` |
+| Model pointer (blob) | `georisk-ml/models/province-d0d2/current.json` |
+| Model fallback | `georisk-ml/models/province-d0d2/lean-20261204/` |
 | Serving bundle (blob) | `georisk-ml/gold_v2/_serving/` |
 | Storage account | `georisk` |
 | Container | `georisk-ml` |
@@ -79,6 +80,9 @@ menghitung ulang lag/rolling.
 ```text
 MODEL_ACCOUNT=georisk
 MODEL_CONTAINERS=georisk-ml
+MODEL_BASE=models/province-d0d2
+MODEL_POINTER=models/province-d0d2/current.json
+MODEL_REFRESH_SECONDS=300
 MODEL_PATH=models/province-d0d2/lean-20261204
 SERVING_PREFIX=gold_v2/_serving
 TOP_K_SIAGA=5
@@ -86,7 +90,10 @@ TOP_K_WASPADA=10
 SCM_DO_BUILD_DURING_DEPLOYMENT=true
 ```
 
-Managed identity diberi `Storage Blob Data Reader` pada storage `georisk`.
+`MODEL_PATH` hanya fallback jika `current.json` tidak ada. Pointer dibaca ulang
+setiap 300 detik; jika `run_id` berubah, model dimuat ulang tanpa restart.
+Managed identity Function App diberi `Storage Blob Data Reader` pada storage
+`georisk`.
 
 ---
 
@@ -96,13 +103,16 @@ Managed identity diberi `Storage Blob Data Reader` pada storage `georisk`.
 # 1. build zip
 python -m scripts.build_functionapp
 
-# 2. deploy ke Linux Consumption
+# 2. deploy ke Linux Consumption (WAJIB remote build)
 az functionapp deployment source config-zip `
   -g rg-georisk `
   -n georisk-province-func `
   --src build/functionapp_v2.zip `
   --build-remote true
 ```
+
+Tanpa `--build-remote true`, deployment bisa sukses tetapi semua route
+mengembalikan 404 karena dependency Python tidak terpasang.
 
 Zip berisi:
 
@@ -123,7 +133,7 @@ src/training/preprocess.py
 
 | Method | Path | Auth | Isi |
 |---|---|---|---|
-| GET | `/api/health` | anonymous | status + model path |
+| GET | `/api/health` | anonymous | status + pointer + model path/run_id |
 | GET | `/api/provinces` | anonymous | 38 provinsi + centroid |
 | GET | `/api/risk/latest` | anonymous | probability + rank + tier |
 | GET | `/api/risk?province=33` | anonymous | adapter UI (score 0–100) |
@@ -135,8 +145,8 @@ src/training/preprocess.py
 
 | Uji | Hasil |
 |---|---|
-| `GET /api/health` | 200, `model_path` benar |
-| `GET /api/risk/latest` | 200, 38 provinsi, model version benar |
+| `GET /api/health` | 200, `model_pointer` + `model_path` benar |
+| `GET /api/risk/latest` | 200, 38 provinsi, `model_version=lgbm-province-lean-20261204T055403Z` |
 | `GET /api/risk?province=33` | 200, Jawa Tengah, score/level/drivers |
 | `GET /api/model/meta` | 200, PR-AUC 0,9079, ROC 0,9474, Brier 0,0847 |
 | `POST /api/predict` (38 baris, 2026-07-01) | 200, top-5 SIAGA |
@@ -188,6 +198,6 @@ Kontrak UI lama tetap dipenuhi lewat adapter:
 ## 10. Rollback
 
 - Model lama ada di `models/archive/` dan blob `models/lgbm/20261201T050749Z`.
-- Untuk rollback, ubah `MODEL_PATH` ke model arsip dan deploy `score_province`
-  yang kompatibel, atau kembalikan Function App ke deployment sebelumnya.
+- Untuk rollback, ubah `current.json` ke run lean yang valid (mis.
+  `models/province-d0d2/lean-20261204`); Function App memuat ulang ≤300 detik.
 - Jangan mencampur fitur model lama dengan model baru.

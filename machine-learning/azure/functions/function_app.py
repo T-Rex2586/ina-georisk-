@@ -44,7 +44,13 @@ _history_frame: pd.DataFrame | None = None
 _history_timestamp = 0.0
 CACHE_TTL_SECONDS = 600
 SERVING_PREFIX = os.environ.get("SERVING_PREFIX", "gold_v2/_serving")
+MODEL_BASE = os.environ.get("MODEL_BASE", "models/province-d0d2")
 MODEL_PATH = os.environ.get("MODEL_PATH", "models/province-d0d2/lean-20261204")
+MODEL_POINTER = os.environ.get("MODEL_POINTER", f"{MODEL_BASE}/current.json")
+MODEL_REFRESH_SECONDS = int(os.environ.get("MODEL_REFRESH_SECONDS", "300"))
+_model_path = MODEL_PATH
+_model_run_id: str | None = None
+_model_checked_at = 0.0
 MODEL_FILES = [
     "model.pkl",
     "preprocessor.pkl",
@@ -64,21 +70,67 @@ def _blob_service() -> BlobServiceClient:
     )
 
 
-def load_model() -> None:
-    global _model_initialized
+def _container():
+    return _blob_service().get_container_client(os.environ["MODEL_CONTAINERS"])
 
-    if _model_initialized:
+
+def _resolve_model_path(container) -> tuple[str, str | None]:
+    """Baca pointer current.json; fallback ke MODEL_PATH lama."""
+    if not MODEL_POINTER:
+        return MODEL_PATH, None
+    try:
+        blob = container.get_blob_client(MODEL_POINTER)
+        if not blob.exists():
+            return MODEL_PATH, None
+        payload = json.loads(blob.download_blob().readall())
+        path = payload.get("path")
+        if path:
+            return str(path), payload.get("run_id")
+        logging.warning("Pointer %s tidak punya field path", MODEL_POINTER)
+    except Exception as exc:  # noqa: BLE001
+        logging.warning("Gagal membaca pointer model %s: %s", MODEL_POINTER, exc)
+    return MODEL_PATH, None
+
+
+def load_model(force: bool = False) -> None:
+    global _model_initialized, _model_path, _model_run_id, _model_checked_at
+
+    if _model_initialized and not force:
         return
 
-    container = _blob_service().get_container_client(os.environ["MODEL_CONTAINERS"])
+    container = _container()
+    model_path, run_id = _resolve_model_path(container)
     model_dir = Path(tempfile.gettempdir()) / "georisk-province-model"
     model_dir.mkdir(parents=True, exist_ok=True)
     for filename in MODEL_FILES:
-        blob = container.get_blob_client(f"{MODEL_PATH}/{filename}")
+        blob = container.get_blob_client(f"{model_path}/{filename}")
         (model_dir / filename).write_bytes(blob.download_blob().readall())
     init(str(model_dir))
     _model_initialized = True
-    logging.info("GeoRisk D-D+2 model loaded: %s", MODEL_PATH)
+    _model_path = model_path
+    _model_run_id = run_id
+    _model_checked_at = time.time()
+    logging.info("GeoRisk D-D+2 model loaded: %s", model_path)
+
+
+def _maybe_refresh_model() -> None:
+    """Cek pointer secara berkala agar promosi model terbaca tanpa restart."""
+    global _model_checked_at
+
+    if not _model_initialized:
+        load_model()
+        return
+    if (time.time() - _model_checked_at) < MODEL_REFRESH_SECONDS:
+        return
+    _model_checked_at = time.time()
+    try:
+        path, run_id = _resolve_model_path(_container())
+    except Exception as exc:  # noqa: BLE001
+        logging.warning("Refresh pointer model gagal: %s", exc)
+        return
+    if path != _model_path or (run_id and run_id != _model_run_id):
+        logging.info("Model pointer berubah: %s -> %s", _model_path, path)
+        load_model(force=True)
 
 
 def _read_parquet(blob_name: str) -> pd.DataFrame:
@@ -124,7 +176,7 @@ def _clean(value: Any) -> Any:
 
 
 def _score(frame: pd.DataFrame) -> dict:
-    load_model()
+    _maybe_refresh_model()
     rows = frame.to_dict(orient="records")
     payload = {"data": [{key: _clean(value) for key, value in row.items()} for row in rows]}
     return run(payload)
@@ -154,7 +206,9 @@ def health(req: func.HttpRequest) -> func.HttpResponse:
             {
                 "status": "ok",
                 "time": datetime.now(UTC).isoformat(),
-                "model_path": MODEL_PATH,
+                "model_path": _model_path,
+                "model_run_id": _model_run_id,
+                "model_pointer": MODEL_POINTER,
                 "serving_prefix": SERVING_PREFIX,
             }
         ),
@@ -254,7 +308,7 @@ def risk_adapter(req: func.HttpRequest) -> func.HttpResponse:
 @app.route(route="model/meta", methods=["GET"], auth_level=func.AuthLevel.ANONYMOUS)
 def model_meta(req: func.HttpRequest) -> func.HttpResponse:
     try:
-        load_model()
+        _maybe_refresh_model()
         meta = info()
         metrics = meta.get("metrics") or {}
         test = metrics.get("test") or {}
@@ -435,7 +489,7 @@ def series(req: func.HttpRequest) -> func.HttpResponse:
 def predict(req: func.HttpRequest) -> func.HttpResponse:
     try:
         payload = req.get_json()
-        load_model()
+        _maybe_refresh_model()
         result = run(payload)
         return func.HttpResponse(
             json.dumps(result, default=str),
