@@ -10,6 +10,7 @@
 **Fase 1:** SELESAI 2026-12-04 — lihat [`08-phase1-audit.md`](08-phase1-audit.md).
 **Fase 2:** SELESAI 2026-12-04 — lihat [`09-phase2-label-audit.md`](09-phase2-label-audit.md).
 **Fase 3:** SELESAI 2026-12-04 — lihat [`10-phase3-model-audit.md`](10-phase3-model-audit.md).
+**Fase 4:** SELESAI 2026-12-04 — lihat [`11-phase4-deployment.md`](11-phase4-deployment.md).
 
 ---
 
@@ -49,6 +50,7 @@ Keputusan yang masih terbuka dan default sementaranya ada di [`06-decisions.md`]
 | [`08-phase1-audit.md`](08-phase1-audit.md) | Audit Fase 1: FIRMS, scar, coverage, weather/AQ |
 | [`09-phase2-label-audit.md`](09-phase2-label-audit.md) | Audit Fase 2: label event, province_daily, fitur |
 | [`10-phase3-model-audit.md`](10-phase3-model-audit.md) | Audit Fase 3: split, baseline, model, top-k, spatial |
+| [`11-phase4-deployment.md`](11-phase4-deployment.md) | Deployment Function App, endpoint, web |
 | [`99-history/`](99-history/) | Planning sebelumnya (superseded, referensi) |
 
 ---

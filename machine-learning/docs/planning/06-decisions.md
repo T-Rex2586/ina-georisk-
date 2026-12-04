@@ -29,6 +29,9 @@
 | D-017 | Model final | **LightGBM lean**: tanpa `province` dan `hotspot_count` | Uji test lebih baik, kalibrasi lebih baik, mengurangi memorisasi/nowcast | LOCKED |
 | D-018 | Ambang operasional | **Top-5/hari Siaga, top-10/hari Waspada** | Ambang probabilitas tidak stabil lintas musim | LOCKED |
 | D-019 | Klaim performa | Laporkan **lift** dan top-k, bukan hanya PR-AUC | Prevalensi test 35,5% vs validasi 2,4% | LOCKED |
+| D-020 | Hosting serving | **Azure Function App `georisk-province-func`** (Linux Consumption) | Flex lama menolak zip/Kudu deploy | LOCKED |
+| D-021 | Kontrak web | Adapter `/api/risk` dan `/api/model/meta` | Web lama memakai kontrak berbeda | LOCKED |
+| D-022 | CORS | `*` sementara untuk demo | Web origin belum ditetapkan | OPEN |
 
 ---
 
@@ -68,6 +71,7 @@ Keputusan ini final untuk Fase 0. Perubahan berikutnya dicatat sebagai `D-016`, 
 | 2026-12-04 | O-001..O-008 | Dikunci dengan default | Fase 0 dieksekusi tanpa perubahan |
 | 2026-12-04 | D-016 | 35 fitur final | VIF berhenti di 35 karena max VIF <10 |
 | 2026-12-04 | D-017..D-019 | Model lean + top-k + lift | Prevalence shift validasi vs test |
+| 2026-12-04 | D-020..D-022 | Deploy Function App baru + adapter web | Flex lama tidak mendukung zip deploy |
 
 ---
 

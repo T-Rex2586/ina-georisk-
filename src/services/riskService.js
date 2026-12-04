@@ -1,5 +1,3 @@
-import { fetchJson } from './dataApi';
-
 /**
  * Kontrak MLOps FireSense.
  *
@@ -16,6 +14,27 @@ import { fetchJson } from './dataApi';
 const FLAG = String(import.meta.env.VITE_SHOW_MLOPS || '').toLowerCase();
 
 export const mlopsEnabled = FLAG === 'true' || FLAG === '1' || FLAG === 'on';
+
+const ML_BASE = (
+  import.meta.env.VITE_ML_API_BASE_URL ||
+  'https://georisk-province-func.azurewebsites.net'
+).replace(/\/+$/, '');
+
+async function fetchMlJson(path, { timeoutMs = 20000 } = {}) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+  try {
+    const response = await fetch(`${ML_BASE}${path}`, {
+      signal: controller.signal,
+      headers: { Accept: 'application/json' }
+    });
+    if (!response.ok) throw new Error(`ML API ${path} HTTP ${response.status}`);
+    return await response.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 export const RISK_LEVELS = {
   rendah: { label: 'Rendah', color: '#10b981' },
@@ -125,8 +144,8 @@ export async function fetchRisk({ province, days = 7 } = {}) {
   if (!code) return null;
 
   try {
-    const payload = await fetchJson(
-      `/risk?province=${encodeURIComponent(code)}&days=${encodeURIComponent(days)}`
+    const payload = await fetchMlJson(
+      `/api/risk?province=${encodeURIComponent(code)}&days=${encodeURIComponent(days)}`
     );
     return normalizeRisk(payload);
   } catch (err) {
@@ -139,7 +158,7 @@ export async function fetchModelMeta() {
   if (!mlopsEnabled) return null;
 
   try {
-    const payload = await fetchJson('/model/meta');
+    const payload = await fetchMlJson('/api/model/meta');
     return normalizeModelMeta(payload);
   } catch (err) {
     console.info('[mlops] Endpoint /model/meta belum tersedia:', err.message);

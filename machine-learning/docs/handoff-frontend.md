@@ -1,229 +1,159 @@
-# Handoff Frontend — GeoRisk Dashboard
+# Handoff Frontend — GeoRisk D–D+2 (Model Lean)
 
-Untuk: **Dhea & Aulia** (frontend)
-Dari: tim ML/backend
-Tanggal: 2026-12-01
-
-Dokumen ini menjelaskan apa yang sudah selesai di sisi backend, cara mengakses API,
-dan apa yang perlu dibuat di dashboard.
+**Model:** LightGBM lean provinsi, target **D–D+2** (hotspot kuat/sedang + scar MCD64A1).
+**Tanggal model:** 2026-12-04
+**Status:** endpoint Azure Function App aktif.
 
 ---
 
-## 1. Apa yang sudah jadi
-
-| Bagian | Status |
-|---|---|
-| Data historis 2023–2026, 38 provinsi | selesai |
-| Model LightGBM (prediksi risiko besok) | selesai, PR-AUC 0,635 |
-| Model tersimpan di Azure Blob | selesai |
-| Function App sebagai API | **live** |
-| CORS untuk React lokal | aktif |
-
-Model memprediksi: **besok, apakah provinsi ini akan punya hotspot dalam radius 50 km.**
-
----
-
-## 2. Alamat API
+## 1. Alamat API
 
 ```
-https://georisk-platform-func-buawepejc2cqaehj.eastasia-01.azurewebsites.net
+https://georisk-province-func.azurewebsites.net
 ```
 
-Semua endpoint baca (GET) **tidak butuh key**. Jangan menyimpan key apa pun di frontend.
+Semua endpoint **GET baca** bersifat anonymous. Jangan menaruh function key di frontend.
+`POST /api/predict` memakai function key dan hanya untuk server/agent, bukan browser.
 
 ---
 
-## 3. Endpoint yang tersedia
+## 2. Environment frontend
+
+```env
+VITE_ML_API_BASE_URL=https://georisk-province-func.azurewebsites.net
+VITE_SHOW_MLOPS=true
+```
+
+`src/services/riskService.js` sudah diarahkan ke `VITE_ML_API_BASE_URL` dan memanggil
+`/api/risk` + `/api/model/meta`.
+
+---
+
+## 3. Endpoint
 
 | Method | Path | Kegunaan |
 |---|---|---|
-| GET | `/api/health` | cek API hidup |
-| GET | `/api/provinces` | daftar 38 provinsi + koordinat |
-| GET | `/api/risk/latest` | risiko semua provinsi, tanggal terbaru |
-| GET | `/api/risk/latest?province=Riau` | satu provinsi |
-| GET | `/api/risk/history?province=Riau&start=2026-11-01&end=2026-11-30` | tren risiko harian |
-| GET | `/api/series?province=Riau&metrics=pm2_5_mean,us_aqi_max&start=...&end=...` | data grafik |
+| GET | `/api/health` | status + model path |
+| GET | `/api/provinces` | 38 provinsi + centroid |
+| GET | `/api/risk/latest` | 38 provinsi + probability/rank/tier |
+| GET | `/api/risk/latest?province=Riau` | filter satu provinsi |
+| GET | `/api/risk?province=33` | **adapter UI**: skor 0–100 + level + drivers |
+| GET | `/api/model/meta` | versi model, metrik, fitur |
+| GET | `/api/risk/history?province=Riau&days=30` | riwayat 30 hari |
+| GET | `/api/series?province=Riau&metrics=hotspot_count,frp_max` | data grafik |
+| POST | `/api/predict` | batch fitur (butuh key) |
 
-### Contoh respons
+---
 
-**`GET /api/provinces`**
+## 4. Contoh respons
 
-```json
-[{"province": "Aceh", "latitude": 5.6, "longitude": 95.3},
- {"province": "Bali", "latitude": -8.6, "longitude": 115.2}]
-```
-
-**`GET /api/risk/latest`**
+### `GET /api/risk/latest`
 
 ```json
 {
-  "as_of": "2026-11-30",
-  "threshold": 0.2362,
+  "valid_date": "2026-11-30",
+  "horizon": "D0-D2",
+  "model_version": "lgbm-province-lean-20261204",
+  "topk": {"siaga": 5, "waspada": 10, "min_probability_siaga": 0.1, "min_probability_waspada": 0.05},
   "count": 38,
-  "items": [
-    {"province": "Papua Selatan", "latitude": -8.5, "longitude": 140.4,
-     "date": "2026-11-30", "risk_probability": 0.6109, "risk_flag": 1},
-    {"province": "Bali", "latitude": -8.6, "longitude": 115.2,
-     "date": "2026-11-30", "risk_probability": 0.0117, "risk_flag": 0}
+  "predictions": [
+    {
+      "province": "Papua Selatan",
+      "date": "2026-11-30",
+      "risk_probability": 0.0216,
+      "risk_flag": 0,
+      "rank": 1,
+      "tier": "NORMAL",
+      "top_drivers": ["days_since_scar", "scar_pixels_30d", "frp_max"]
+    }
   ]
 }
 ```
 
-**`GET /api/risk/history`**
+Tier:
+- `SIAGA`: rank 1–5 dan probability ≥ 0,10.
+- `WASPADA`: rank 6–10 dan probability ≥ 0,05.
+- `NORMAL`: lainnya.
+
+`risk_flag = 1` hanya untuk SIAGA.
+
+### `GET /api/risk?province=33`
+
+Adapter untuk komponen UI lama (`RiskScoreCard`):
 
 ```json
-{"province": "Riau",
- "points": [
-   {"date": "2026-11-29", "risk_probability": 0.0751,
-    "risk_flag": 0, "actual_next_day": 0},
-   {"date": "2026-11-30", "risk_probability": 0.1046,
-    "risk_flag": 0, "actual_next_day": null}
- ]}
+{
+  "data": {
+    "province": {"code": "33", "name": "Jawa Tengah"},
+    "score": 0.1,
+    "level": "rendah",
+    "confidence": 0.0012,
+    "horizonDays": 3,
+    "drivers": [{"label": "days_since_scar", "weight": 0.333}],
+    "model": {
+      "name": "lgbm-province-lean",
+      "version": "lgbm-province-lean-20261204",
+      "trainedAt": null
+    }
+  },
+  "updatedAt": "2026-11-30T00:00:00Z"
+}
 ```
 
-**`GET /api/series`**
+### `GET /api/model/meta`
 
 ```json
-{"province": "Riau",
- "metrics": ["pm2_5_mean", "us_aqi_max"],
- "points": [{"date": "2026-11-30", "pm2_5_mean": 6.5, "us_aqi_max": 55}]}
-```
-
----
-
-## 4. Cara memakai di React
-
-```jsx
-const BASE = "https://georisk-platform-func-buawepejc2cqaehj.eastasia-01.azurewebsites.net";
-
-// daftar provinsi untuk dropdown/peta
-const provinces = await fetch(`${BASE}/api/provinces`).then((r) => r.json());
-
-// risiko terbaru semua provinsi
-const latest = await fetch(`${BASE}/api/risk/latest`).then((r) => r.json());
-// latest.items -> array 38 provinsi
-
-// tren satu provinsi
-const history = await fetch(
-  `${BASE}/api/risk/history?province=Riau&start=2026-11-01&end=2026-11-30`
-).then((r) => r.json());
-
-// data grafik
-const series = await fetch(
-  `${BASE}/api/series?province=Riau&metrics=pm2_5_mean,us_aqi_max&start=2026-11-01&end=2026-11-30`
-).then((r) => r.json());
-```
-
-Contoh komponen:
-
-```jsx
-function RiskTable() {
-  const [items, setItems] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    fetch(`${BASE}/api/risk/latest`)
-      .then((r) => r.json())
-      .then((d) => setItems(d.items))
-      .finally(() => setLoading(false));
-  }, []);
-
-  if (loading) return <p>Memuat prediksi…</p>;
-  return (
-    <table>
-      <thead><tr><th>Provinsi</th><th>Peluang</th><th>Status</th></tr></thead>
-      <tbody>
-        {items.map((x) => (
-          <tr key={x.province}>
-            <td>{x.province}</td>
-            <td>{(x.risk_probability * 100).toFixed(1)}%</td>
-            <td>{x.risk_flag ? "Waspada" : "Aman"}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
+{
+  "data": {
+    "version": "lgbm-province-lean-20261204",
+    "trainedAt": "2026-12-04T01:54:03+00:00",
+    "trainRows": null,
+    "metrics": {"pr_auc": 0.9079, "roc_auc": 0.9474, "brier": 0.0847},
+    "features": ["n_night", "frp_mean", "scar_pixels_cum", "..."],
+    "lastRun": {"status": "succeeded", "at": "2026-12-04T01:54:03+00:00"}
+  }
 }
 ```
 
 ---
 
-## 5. Aturan data yang wajib dipahami
+## 5. Cara memakai di React
 
-| Hal | Nilai |
-|---|---|
-| Nama provinsi | harus persis dari `/api/provinces` (`DKI Jakarta`, `DI Yogyakarta`) |
-| `risk_probability` | 0–1, peluang besok ada hotspot ≤50 km |
-| `risk_flag` | 1 jika probabilitas ≥ 0,2362 |
-| `as_of` | tanggal data terakhir (saat ini 2026-11-30) |
-| Prediksi | untuk **besok** (D+1), bukan hari itu |
-| `actual_next_day` | kejadian nyata besok; `null` untuk hari terakhir |
-| Rentang data | 2023-01-01 .. 2026-11-30 |
+`src/services/riskService.js` sudah menangani semuanya:
 
----
+```js
+import { fetchRisk, fetchModelMeta, mlopsEnabled } from './services/riskService';
 
-## 6. CORS
-
-Origin yang sudah diizinkan:
-
-```
-http://localhost:3000
-http://localhost:5173
+if (mlopsEnabled) {
+  const risk = await fetchRisk({ province: '33' });
+  const meta = await fetchModelMeta();
+}
 ```
 
-Kalau React jalan di port lain (mis. 5174) atau nanti di Vercel/Netlify, **minta
-backend menambahkan origin tersebut**. Tanpa itu browser akan memblokir request.
-
----
-
-## 7. Catatan performa
-
-- Request pertama setelah idle bisa **4–7 detik** (instance dingin).
-- Request berikutnya cepat (<0,5 detik).
-- Tampilkan loading state; jangan anggap error kalau lama sedikit.
-
----
-
-## 8. Yang sebaiknya dibuat di dashboard
-
-| Komponen | Endpoint |
-|---|---|
-| Peta choropleth risiko | `/api/risk/latest` + `/api/provinces` |
-| Tabel ranking risiko | `/api/risk/latest` (urut probabilitas) |
-| Grafik tren satu provinsi | `/api/risk/history` |
-| Grafik AQI/PM2.5/hotspot | `/api/series` |
-| Kartu ringkasan | hitung dari `/api/risk/latest` (jumlah flag=1, rata-rata probabilitas) |
-
----
-
-## 9. Yang tidak boleh dilakukan
-
-- Jangan memanggil `POST /api/predict` dari frontend (butuh function key).
-- Jangan menaruh key/secret di kode React.
-- Jangan mengubah nama field; kontrak JSON sudah tetap.
-- Jangan menganggap `province` bisa disingkat.
-
----
-
-## 10. Checklist untuk Dhea & Aulia
-
-- [ ] Jalankan React di `localhost:3000` atau `5173` (CORS sudah aktif).
-- [ ] Coba `fetch('/api/health')` dan pastikan 200.
-- [ ] Ambil `/api/provinces`, tampilkan dropdown.
-- [ ] Ambil `/api/risk/latest`, tampilkan tabel/peta.
-- [ ] Ambil `/api/risk/history` untuk satu provinsi, tampilkan line chart.
-- [ ] Ambil `/api/series` untuk AQI/PM2.5, tampilkan grafik.
-- [ ] Tambahkan loading state (cold start 4–7 detik).
-- [ ] Kabari backend kalau butuh origin CORS baru atau endpoint tambahan.
-
----
-
-## 11. Uji cepat dari terminal
-
-```bash
-BASE="https://georisk-platform-func-buawepejc2cqaehj.eastasia-01.azurewebsites.net"
-curl -s "$BASE/api/health"
-curl -s "$BASE/api/risk/latest?province=Riau"
+`fetchRisk` mengembalikan:
+```js
+{
+  province: null,
+  score: 0.1,            // 0–100
+  level: 'rendah',       // rendah/sedang/tinggi/ekstrem
+  confidence: 0.0012,
+  horizonDays: 3,
+  drivers: [{label, weight}],
+  model: {name, version, trainedAt},
+  updatedAt
+}
 ```
 
-Kalau dua perintah itu mengembalikan JSON, backend siap dipakai.
+`fetchModelMeta` mengembalikan `{version, trainedAt, trainRows, metrics, features, lastRun}`.
+
+---
+
+## 6. Catatan
+
+- Angka ini **bukan peringatan resmi BMKG/BPBD**.
+- Pada 2026-11-30 (musim hujan) semua provinsi NORMAL karena probability rendah.
+- Pada musim kering, SIAGA/WASPADA akan muncul. Uji dengan `POST /api/predict`
+  memakai baris historis 2026-07-01.
+- Jangan memakai ambang probabilitas tetap; gunakan tier/top-k.
+- Jangan menaruh function key Azure di frontend.
+- CORS saat ini `*` untuk demo; batasi ke domain web sebelum produksi.
