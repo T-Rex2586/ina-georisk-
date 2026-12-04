@@ -199,15 +199,25 @@ def _items(result: dict) -> list[dict]:
     return items
 
 
+def _health_model_info() -> tuple[str, str | None]:
+    if _model_initialized:
+        return _model_path, _model_run_id
+    try:
+        return _resolve_model_path(_container())
+    except Exception:  # noqa: BLE001
+        return MODEL_PATH, None
+
+
 @app.route(route="health", methods=["GET"], auth_level=func.AuthLevel.ANONYMOUS)
 def health(req: func.HttpRequest) -> func.HttpResponse:
+    health_path, health_run_id = _health_model_info()
     return func.HttpResponse(
         json.dumps(
             {
                 "status": "ok",
                 "time": datetime.now(UTC).isoformat(),
-                "model_path": _model_path,
-                "model_run_id": _model_run_id,
+                "model_path": health_path,
+                "model_run_id": health_run_id,
                 "model_pointer": MODEL_POINTER,
                 "serving_prefix": SERVING_PREFIX,
             }
