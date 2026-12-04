@@ -8,7 +8,6 @@ import RequireAuth from './components/RequireAuth';
 import HomePage from './pages/HomePage';
 import MapPage from './pages/MapPage';
 import DataPage from './pages/DataPage';
-import RegionsPage from './pages/RegionsPage';
 import RiskPage from './pages/RiskPage';
 import AboutPage from './pages/AboutPage';
 import LoginPage from './pages/LoginPage';
@@ -24,7 +23,7 @@ export default function App() {
             <Route index element={<HomePage />} />
             <Route path="peta" element={<MapPage />} />
             <Route path="risiko" element={<RiskPage />} />
-            <Route path="wilayah" element={<RegionsPage />} />
+            <Route path="wilayah" element={<Navigate to="/peta" replace />} />
             <Route path="data" element={<Navigate to="/risiko" replace />} />
             <Route path="prediksi" element={<Navigate to="/risiko" replace />} />
             <Route path="tentang" element={<AboutPage />} />

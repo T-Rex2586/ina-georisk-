@@ -127,7 +127,7 @@ export default function DataPage({ embedded = false }) {
 
   const handleExport = () => {
     if (tab === 'hotspots') {
-      downloadCsv('firesense-hotspot.csv', [
+      downloadCsv('georisk-hotspot.csv', [
         ['tanggal', 'waktu', 'lintang', 'bujur', 'frp_mw', 'sensor', 'keyakinan', 'pulau', 'provinsi'],
         ...filteredHotspots.map(hotspot => [
           hotspot.acqDate,
@@ -143,14 +143,16 @@ export default function DataPage({ embedded = false }) {
       ]);
       return;
     }
-    downloadCsv('firesense-kualitas-udara.csv', [
-      ['kota', 'provinsi', 'aqi', 'kategori', 'ispu', 'pm25', 'pm10', 'sumber', 'waktu'],
+    downloadCsv('georisk-kualitas-udara.csv', [
+      ['kota', 'provinsi', 'aqi_us', 'kategori_aqi', 'ispu', 'kategori_ispu', 'polutan_dominan', 'pm25', 'pm10', 'sumber', 'waktu'],
       ...filteredAirQuality.map(station => [
         station.name,
         station.province,
         station.aqi,
         station.category,
         station.ispu,
+        station.ispuCategory,
+        station.dominantPollutant,
         station.pollutants.pm2_5.value,
         station.pollutants.pm10.value,
         station.source,
@@ -175,7 +177,7 @@ export default function DataPage({ embedded = false }) {
             <span className={`fs-data-tag ${isAzure ? 'is-live' : 'is-demo'}`}>
               {isAzure ? 'Azure Gold' : 'Azure belum tersedia'}
             </span>
-            <span>Diperbarui {formatTimestamp(lastUpdated)}</span>
+            <span>Dimuat {formatTimestamp(lastUpdated)}</span>
           </div>
         </header>
 
@@ -286,8 +288,9 @@ export default function DataPage({ embedded = false }) {
               <thead>
                 <tr>
                   <th>Kota</th>
-                  <th><button type="button" className="fs-th-sort" onClick={() => toggleSort('aqi')}>AQI{sortMark('aqi')}</button></th>
-                  <th>Kategori</th>
+                  <th><button type="button" className="fs-th-sort" onClick={() => toggleSort('aqi')}>AQI (US){sortMark('aqi')}</button></th>
+                  <th>Kategori AQI</th>
+                  <th>ISPU</th>
                   <th>PM2.5</th>
                   <th>PM10</th>
                   <th>Sumber</th>
@@ -299,6 +302,7 @@ export default function DataPage({ embedded = false }) {
                     <td>{station.name}<small>{station.province}</small></td>
                     <td><b>{station.aqi}</b></td>
                     <td>{station.category}</td>
+                    <td><b>{station.ispu ?? '—'}</b><small>{station.ispuCategory || '—'}</small></td>
                     <td>{station.pollutants.pm2_5.value} µg/m³</td>
                     <td>{station.pollutants.pm10.value} µg/m³</td>
                     <td>{station.source || 'Azure Gold'}</td>

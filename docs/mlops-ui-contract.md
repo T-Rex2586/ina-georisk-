@@ -1,4 +1,4 @@
-# Kontrak UI MLOps FireSense
+# Kontrak UI MLOps GeoRisk
 
 Frontend sudah menyediakan tiga slot untuk hasil pipeline MLOps. Selama endpoint
 belum ada, slot tidak menampilkan angka apa pun (tidak ada data karangan).

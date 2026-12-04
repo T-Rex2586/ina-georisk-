@@ -40,7 +40,7 @@ export default function Footer() {
       </div>
 
       <div className="fs-container fs-footer__bottom">
-        <span>© 2026 FireSense · Proyek Tugas Akhir</span>
+        <span>© 2026 GeoRisk · Proyek Tugas Akhir</span>
         <span>Bukan pengganti peringatan resmi BMKG, PVMBG, atau BPBD.</span>
       </div>
     </footer>

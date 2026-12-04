@@ -183,6 +183,34 @@
 
 /* Legenda bentuk gunung api */
 
+.fs-map-legend__title {
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #7f8f83;
+}
+
+.fs-map-legend i {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.fs-map-scope {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: -4px 0 12px;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #7f8f83;
+}
+
+.fs-map-scope b {
+  color: var(--fs-mist);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
 .fs-map-legend-note {
   display: flex;
   flex-wrap: wrap;
@@ -303,14 +331,21 @@
 
   .fs-date-filter__panel {
     position: absolute;
-    bottom: calc(100% + 8px);
+    top: calc(100% + 8px);
+    bottom: auto;
     left: 0;
-    right: 0;
+    right: auto;
+    width: min(560px, calc(100vw - 80px));
     z-index: 40;
     margin-top: 0;
-    max-height: 60vh;
+    max-height: calc(100vh - 160px);
     overflow-y: auto;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  .fs-date-filter__months {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    align-items: start;
   }
 }
 
@@ -379,14 +414,40 @@
 }
 
 .fs-date-filter__mode {
-  margin: 0 0 8px;
-  font-size: 9px;
+  margin: 0 0 4px;
+  font-size: 10px;
+  line-height: 1.4;
   color: #7f8f83;
 }
 
 .fs-date-filter__mode b {
   color: var(--fs-ember);
   font-weight: 700;
+}
+
+.fs-date-filter__months {
+  display: grid;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.fs-date-filter__month-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+
+.fs-date-filter__month-head strong {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--fs-mist);
+  text-transform: capitalize;
+}
+
+.fs-date-filter__month .fs-date-filter__weekdays {
+  margin-bottom: 3px;
 }
 
 .fs-date-filter__day {
@@ -428,11 +489,46 @@
 }
 
 .fs-date-filter__range {
-  margin: 8px 0 0;
+  margin: 0 0 8px;
   font-size: 9px;
   line-height: 1.4;
   color: #7f8f83;
-  text-align: center;
+}
+
+.fs-date-filter__footer {
+  position: sticky;
+  bottom: -10px;
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+  margin: 10px -10px -10px;
+  padding: 8px 10px;
+  background: #0c1f17;
+  border-top: 1px solid var(--fs-line);
+}
+
+.fs-date-filter__footer .fs-date-filter__all {
+  flex: 1;
+  width: auto;
+  margin-top: 0;
+  padding: 8px;
+}
+
+.fs-date-filter__done {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid var(--fs-ember);
+  border-radius: 6px;
+  background: var(--fs-ember);
+  color: #0b1914;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.fs-date-filter__done:hover {
+  filter: brightness(1.06);
 }
 
 .fs-date-filter__all {

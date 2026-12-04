@@ -375,6 +375,7 @@ export default function RiskPage() {
                     provinceCode={selectedProvince}
                     provinceName={selectedProvince}
                     showEmptyState
+                    variant="prediction"
                     className="fs-risk-detail__card"
                   />
                 ) : (

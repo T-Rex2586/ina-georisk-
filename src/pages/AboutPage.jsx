@@ -17,10 +17,10 @@ export default function AboutPage() {
       <div className="fs-container">
         <header className="fs-page-head">
           <div>
-            <span className="fs-eyebrow">TENTANG FIRESENSE</span>
+            <span className="fs-eyebrow">TENTANG GEORISK</span>
             <h1>Memahami kondisi, bukan menebak.</h1>
             <p>
-              FireSense adalah platform pemantauan lingkungan yang menyatukan titik panas
+              GeoRisk adalah platform pemantauan lingkungan yang menyatukan titik panas
               satelit, kualitas udara, cuaca, dan status gunung api ke dalam satu pembacaan.
             </p>
           </div>
@@ -43,7 +43,7 @@ export default function AboutPage() {
             <span className="fs-icon-box"><MapPinned size={20} /></span>
             <h2>Pendekatan</h2>
             <p>
-              FireSense menempatkan data pada peta, menyediakan ringkasan wilayah, dan
+              GeoRisk menempatkan data pada peta, menyediakan ringkasan wilayah, dan
               menampilkan sumber serta waktu pembaruan. Data yang belum tersedia ditandai
               secara eksplisit.
             </p>
@@ -103,7 +103,7 @@ export default function AboutPage() {
           <div>
             <h3>Bukan pengganti peringatan resmi</h3>
             <p>
-              FireSense adalah proyek tugas akhir dan alat bantu pemahaman kondisi lingkungan.
+              GeoRisk adalah proyek tugas akhir dan alat bantu pemahaman kondisi lingkungan.
               Selalu ikuti arahan BMKG, PVMBG, BPBD, dan instansi berwenang.
             </p>
           </div>
@@ -115,7 +115,7 @@ export default function AboutPage() {
             <h2>Konteks pengembangan.</h2>
           </div>
           <div className="fs-about-project">
-            <div><span>Nama</span><b>FireSense</b></div>
+            <div><span>Nama</span><b>GeoRisk</b></div>
             <div><span>Fokus</span><b>Pemantauan lingkungan & risiko karhutla</b></div>
             <div><span>Status</span><b>Prototipe / pengembangan</b></div>
             <div><span>Data</span><b>Azure Gold (read-only)</b></div>
@@ -123,7 +123,6 @@ export default function AboutPage() {
           <div className="fs-about-links">
             <Link to="/peta">Peta risiko <ArrowRight size={13} /></Link>
             <Link to="/risiko">Prediksi risiko <ArrowRight size={13} /></Link>
-            <Link to="/wilayah">Data wilayah <ArrowRight size={13} /></Link>
           </div>
         </section>
 

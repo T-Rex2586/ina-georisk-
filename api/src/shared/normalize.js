@@ -1,3 +1,5 @@
+const { provinceForPoint } = require('./provinceLookup');
+
 const AQI_CATEGORIES = [
   { min: 0, max: 50, label: 'Baik', color: '#10b981', textColor: '#ffffff', desc: 'Kualitas udara sangat sehat, risiko minimal bagi kesehatan.' },
   { min: 51, max: 100, label: 'Sedang', color: '#38bdf8', textColor: '#ffffff', desc: 'Kualitas udara dapat diterima bagi sebagian besar orang.' },
@@ -6,6 +8,43 @@ const AQI_CATEGORIES = [
   { min: 201, max: 300, label: 'Sangat Tidak Sehat', color: '#ef4444', textColor: '#ffffff', desc: 'Peringatan bahaya kesehatan; hindari aktivitas di luar ruangan.' },
   { min: 301, max: 500, label: 'Berbahaya', color: '#881337', textColor: '#ffffff', desc: 'Kondisi darurat kesehatan lingkungan; seluruh populasi terdampak.' }
 ];
+
+// Kategori ISPU mengikuti Permen LHK No. 14 Tahun 2020.
+const ISPU_CATEGORIES = [
+  { min: 0, max: 50, label: 'Baik', color: '#10b981', textColor: '#ffffff', desc: 'Kualitas udara baik; aman untuk aktivitas di luar ruangan.' },
+  { min: 51, max: 100, label: 'Sedang', color: '#38bdf8', textColor: '#ffffff', desc: 'Kualitas udara sedang; kelompok sensitif tetap waspada.' },
+  { min: 101, max: 200, label: 'Tidak Sehat', color: '#fbbf24', textColor: '#000000', desc: 'Kualitas udara tidak sehat; kurangi aktivitas luar dan gunakan masker.' },
+  { min: 201, max: 300, label: 'Sangat Tidak Sehat', color: '#ef4444', textColor: '#ffffff', desc: 'Sangat tidak sehat; hindari aktivitas di luar ruangan.' },
+  { min: 301, max: 500, label: 'Berbahaya', color: '#881337', textColor: '#ffffff', desc: 'Berbahaya; tetap di dalam ruangan dan ikuti arahan resmi.' }
+];
+
+// Breakpoint konsentrasi ISPU (µg/m³) -> indeks 0-500.
+const ISPU_BREAKPOINTS = {
+  pm2_5: [[0, 15.5, 0, 50], [15.6, 55.4, 51, 100], [55.5, 150.4, 101, 200], [150.5, 250.4, 201, 300], [250.5, 500, 301, 500]],
+  pm10: [[0, 50, 0, 50], [51, 150, 51, 100], [151, 350, 101, 200], [351, 420, 201, 300], [421, 500, 301, 500]],
+  so2: [[0, 52, 0, 50], [53, 180, 51, 100], [181, 400, 101, 200], [401, 800, 201, 300], [801, 1200, 301, 500]],
+  co: [[0, 4000, 0, 50], [4001, 8000, 51, 100], [8001, 15000, 101, 200], [15001, 30000, 201, 300], [30001, 45000, 301, 500]],
+  o3: [[0, 120, 0, 50], [121, 235, 51, 100], [236, 400, 101, 200], [401, 800, 201, 300], [801, 1000, 301, 500]],
+  no2: [[0, 80, 0, 50], [81, 200, 51, 100], [201, 1130, 101, 200], [1131, 2260, 201, 300], [2261, 3000, 301, 500]]
+};
+
+const POLLUTANT_LABELS = {
+  pm2_5: 'PM2.5',
+  pm10: 'PM10',
+  so2: 'SO2',
+  co: 'CO',
+  o3: 'O3',
+  no2: 'NO2'
+};
+
+const POLLUTANT_FIELDS = {
+  pm2_5: 'pm2_5',
+  pm10: 'pm10',
+  so2: 'sulphur_dioxide',
+  co: 'carbon_monoxide',
+  o3: 'ozone',
+  no2: 'nitrogen_dioxide'
+};
 
 function toNumber(value, fallback = 0) {
   if (value === null || value === undefined || value === '') return fallback;
@@ -99,12 +138,50 @@ function getAqiCategory(aqi) {
   return AQI_CATEGORIES[AQI_CATEGORIES.length - 1];
 }
 
-function convertToISPU(aqi) {
-  if (aqi <= 50) return Math.round(aqi);
-  if (aqi <= 100) return Math.round(50 + (aqi - 50));
-  if (aqi <= 150) return Math.round(100 + (aqi - 100));
-  if (aqi <= 200) return Math.round(200 + (aqi - 150) * 2);
-  return Math.min(500, Math.round(300 + (aqi - 200)));
+function getIspuCategory(ispu) {
+  if (!Number.isFinite(Number(ispu))) return null;
+  for (const category of ISPU_CATEGORIES) {
+    if (ispu >= category.min && ispu <= category.max) return category;
+  }
+  return ISPU_CATEGORIES[ISPU_CATEGORIES.length - 1];
+}
+
+function ispuSubIndex(value, bands) {
+  const x = Number(value);
+  if (!Number.isFinite(x) || x < 0) return null;
+
+  for (const [x0, x1, i0, i1] of bands) {
+    if (x <= x1) {
+      const clamped = Math.max(x, x0);
+      return Math.round(((i1 - i0) / (x1 - x0)) * (clamped - x0) + i0);
+    }
+  }
+
+  return 500;
+}
+
+function calculateIspu(row) {
+  const subIndices = {};
+  let ispu = null;
+  let dominantPollutant = null;
+
+  for (const key of Object.keys(ISPU_BREAKPOINTS)) {
+    const subIndex = ispuSubIndex(row[POLLUTANT_FIELDS[key]], ISPU_BREAKPOINTS[key]);
+    if (subIndex === null) continue;
+    subIndices[key] = subIndex;
+    if (ispu === null || subIndex > ispu) {
+      ispu = subIndex;
+      dominantPollutant = POLLUTANT_LABELS[key];
+    }
+  }
+
+  const category = getIspuCategory(ispu);
+  return {
+    ispu,
+    subIndices,
+    dominantPollutant,
+    category
+  };
 }
 
 function degreesToCardinal(degrees) {
@@ -173,17 +250,72 @@ function sortedTimedRows(rows) {
     .sort((a, b) => a.date - b.date);
 }
 
-function normalizeAirQuality(rows) {
+const WIB_OFFSET_MS = 7 * 60 * 60 * 1000;
+const FORECAST_TOLERANCE_MS = 30 * 60 * 1000;
+const MAX_HISTORICAL_GAP_MS = 90 * 60 * 1000;
+
+function wibDateKey(date) {
+  return new Date(date.getTime() + WIB_OFFSET_MS).toISOString().slice(0, 10);
+}
+
+/**
+ * Pilih satu baris waktu untuk satu provinsi.
+ * - Tanpa `date`: jam terdekat dengan sekarang (bukan baris terakhir prakiraan).
+ * - Dengan `date`: tanggal WIB terpilih, jam yang sama dengan jam sekarang.
+ */
+function selectTimedRow(timed, { date = null, now = Date.now() } = {}) {
+  if (!timed.length) return null;
+
+  if (date) {
+    const dayRows = timed.filter(item => wibDateKey(item.date) === date);
+    if (!dayRows.length) return null;
+
+    const wibHour = new Date(now + WIB_OFFSET_MS).getUTCHours();
+    const [year, month, dayOfMonth] = date.split('-').map(Number);
+    const target = Date.UTC(year, month - 1, dayOfMonth, wibHour - 7);
+
+    let best = dayRows[0];
+    let bestDiff = Infinity;
+    for (const item of dayRows) {
+      const diff = Math.abs(item.date.getTime() - target);
+      if (diff < bestDiff) {
+        best = item;
+        bestDiff = diff;
+      }
+    }
+
+    return bestDiff <= MAX_HISTORICAL_GAP_MS
+      ? { item: best, index: timed.indexOf(best), isHistorical: true }
+      : null;
+  }
+
+  let index = 0;
+  for (let i = 0; i < timed.length; i += 1) {
+    if (timed[i].date.getTime() <= now + FORECAST_TOLERANCE_MS) index = i;
+    else break;
+  }
+
+  return { item: timed[index], index, isHistorical: false };
+}
+
+function normalizeAirQuality(rows, { date = null } = {}) {
   const stations = [];
+  const now = Date.now();
+  const requestedDate = /^\d{4}-\d{2}-\d{2}$/.test(String(date || '')) ? String(date) : null;
 
   for (const entry of groupByRegion(rows).values()) {
     const timed = sortedTimedRows(entry.rows);
-    const latest = timed.length ? timed[timed.length - 1].row : entry.rows[entry.rows.length - 1];
-    if (!latest) continue;
+    const picked = selectTimedRow(timed, { date: requestedDate, now });
+    if (!picked) continue;
 
+    const current = picked.item;
+    const latest = current.row;
     const aqi = Math.round(toNumber(latest.us_aqi, 0));
     const category = getAqiCategory(aqi);
-    const history = timed.slice(-24).map(item => ({
+    const ispuResult = calculateIspu(latest);
+    const ispuCategory = ispuResult.category;
+    const historyStart = Math.max(0, picked.index - 23);
+    const history = timed.slice(historyStart, picked.index + 1).map(item => ({
       time: toWibTime(item.date),
       aqi: Math.round(toNumber(item.row.us_aqi, 0)),
       pm2_5: toNumber(item.row.pm2_5, 0)
@@ -196,13 +328,25 @@ function normalizeAirQuality(rows) {
       lat: Number.isFinite(entry.lat) ? entry.lat : toNumber(latest.latitude, 0),
       lon: Number.isFinite(entry.lon) ? entry.lon : toNumber(latest.longitude, 0),
       isCapital: /jakarta/i.test(entry.name),
-      timestamp: (toDate(latest.timestamp_utc) || new Date()).toISOString(),
+      timestamp: current.date.toISOString(),
+      requestedDate,
+      isHistorical: Boolean(requestedDate),
+      isForecast: current.date.getTime() > now + FORECAST_TOLERANCE_MS,
+      ageHours: Math.round(((now - current.date.getTime()) / 3600000) * 10) / 10,
       aqi,
       category: category.label,
       categoryDesc: category.desc,
       color: category.color,
       textColor: category.textColor,
-      ispu: convertToISPU(aqi),
+      ispu: ispuResult.ispu,
+      ispuCategory: ispuCategory ? ispuCategory.label : null,
+      ispuCategoryDesc: ispuCategory ? ispuCategory.desc : null,
+      ispuColor: ispuCategory ? ispuCategory.color : null,
+      ispuTextColor: ispuCategory ? ispuCategory.textColor : null,
+      dominantPollutant: ispuResult.dominantPollutant,
+      ispuSubIndices: ispuResult.subIndices,
+      ispuBasis: 'hourly-calculated',
+      ispuMethod: 'Permen LHK No. 14 Tahun 2020',
       pollutants: {
         pm2_5: { value: round1(latest.pm2_5), unit: 'μg/m³', label: 'PM2.5' },
         pm10: { value: round1(latest.pm10), unit: 'μg/m³', label: 'PM10' },
@@ -212,21 +356,24 @@ function normalizeAirQuality(rows) {
         o3: { value: round1(latest.ozone), unit: 'μg/m³', label: 'O3' }
       },
       history,
-      source: 'Azure Gold (dashboard_air_quality_weather)'
+      source: 'Azure Gold · Open-Meteo/CAMS (model)'
     });
   }
 
   return stations.sort((a, b) => a.name.localeCompare(b.name));
 }
 
-function normalizeWind(rows) {
+function normalizeWind(rows, { date = null } = {}) {
   const stations = [];
+  const now = Date.now();
+  const requestedDate = /^\d{4}-\d{2}-\d{2}$/.test(String(date || '')) ? String(date) : null;
 
   for (const entry of groupByRegion(rows).values()) {
     const timed = sortedTimedRows(entry.rows);
-    const latest = timed.length ? timed[timed.length - 1] : null;
-    if (!latest) continue;
-    const row = latest.row;
+    const picked = selectTimedRow(timed, { date: requestedDate, now });
+    if (!picked) continue;
+
+    const row = picked.item.row;
     const direction = Math.round(toNumber(row.wind_direction_10m, 0));
 
     stations.push({
@@ -240,7 +387,10 @@ function normalizeWind(rows) {
       cardinalDirection: degreesToCardinal(direction),
       temperatureC: Number(toNumber(row.temperature_2m, 0).toFixed(1)),
       humidityPct: Math.round(toNumber(row.relative_humidity_2m, 0)),
-      time: latest.date.toISOString(),
+      time: picked.item.date.toISOString(),
+      timestamp: picked.item.date.toISOString(),
+      requestedDate,
+      isHistorical: Boolean(requestedDate),
       source: 'Azure Gold (dashboard_air_quality_weather)'
     });
   }
@@ -248,21 +398,24 @@ function normalizeWind(rows) {
   return stations.sort((a, b) => a.name.localeCompare(b.name));
 }
 
-function normalizeWeatherProvinces(rows) {
+function normalizeWeatherProvinces(rows, { date = null } = {}) {
   const provinces = [];
+  const now = Date.now();
+  const requestedDate = /^\d{4}-\d{2}-\d{2}$/.test(String(date || '')) ? String(date) : null;
 
   for (const entry of groupByRegion(rows).values()) {
     const timed = sortedTimedRows(entry.rows);
-    if (!timed.length) continue;
+    const picked = selectTimedRow(timed, { date: requestedDate, now });
+    if (!picked) continue;
 
-    const latest = timed[timed.length - 1];
+    const latest = picked.item;
     const row = latest.row;
     const temp = Math.round(toNumber(row.temperature_2m, 0));
     const humidity = Math.round(toNumber(row.relative_humidity_2m, 0));
     const windSpeed = Math.round(toNumber(row.wind_speed_10m, 0));
     const windDirection = Math.round(toNumber(row.wind_direction_10m, 0));
 
-    const hourly = timed.slice(-24).map(item => {
+    const hourly = timed.slice(Math.max(0, picked.index - 23), picked.index + 1).map(item => {
       const r = item.row;
       const hourTemp = Math.round(toNumber(r.temperature_2m, 0));
       const hourHumidity = Math.round(toNumber(r.relative_humidity_2m, 0));
@@ -291,6 +444,8 @@ function normalizeWeatherProvinces(rows) {
       lat: Number.isFinite(entry.lat) ? entry.lat : toNumber(row.latitude, 0),
       lon: Number.isFinite(entry.lon) ? entry.lon : toNumber(row.longitude, 0),
       timestamp: latest.date.toISOString(),
+      requestedDate,
+      isHistorical: Boolean(requestedDate),
       location: {
         name: entry.name,
         lat: Number.isFinite(entry.lat) ? entry.lat : toNumber(row.latitude, 0),
@@ -357,6 +512,7 @@ function normalizeHotspots(rows, { limit = 5000 } = {}) {
       acqTime: formatAcqTime(row.acq_time),
       satellite: row.satellite || (sensor === 'VIIRS' ? 'Suomi-NPP' : 'Terra/Aqua'),
       sensor,
+      province: provinceForPoint(lat, lon),
       island: detectIsland(lat, lon),
       daysAgo,
       intensityClass: row.fire_intensity_class || null,
@@ -545,6 +701,7 @@ function normalizeMlFeatures(rows) {
 
 module.exports = {
   AQI_CATEGORIES,
+  ISPU_CATEGORIES,
   toNumber,
   toDate,
   toIso,
@@ -552,7 +709,8 @@ module.exports = {
   formatAcqTime,
   slugify,
   getAqiCategory,
-  convertToISPU,
+  getIspuCategory,
+  calculateIspu,
   degreesToCardinal,
   detectIsland,
   normalizeAirQuality,

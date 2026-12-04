@@ -1,4 +1,4 @@
-# FireSense
+# GeoRisk
 
 Platform pemantauan lingkungan dan risiko kebakaran hutan dan lahan Indonesia.
 
@@ -16,13 +16,13 @@ Karena aksesnya terbatas, pengguna diarahkan ke `/masuk` terlebih dahulu.
 Akun demo:
 
 - Username: `pemerintah`
-- Password: `firesense2026`
+- Password: `georisk2026`
 
 Dapat diganti lewat environment variable:
 
 ```bash
 VITE_DASHBOARD_USER=pemerintah
-VITE_DASHBOARD_PASSWORD=firesense2026
+VITE_DASHBOARD_PASSWORD=georisk2026
 ```
 
 > Login ini hanya gerbang demo di sisi klien. Untuk akses pemerintah yang sebenarnya,
@@ -42,6 +42,11 @@ npm run dev
 - Tidak ada fallback ke data lokal/Open-Meteo/FIRMS; bila Gold tidak tersedia, UI menampilkan “Azure belum tersedia”.
 - Cakupan cuaca/AQI mengikuti 38 provinsi yang di-ingest pipeline; gunung api memakai koordinat dari Gold.
 - Prakiraan cuaca 7 hari tidak tersedia (Gold hanya menyimpan observasi hingga ~24 jam ke depan).
+- **AQI** yang ditampilkan adalah *US AQI* dari Open-Meteo/CAMS, bukan ISPU.
+- **ISPU** dihitung sendiri dari konsentrasi PM2.5, PM10, SO2, CO, O3, dan NO2 memakai rumus dan breakpoint Permen LHK No. 14 Tahun 2020. Nilai ISPU adalah sub-indeks tertinggi.
+- Konsentrasi polutan berasal dari model Open-Meteo/CAMS yang disimpan di Azure Gold, bukan stasiun pengukuran KLHK/BMKG. Karena itu ISPU di sini adalah hasil perhitungan dari data model, bukan ISPU resmi.
+- Jam data AQI/ISPU diambil dari baris terdekat dengan waktu sekarang; panel peta menampilkan waktu data dan sumbernya.
+- Filter tanggal peta memakai tanggal WIB. Titik panas mengikuti rentang tanggal; AQI, cuaca, dan angin mengikuti tanggal akhir rentang; gunung api memakai snapshot terbaru.
 - Tabel Gold yang dipakai: `dashboard_air_quality_weather`, `dashboard_fire_hotspots`, `dashboard_volcano_status`, `analytics_daily_national_kpi`, `analytics_province_risk_scorecard`, `analytics_volcano_summary`, `analytics_spatial_hotspot_grid`, `ml_karhutla_features`.
 - Dashboard `/api/dashboard` membaca parquet Gold langsung melalui `api/src/shared/dashboard.js`; set `DASHBOARD_SOURCE=synapse` untuk memakai database `tcba_dashboard`. `DASHBOARD_HOTSPOT_DAYS` (default 14) mengatur jendela data hotspot.
 - Halaman publik `/risiko` (label navbar **Prediksi**) menampilkan keluaran model ML lewat BFF `/api/ml/*`. Skor model bukan peringatan resmi BMKG/BPBD.
@@ -58,6 +63,17 @@ func start
 ```
 
 Frontend cukup `npm run dev`; Vite mem-proxy `/api` ke `http://localhost:7071`.
+
+## Integrasi model ML
+
+Kartu skor risiko di `/peta` memanggil langsung endpoint GET dari ML Function App:
+
+- `VITE_ML_API_BASE_URL=https://georisk-province-func.azurewebsites.net`
+- `VITE_SHOW_MLOPS=true`
+
+Endpoint GET ML bersifat anonymous dan mengirim CORS `*`. **Jangan** menaruh function key Azure di variabel `VITE_*` karena ikut ter-bundle ke browser. Pemetaan enam provinsi Papua dilakukan berdasarkan nama provinsi di `src/services/riskService.js`.
+
+Untuk lokal, buat `.env.local` dengan dua variabel di atas lalu restart `npm run dev`.
 
 Untuk halaman Prediksi, isi `ML_API_BASE_URL` di `api/local.settings.json` dan set `VITE_SHOW_MLOPS=true` di `.env.local`.
 

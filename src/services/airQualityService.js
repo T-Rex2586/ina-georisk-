@@ -1,5 +1,10 @@
 import { fetchDataset } from './dataApi';
 
+export async function fetchAirQualityForDate(date) {
+  const { data } = await fetchDataset(`/air-quality?date=${encodeURIComponent(date)}`);
+  return Array.isArray(data) ? data : [];
+}
+
 export class AirQualityService {
   constructor() {
     this.cacheKey = 'ina_air_quality_cache_v4';

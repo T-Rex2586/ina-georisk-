@@ -1,6 +1,6 @@
 /**
  * Layanan Informasi Wilayah Administratif Indonesia (Region Service)
- * Mengelola data hirarkis 34 Provinsi, 514 Kabupaten/Kota, 7.093 Kecamatan, 82.043 Desa (Data 2012)
+ * Mengelola data hirarkis 38 Provinsi, 514 Kabupaten/Kota, 7.093 Kecamatan, 82.043 Desa (Data 2012)
  */
 
 import {
@@ -10,9 +10,19 @@ import {
   REGION_METADATA
 } from '../data/cities.js';
 
+// Empat provinsi hasil pemekaran Papua (2022). Data kabupaten/kota 2012
+// belum tersedia, tetapi provinsi tetap didaftarkan agar cocok dengan Gold.
+const EXTRA_PROVINCES = [
+  { code: '92', name: 'Papua Barat Daya', island: 'Papua', lat: -0.88, lon: 131.25 },
+  { code: '93', name: 'Papua Selatan', island: 'Papua', lat: -8.49, lon: 140.40 },
+  { code: '95', name: 'Papua Tengah', island: 'Papua', lat: -3.36, lon: 135.50 },
+  { code: '96', name: 'Papua Pegunungan', island: 'Papua', lat: -4.10, lon: 138.95 }
+];
+
 export class RegionService {
   constructor() {
-    this.provinces = PROVINCES_DATABASE || [];
+    this.provinces = [...(PROVINCES_DATABASE || []), ...EXTRA_PROVINCES]
+      .sort((a, b) => a.name.localeCompare(b.name));
     this.regencies = INDONESIA_CITIES || [];
     this.kecamatanLookup = KECAMATAN_LOOKUP || [];
     this.metadata = REGION_METADATA || {};
@@ -43,7 +53,7 @@ export class RegionService {
   }
 
   /**
-   * Mengambil seluruh 34 provinsi
+   * Mengambil seluruh provinsi (38)
    */
   getAllProvinces() {
     return this.provinces;

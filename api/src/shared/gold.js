@@ -25,16 +25,6 @@ function recentMonthPrefixes(prefix, now = new Date(), count = 2) {
   return [...prefixes];
 }
 
-function recentDayPrefixes(now = new Date(), days = 2) {
-  const prefixes = [];
-  const total = Math.max(1, Math.min(14, Number(days) || 2)) + 1;
-  for (let i = 0; i < total; i += 1) {
-    const date = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - i));
-    prefixes.push(`${FIRE_HOTSPOTS_PREFIX}acq_date=${date.toISOString().slice(0, 10)}/`);
-  }
-  return prefixes;
-}
-
 async function listParquetUnder(prefixes) {
   const names = new Set();
   for (const prefix of prefixes) {
@@ -68,7 +58,17 @@ async function loadHotspotRows(days = 2) {
   // Batas atas hanya pengaman teknis; frontend bebas meminta rentang panjang.
   const safeDays = Math.max(1, Math.min(366, Number(days) || 2));
   return withCache(`raw:fire-hotspots:${safeDays}`, async () => {
-    const names = await listParquetUnder(recentDayPrefixes(new Date(), safeDays));
+    const cutoff = new Date();
+    cutoff.setUTCHours(0, 0, 0, 0);
+    cutoff.setUTCDate(cutoff.getUTCDate() - (safeDays - 1));
+    const cutoffKey = cutoff.toISOString().slice(0, 10);
+
+    const allNames = await listBlobNames(FIRE_HOTSPOTS_PREFIX);
+    const names = allNames.filter(name => {
+      const match = name.match(/acq_date=(\d{4}-\d{2}-\d{2})/);
+      return match ? match[1] >= cutoffKey : false;
+    });
+
     if (names.length === 0) {
       throw new Error(`Parquet hotspot ${safeDays} hari terakhir tidak ditemukan di Gold`);
     }
