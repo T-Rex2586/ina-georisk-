@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { BrainCircuit } from 'lucide-react';
 import { fetchRisk, mlopsEnabled, RISK_LEVELS } from '../services/riskService';
+import { featureLabel, horizonLabel } from '../config/mlFeatureLabels';
 
 function formatDate(value) {
   if (!value) return null;
@@ -34,8 +35,11 @@ export default function RiskScoreCard({
   provinceCode,
   provinceName,
   showEmptyState = false,
-  className = ''
+  className = '',
+  variant = 'default'
 }) {
+  const isPrediction = variant === 'prediction';
+  const cardClassName = `fs-risk-card${isPrediction ? ' fs-risk-card--prediction' : ''} ${className}`.trim();
   const [state, setState] = useState({ status: mlopsEnabled ? 'idle' : 'off', risk: null });
 
   useEffect(() => {
@@ -68,7 +72,7 @@ export default function RiskScoreCard({
     if (!showEmptyState) return null;
 
     return (
-      <section className={`fs-risk-card is-empty ${className}`.trim()}>
+      <section className={`${cardClassName} is-empty`}>
         <div className="fs-risk-card__head">
           <span className="fs-eyebrow"><BrainCircuit size={11} /> SKOR RISIKO MODEL</span>
         </div>
@@ -87,7 +91,7 @@ export default function RiskScoreCard({
   const trained = risk.model?.trainedAt ? formatDate(risk.model.trainedAt) : null;
 
   return (
-    <section className={`fs-risk-card ${className}`.trim()}>
+    <section className={cardClassName}>
       <div className="fs-risk-card__head">
         <span className="fs-eyebrow"><BrainCircuit size={11} /> SKOR RISIKO MODEL</span>
         {level && (
@@ -102,7 +106,13 @@ export default function RiskScoreCard({
         <span>/100</span>
         <em>
           {provinceName || 'Wilayah'}
-          {risk.horizonDays ? ` · ${risk.horizonDays} hari` : ''}
+          {risk.horizonDays
+            ? ` · ${
+                isPrediction
+                  ? horizonLabel('D0-D2', risk.horizonDays)
+                  : `${risk.horizonDays} hari`
+              }`
+            : ''}
         </em>
       </div>
 
@@ -117,21 +127,41 @@ export default function RiskScoreCard({
         </div>
       )}
 
-      {risk.drivers.length > 0 && (
-        <div className="fs-risk-card__drivers-wrap">
-          <span className="fs-risk-card__drivers-label">Faktor yang dipakai model</span>
-          <ul className="fs-risk-card__drivers">
-            {risk.drivers.map(driver => (
-              <li key={driver.key}>
-                <span>{driver.label}</span>
-              </li>
-            ))}
-          </ul>
-          <em className="fs-risk-card__drivers-note">
-            Urutan faktor dari model, bukan persentase kontribusi.
-          </em>
-        </div>
-      )}
+      {risk.drivers.length > 0 &&
+        (isPrediction ? (
+          <>
+            <p className="fs-risk-card__drivers-note">
+              Persentase adalah besarnya pengaruh fitur terhadap skor model.
+            </p>
+            <ul className="fs-risk-card__drivers">
+              {risk.drivers.map(driver => (
+                <li key={driver.key || driver.label}>
+                  <span>{featureLabel(driver.key || driver.label)}</span>
+                  <div>
+                    <i style={{ width: `${(driver.weight ?? 0) * 100}%` }} />
+                  </div>
+                  {Number.isFinite(driver.weight) && (
+                    <b>{Math.round(driver.weight * 100)}%</b>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : (
+          <div className="fs-risk-card__drivers-wrap">
+            <span className="fs-risk-card__drivers-label">Faktor yang dipakai model</span>
+            <ul className="fs-risk-card__drivers">
+              {risk.drivers.map(driver => (
+                <li key={driver.key || driver.label}>
+                  <span>{driver.label}</span>
+                </li>
+              ))}
+            </ul>
+            <em className="fs-risk-card__drivers-note">
+              Urutan faktor dari model, bukan persentase kontribusi.
+            </em>
+          </div>
+        ))}
 
       <div className="fs-risk-card__footer">
         <span>

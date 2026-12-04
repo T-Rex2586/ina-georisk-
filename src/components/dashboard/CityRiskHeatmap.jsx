@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import { heatmapColor } from './chartTheme';
 
 function formatDateLabel(iso) {
   if (!iso) return '';
@@ -8,9 +9,7 @@ function formatDateLabel(iso) {
 }
 
 function colorForScore(score) {
-  const value = Math.max(0, Math.min(100, Number(score) || 0));
-  const hue = 120 - (value / 100) * 120;
-  return `hsla(${hue}, 65%, 45%, 0.82)`;
+  return heatmapColor(score, 100);
 }
 
 export default function CityRiskHeatmap({ rows = [] }) {
@@ -78,8 +77,8 @@ export default function CityRiskHeatmap({ rows = [] }) {
                         className="fs-gold-heatmap__cell"
                         style={{
                           background: cell
-                            ? colorForScore(cell.compositeRiskScore)
-                            : 'rgba(233, 237, 227, 0.05)'
+        ? colorForScore(cell.compositeRiskScore)
+        : 'rgba(214, 232, 176, 0.05)'
                         }}
                         title={
                           cell

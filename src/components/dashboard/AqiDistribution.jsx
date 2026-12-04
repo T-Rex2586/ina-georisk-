@@ -6,13 +6,7 @@ import {
   percentLegendLabels,
   withPercentages
 } from './chartPercentUtils';
-
-const COLORS = {
-  Baik: '#6fbf73',
-  Sedang: '#e3b341',
-  'Tidak Sehat (Sensitif)': '#f08c3a',
-  'Tidak Sehat': '#e5484d'
-};
+import { AQI_CATEGORY_COLORS, CHART_THEME } from './chartTheme';
 
 export default function AqiDistribution({ rows = [] }) {
   const canvasRef = useRef(null);
@@ -23,7 +17,9 @@ export default function AqiDistribution({ rows = [] }) {
     if (chartRef.current) chartRef.current.destroy();
 
     const data = withPercentages(rows);
-    const colors = data.map((row) => COLORS[row.aqiCategory] || '#8fb8d8');
+    const colors = data.map(
+      (row) => AQI_CATEGORY_COLORS[row.aqiCategory] || CHART_THEME.teal
+    );
     const percentages = data.map((row) => row.percentage);
 
     chartRef.current = new Chart(canvasRef.current, {
@@ -46,7 +42,7 @@ export default function AqiDistribution({ rows = [] }) {
           legend: {
             position: 'bottom',
             labels: {
-              color: '#e9ede3',
+              color: CHART_THEME.legend,
               usePointStyle: true,
               boxWidth: 10,
               generateLabels: () =>
@@ -54,6 +50,9 @@ export default function AqiDistribution({ rows = [] }) {
             }
           },
           tooltip: {
+            backgroundColor: CHART_THEME.tooltipBg,
+            borderColor: CHART_THEME.tooltipBorder,
+            borderWidth: 1,
             callbacks: {
               label: (context) => {
                 const row = data[context.dataIndex];

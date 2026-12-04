@@ -6,16 +6,10 @@ import {
   percentLegendLabels,
   withPercentages
 } from './chartPercentUtils';
-
-const LEVEL_COLORS = {
-  4: '#e5484d',
-  3: '#f08c3a',
-  2: '#e3b341',
-  1: '#6fbf73'
-};
+import { CHART_THEME, VOLCANO_LEVEL_COLORS } from './chartTheme';
 
 function colorForLevel(levelRank) {
-  return LEVEL_COLORS[levelRank] || '#8fb8d8';
+  return VOLCANO_LEVEL_COLORS[levelRank] || CHART_THEME.teal;
 }
 
 export default function VolcanoLevelChart({ rows = [] }) {
@@ -50,7 +44,7 @@ export default function VolcanoLevelChart({ rows = [] }) {
           legend: {
             position: 'bottom',
             labels: {
-              color: '#e9ede3',
+              color: CHART_THEME.legend,
               usePointStyle: true,
               boxWidth: 10,
               generateLabels: () =>
@@ -58,6 +52,9 @@ export default function VolcanoLevelChart({ rows = [] }) {
             }
           },
           tooltip: {
+            backgroundColor: CHART_THEME.tooltipBg,
+            borderColor: CHART_THEME.tooltipBorder,
+            borderWidth: 1,
             callbacks: {
               label: (context) => {
                 const row = data[context.dataIndex];

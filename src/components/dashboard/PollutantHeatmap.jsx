@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { heatmapColor } from './chartTheme';
 
 const POLLUTANTS = [
   { key: 'pm25', label: 'PM2.5' },
@@ -17,11 +18,7 @@ function formatValue(value) {
 }
 
 function colorForValue(value, maxValue) {
-  const numeric = Number(value);
-  if (!Number.isFinite(numeric)) return 'rgba(233, 237, 227, 0.05)';
-  const normalized = Math.max(0, Math.min(1, numeric / Math.max(1, maxValue)));
-  const hue = 120 - normalized * 120;
-  return `hsla(${hue}, 65%, 45%, 0.82)`;
+  return heatmapColor(value, maxValue);
 }
 
 function SortHeader({ label, sortKey, sort, onSort }) {

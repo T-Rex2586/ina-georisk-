@@ -36,24 +36,25 @@ export default function DashboardDataPage() {
   if (!data) return null;
 
   return (
-    <div className="fs-gold-page">
-      <GoldFilterBar
-        meta={data.meta}
-        filters={filters}
-        setFilters={setFilters}
-        source={source}
-        loading={loading}
-        onRefresh={reload}
-      />
-
+    <div className="fs-dash-home">
       {source !== 'live' && (
-        <p className="fs-gold-note">
+        <p className="fs-dash-alert">
           Mode snapshot: data Gold terakhir{' '}
           {formatPeriod(data.meta.dateRange.min, data.meta.dateRange.max)}.
         </p>
       )}
 
-      <MetricGlossary />
+      <div className="fs-dash-filters">
+        <GoldFilterBar
+          meta={data.meta}
+          filters={filters}
+          setFilters={setFilters}
+          source={source}
+          loading={loading}
+          onRefresh={reload}
+        />
+        <MetricGlossary />
+      </div>
 
       <DataExplorer
         riskRows={data.provinceRiskHeatmap}

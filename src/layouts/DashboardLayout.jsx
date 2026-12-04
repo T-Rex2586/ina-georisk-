@@ -7,31 +7,29 @@ import {
   LogOut
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { useEnvironment } from '../context/EnvironmentContext';
 
 const links = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, end: true },
   { to: '/dashboard/data', label: 'Data', icon: Table2 }
 ];
 
-function formatTime(value) {
-  if (!value) return '—';
-  return new Intl.DateTimeFormat('id-ID', {
-    day: '2-digit',
-    month: 'short',
-    hour: '2-digit',
-    minute: '2-digit'
-  }).format(value);
+function getInitials(name) {
+  const parts = String(name || 'Akses Pemerintah')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (!parts.length) return 'AP';
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 }
 
 export default function DashboardLayout() {
   const { user, logout } = useAuth();
-  const { lastUpdated } = useEnvironment();
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const isGoldRoot = pathname === '/dashboard' || pathname === '/dashboard/';
 
-  const title = pathname.endsWith('/data') ? 'Data' : 'Dashboard';
+  const title = pathname.endsWith('/data') ? 'Data' : 'Ringkasan';
+  const userName = user?.name || 'Akses Pemerintah';
 
   const handleLogout = () => {
     logout();
@@ -62,29 +60,28 @@ export default function DashboardLayout() {
             </NavLink>
           ))}
         </nav>
-
-        <div className="fs-dash__user">
-          <div>
-            <strong>{user?.name || 'Akses Pemerintah'}</strong>
-            <small>{user?.username || 'pemerintah'}</small>
-          </div>
-          <button type="button" onClick={handleLogout} aria-label="Keluar dari dashboard">
-            <LogOut size={16} />
-          </button>
-        </div>
       </aside>
 
       <div className="fs-dash__body">
         <header className="fs-dash__topbar">
-          <div>
-            <span className="fs-eyebrow">DASHBOARD PEMERINTAH</span>
-            <h1>{title}</h1>
+          <div className="fs-dash__topbar-left">
+            <span className="fs-dash__breadcrumb">Dashboard</span>
+            <span className="fs-dash__crumb-sep">/</span>
+            <strong>{title}</strong>
           </div>
-          {!isGoldRoot && (
-            <div className="fs-dash__meta">
-              <span>Dimuat {formatTime(lastUpdated)}</span>
+
+          <div className="fs-dash__topbar-right">
+            <div className="fs-dash__user">
+              <span className="fs-dash__avatar">{getInitials(userName)}</span>
+              <div>
+                <strong>{userName}</strong>
+                <small>{user?.username || 'pemerintah'}</small>
+              </div>
+              <button type="button" onClick={handleLogout} aria-label="Keluar dari dashboard">
+                <LogOut size={16} />
+              </button>
             </div>
-          )}
+          </div>
         </header>
 
         <main className="fs-dash__main">

@@ -1,15 +1,10 @@
 import React, { useEffect, useRef } from 'react';
 import L from 'leaflet';
-
-const LEVEL_COLORS = {
-  4: '#e5484d',
-  3: '#f08c3a',
-  2: '#e3b341',
-  1: '#6fbf73'
-};
+import 'leaflet/dist/leaflet.css';
+import { CHART_THEME, VOLCANO_LEVEL_COLORS } from './chartTheme';
 
 function colorForLevel(levelRank) {
-  return LEVEL_COLORS[levelRank] || '#8fb8d8';
+  return VOLCANO_LEVEL_COLORS[levelRank] || CHART_THEME.teal;
 }
 
 function escapeHtml(value) {
@@ -97,7 +92,7 @@ export default function VolcanoMap({ items = [] }) {
     <div className="fs-gold-map-wrap">
       <div ref={mapRef} className="fs-gold-map" />
       <div className="fs-gold-map-legend">
-        {Object.entries(LEVEL_COLORS).map(([rank, color]) => (
+        {Object.entries(VOLCANO_LEVEL_COLORS).map(([rank, color]) => (
           <span key={rank}>
             <i style={{ background: color }} />
             Level {rank}

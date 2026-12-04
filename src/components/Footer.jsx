@@ -26,7 +26,7 @@ export default function Footer() {
           <h4>Jelajahi</h4>
           <Link to="/">Beranda</Link>
           <Link to="/peta">Peta risiko</Link>
-          <Link to="/risiko">Risiko wilayah</Link>
+          <Link to="/risiko">Prediksi risiko</Link>
         </div>
 
         <div className="fs-footer__col">

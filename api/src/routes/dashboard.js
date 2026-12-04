@@ -1,6 +1,7 @@
 ﻿const { app } = require('@azure/functions');
 const { query } = require('../db.js');
 const { getQuery, ok, serverError, toDateString, toIsoString, toNumber } = require('../http.js');
+const { loadGoldDashboardRows } = require('../shared/dashboard.js');
 
 const CACHE_TTL_MS = 60_000;
 let cache = { at: 0, payload: null };
@@ -211,18 +212,144 @@ const PROVINCE_RISK_COLUMNS = `
   f.risk_level, f.ProvinceKey
 `;
 
-app.http('dashboard', {
-  methods: ['GET'],
-  authLevel: 'anonymous',
-  route: 'dashboard',
-  handler: async (request) => {
-    try {
+async function loadSynapseRows() {
+  const [
+    kpiRows,
+    nationalRows,
+    provinceLatestRows,
+    provinceHeatmapRows,
+    riskDistRows,
+    aqiDistRows,
+    pollutantRows,
+    pollutantDailyRows,
+    weatherRows,
+    provinceRows,
+    dateRows,
+    latestRows,
+    volcanoRows,
+    hotspotRows
+  ] = await Promise.all([
+    query(
+      `SELECT TOP 2 ${KPI_COLUMNS}
+       FROM dbo.fact_daily_national_kpi
+       ORDER BY DateKey DESC`
+    ),
+    query(
+      `SELECT ${KPI_COLUMNS}
+       FROM dbo.fact_daily_national_kpi
+       ORDER BY DateKey ASC`
+    ),
+    query(
+      `SELECT ${PROVINCE_RISK_COLUMNS}
+       FROM dbo.fact_province_risk_scorecard AS f
+       WHERE f.DateKey = (SELECT MAX(DateKey) FROM dbo.fact_province_risk_scorecard)
+       ORDER BY f.composite_risk_score DESC`
+    ),
+    query(
+      `SELECT ${PROVINCE_RISK_COLUMNS}
+       FROM dbo.fact_province_risk_scorecard AS f
+       ORDER BY f.province, f.[date]`
+    ),
+    query(
+      `SELECT risk_level, COUNT(*) AS [count]
+       FROM dbo.fact_province_risk_scorecard
+       WHERE DateKey = (SELECT MAX(DateKey) FROM dbo.fact_province_risk_scorecard)
+       GROUP BY risk_level
+       ORDER BY risk_level`
+    ),
+    query(
+      `SELECT aqi_category, COUNT(*) AS [count]
+       FROM dbo.fact_province_air_quality_weather
+       WHERE is_latest_reading = 1
+       GROUP BY aqi_category
+       ORDER BY aqi_category`
+    ),
+    query(
+      `SELECT province, ProvinceKey, latitude, longitude,
+              pm2_5, pm10, carbon_monoxide, nitrogen_dioxide,
+              sulphur_dioxide, ozone, us_aqi, aqi_category, [date]
+       FROM dbo.fact_province_air_quality_weather
+       WHERE is_latest_reading = 1
+       ORDER BY province`
+    ),
+    query(
+      `SELECT province, [date],
+              AVG(pm2_5) AS pm2_5,
+              AVG(pm10) AS pm10,
+              AVG(carbon_monoxide) AS carbon_monoxide,
+              AVG(nitrogen_dioxide) AS nitrogen_dioxide,
+              AVG(sulphur_dioxide) AS sulphur_dioxide,
+              AVG(ozone) AS ozone,
+              MAX(us_aqi) AS us_aqi
+       FROM dbo.fact_province_air_quality_weather
+       GROUP BY province, [date]
+       ORDER BY [date], province`
+    ),
+    query(
+      `SELECT province, [date],
+              AVG(pm2_5) AS pm2_5,
+              AVG(temperature_2m) AS temperature_2m,
+              AVG(relative_humidity_2m) AS relative_humidity_2m,
+              AVG(wind_speed_10m) AS wind_speed_10m,
+              SUM(precipitation) AS precipitation,
+              MAX(us_aqi) AS us_aqi
+       FROM dbo.fact_province_air_quality_weather
+       GROUP BY province, [date]
+       ORDER BY [date], province`
+    ),
+    query(
+      `SELECT ProvinceKey, province, latitude, longitude
+       FROM dbo.dim_province
+       ORDER BY province`
+    ),
+    query('SELECT MIN(DateKey) AS minDate, MAX(DateKey) AS maxDate FROM dbo.dim_date'),
+    query('SELECT MAX(DateKey) AS latestDate FROM dbo.fact_province_risk_scorecard'),
+    query(
+      `SELECT volcano_name, province, activity_level, detail_url,
+              scraped_at_utc, run_slot, latitude, longitude, scraped_date
+       FROM dbo.vw_volcano_status
+       ORDER BY volcano_name`
+    ),
+    query(
+      `SELECT sensor, latitude, longitude, brightness, acq_time, satellite,
+              instrument, confidence, frp, daynight, ingested_at_utc, run_slot,
+              mcd_tile_id, mcd_latest_start, in_burned_scar_tile,
+              fire_intensity_class, lat_grid, lon_grid
+       FROM dbo.vw_fire_hotspots
+       ORDER BY ingested_at_utc DESC`
+    )
+  ]);
+
+  return {
+    kpiRows,
+    nationalRows,
+    provinceLatestRows,
+    provinceHeatmapRows,
+    riskDistRows,
+    aqiDistRows,
+    pollutantRows,
+    pollutantDailyRows,
+    weatherRows,
+    provinceRows,
+    dateRows,
+    latestRows,
+    volcanoRows,
+    hotspotRows
+  };
+}
+
+async function dashboardHandler(request) {
+  try {
       const forceRefresh = getQuery(request, 'refresh') === '1';
       if (!forceRefresh && cache.payload && Date.now() - cache.at < CACHE_TTL_MS) {
         return ok(cache.payload);
       }
 
-      const [
+      const rows =
+        (process.env.DASHBOARD_SOURCE || 'gold').toLowerCase() === 'synapse'
+          ? await loadSynapseRows()
+          : await loadGoldDashboardRows();
+      const {
         kpiRows,
         nationalRows,
         provinceLatestRows,
@@ -237,97 +364,7 @@ app.http('dashboard', {
         latestRows,
         volcanoRows,
         hotspotRows
-      ] = await Promise.all([
-        query(
-          `SELECT TOP 2 ${KPI_COLUMNS}
-           FROM dbo.fact_daily_national_kpi
-           ORDER BY DateKey DESC`
-        ),
-        query(
-          `SELECT ${KPI_COLUMNS}
-           FROM dbo.fact_daily_national_kpi
-           ORDER BY DateKey ASC`
-        ),
-        query(
-          `SELECT ${PROVINCE_RISK_COLUMNS}
-           FROM dbo.fact_province_risk_scorecard AS f
-           WHERE f.DateKey = (SELECT MAX(DateKey) FROM dbo.fact_province_risk_scorecard)
-           ORDER BY f.composite_risk_score DESC`
-        ),
-        query(
-          `SELECT ${PROVINCE_RISK_COLUMNS}
-           FROM dbo.fact_province_risk_scorecard AS f
-           ORDER BY f.province, f.[date]`
-        ),
-        query(
-          `SELECT risk_level, COUNT(*) AS [count]
-           FROM dbo.fact_province_risk_scorecard
-           WHERE DateKey = (SELECT MAX(DateKey) FROM dbo.fact_province_risk_scorecard)
-           GROUP BY risk_level
-           ORDER BY risk_level`
-        ),
-        query(
-          `SELECT aqi_category, COUNT(*) AS [count]
-           FROM dbo.fact_province_air_quality_weather
-           WHERE is_latest_reading = 1
-           GROUP BY aqi_category
-           ORDER BY aqi_category`
-        ),
-        query(
-          `SELECT province, ProvinceKey, latitude, longitude,
-                  pm2_5, pm10, carbon_monoxide, nitrogen_dioxide,
-                  sulphur_dioxide, ozone, us_aqi, aqi_category, [date]
-           FROM dbo.fact_province_air_quality_weather
-           WHERE is_latest_reading = 1
-           ORDER BY province`
-        ),
-        query(
-          `SELECT province, [date],
-                  AVG(pm2_5) AS pm2_5,
-                  AVG(pm10) AS pm10,
-                  AVG(carbon_monoxide) AS carbon_monoxide,
-                  AVG(nitrogen_dioxide) AS nitrogen_dioxide,
-                  AVG(sulphur_dioxide) AS sulphur_dioxide,
-                  AVG(ozone) AS ozone,
-                  MAX(us_aqi) AS us_aqi
-           FROM dbo.fact_province_air_quality_weather
-           GROUP BY province, [date]
-           ORDER BY [date], province`
-        ),
-        query(
-          `SELECT province, [date],
-                  AVG(pm2_5) AS pm2_5,
-                  AVG(temperature_2m) AS temperature_2m,
-                  AVG(relative_humidity_2m) AS relative_humidity_2m,
-                  AVG(wind_speed_10m) AS wind_speed_10m,
-                  SUM(precipitation) AS precipitation,
-                  MAX(us_aqi) AS us_aqi
-           FROM dbo.fact_province_air_quality_weather
-           GROUP BY province, [date]
-           ORDER BY [date], province`
-        ),
-        query(
-          `SELECT ProvinceKey, province, latitude, longitude
-           FROM dbo.dim_province
-           ORDER BY province`
-        ),
-        query('SELECT MIN(DateKey) AS minDate, MAX(DateKey) AS maxDate FROM dbo.dim_date'),
-        query('SELECT MAX(DateKey) AS latestDate FROM dbo.fact_province_risk_scorecard'),
-        query(
-          `SELECT volcano_name, province, activity_level, detail_url,
-                  scraped_at_utc, run_slot, latitude, longitude, scraped_date
-           FROM dbo.vw_volcano_status
-           ORDER BY volcano_name`
-        ),
-        query(
-          `SELECT sensor, latitude, longitude, brightness, acq_time, satellite,
-                  instrument, confidence, frp, daynight, ingested_at_utc, run_slot,
-                  mcd_tile_id, mcd_latest_start, in_burned_scar_tile,
-                  fire_intensity_class, lat_grid, lon_grid
-           FROM dbo.vw_fire_hotspots
-           ORDER BY ingested_at_utc DESC`
-        )
-      ]);
+      } = rows;
 
       const provinceRiskLatest = provinceLatestRows.map(mapProvinceRisk);
       const provinceRiskHeatmap = provinceHeatmapRows.map(mapProvinceRisk);
@@ -393,9 +430,17 @@ app.http('dashboard', {
 
       cache = { at: Date.now(), payload };
       return ok(payload);
-    } catch (error) {
-      return serverError(error);
-    }
+  } catch (error) {
+    return serverError(error);
   }
+}
+
+app.http('dashboard', {
+  methods: ['GET'],
+  authLevel: 'anonymous',
+  route: 'dashboard',
+  handler: dashboardHandler
 });
+
+module.exports = { dashboardHandler };
 

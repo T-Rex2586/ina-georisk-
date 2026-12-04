@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import Chart from 'chart.js/auto';
+import { CHART_THEME, alpha } from './chartTheme';
 
 export default function RiskDecompositionChart({ rows = [], onSelectProvince }) {
   const canvasRef = useRef(null);
@@ -21,14 +22,14 @@ export default function RiskDecompositionChart({ rows = [], onSelectProvince }) 
           {
             label: 'Fire risk',
             data: sorted.map((row) => row.fireRiskScore),
-            backgroundColor: 'rgba(255, 135, 61, 0.8)',
+            backgroundColor: alpha(CHART_THEME.coral, 0.75),
             borderRadius: 4,
             barPercentage: 0.75
           },
           {
             label: 'Air risk',
             data: sorted.map((row) => row.airQualityRiskScore),
-            backgroundColor: 'rgba(143, 184, 216, 0.8)',
+            backgroundColor: alpha(CHART_THEME.teal, 0.75),
             borderRadius: 4,
             barPercentage: 0.75
           }
@@ -40,11 +41,11 @@ export default function RiskDecompositionChart({ rows = [], onSelectProvince }) 
         maintainAspectRatio: false,
         plugins: {
           legend: {
-            labels: { color: '#e9ede3', usePointStyle: true, boxWidth: 10 }
+            labels: { color: CHART_THEME.legend, usePointStyle: true, boxWidth: 10 }
           },
           tooltip: {
-            backgroundColor: 'rgba(7, 19, 14, 0.95)',
-            borderColor: 'rgba(233, 237, 227, 0.18)',
+            backgroundColor: CHART_THEME.tooltipBg,
+            borderColor: CHART_THEME.tooltipBorder,
             borderWidth: 1,
             callbacks: {
               afterBody: (context) => {
@@ -59,11 +60,11 @@ export default function RiskDecompositionChart({ rows = [], onSelectProvince }) 
           x: {
             min: 0,
             max: 100,
-            ticks: { color: '#a6b5aa' },
-            grid: { color: 'rgba(233, 237, 227, 0.06)' }
+            ticks: { color: CHART_THEME.axis },
+            grid: { color: CHART_THEME.grid }
           },
           y: {
-            ticks: { color: '#e9ede3' },
+            ticks: { color: CHART_THEME.text },
             grid: { display: false }
           }
         },
