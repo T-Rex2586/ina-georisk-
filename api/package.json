@@ -6,7 +6,8 @@
   "main": "src/index.js",
   "scripts": {
     "start": "func start",
-    "verify:gold": "node scripts/verify-gold.js"
+    "verify:gold": "node scripts/verify-gold.js",
+    "test:telegram": "node scripts/test-telegram.js"
   },
   "engines": {
     "node": ">=20.0.0"

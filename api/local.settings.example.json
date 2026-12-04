@@ -13,6 +13,25 @@
     "SYNAPSE_PORT": "1433",
     "AZURE_TENANT_ID": "",
     "AZURE_CLIENT_ID": "",
-    "AZURE_CLIENT_SECRET": ""
+    "AZURE_CLIENT_SECRET": "",
+
+    "ENABLE_TELEGRAM_TIMER": "false",
+    "TELEGRAM_BOT_TOKEN": "<token-dari-BotFather>",
+    "TELEGRAM_CHAT_ID": "<chat-id-tujuan>",
+    "TELEGRAM_DRY_RUN": "true",
+    "TELEGRAM_ALERT_SCHEDULE": "0 0 */3 * * *",
+    "ALERT_COOLDOWN_HOURS": "6",
+    "ALERT_HOTSPOT_LOOKBACK_DAYS": "30",
+    "ALERT_HOTSPOT_MIN": "20",
+    "ALERT_HOTSPOT_CRITICAL": "40",
+    "ALERT_FRP_MIN": "60",
+    "ALERT_AQI_WARNING": "150",
+    "ALERT_AQI_CRITICAL": "200",
+    "ALERT_VOLCANO_LEVEL": "3",
+    "ALERT_DAILY_DIGEST": "true",
+    "ALERT_DIGEST_HOUR": "7",
+    "ALERT_STATE_CONTAINER": "notifier-state",
+    "APP_BASE_URL": "https://wonderful-coast-09ea17000.4.azurestaticapps.net",
+    "ML_API_BASE_URL": "https://georisk-province-func.azurewebsites.net"
   }
 }

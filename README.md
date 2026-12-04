@@ -72,3 +72,41 @@ Kartu skor risiko di `/peta` memanggil langsung endpoint GET dari ML Function Ap
 Endpoint GET ML bersifat anonymous dan mengirim CORS `*`. **Jangan** menaruh function key Azure di variabel `VITE_*` karena ikut ter-bundle ke browser. Pemetaan enam provinsi Papua dilakukan berdasarkan nama provinsi di `src/services/riskService.js`.
 
 Untuk lokal, buat `.env.local` dengan dua variabel di atas lalu restart `npm run dev`.
+
+## Notifikasi Telegram otomatis
+
+Timer Telegram ada di `api/src/functions/telegramAlerts.js` dan hanya didaftarkan bila `ENABLE_TELEGRAM_TIMER=true`. Di Azure Static Web Apps, managed functions praktis hanya HTTP, jadi timer harus dijalankan di Function App terpisah (atau Function App yang sama dengan seluruh `api/`).
+
+Jadwal default: setiap 3 jam. Digest harian dikirim pukul 07.00 WIB. Notifikasi berisi hotspot, AQI, gunung api level III/IV, dan tier SIAGA/WASPADA dari model ML bila ada.
+
+Uji isi pesan tanpa mengirim:
+
+```bash
+cd api
+npm run test:telegram
+```
+
+Environment yang dibutuhkan di Function App notifier:
+
+```text
+ENABLE_TELEGRAM_TIMER=true
+TELEGRAM_BOT_TOKEN=<token BotFather>
+TELEGRAM_CHAT_ID=<chat/grup/channel>
+TELEGRAM_DRY_RUN=false
+GOLD_CONTAINER_SAS_URL=<SAS read-only container gold>
+ML_API_BASE_URL=https://georisk-province-func.azurewebsites.net
+APP_BASE_URL=https://<domain-static-web-app>
+ALERT_COOLDOWN_HOURS=6
+ALERT_HOTSPOT_LOOKBACK_DAYS=30
+ALERT_HOTSPOT_MIN=20
+ALERT_HOTSPOT_CRITICAL=40
+ALERT_FRP_MIN=60
+ALERT_AQI_WARNING=150
+ALERT_AQI_CRITICAL=200
+ALERT_VOLCANO_LEVEL=3
+ALERT_DAILY_DIGEST=true
+ALERT_DIGEST_HOUR=7
+ALERT_STATE_CONTAINER=notifier-state
+```
+
+State dedup disimpan sebagai blob JSON di container `notifier-state` pada storage milik Function App. Jangan menaruh token Telegram di kode atau di variabel `VITE_*`.
