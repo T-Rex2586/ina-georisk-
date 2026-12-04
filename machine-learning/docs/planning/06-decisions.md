@@ -42,6 +42,17 @@
 | D-030 | Deploy Function App | `--build-remote true` wajib untuk zip deploy | Zip biasa menghasilkan 404 karena dependency tidak terpasang | LOCKED |
 | D-031 | Identitas Azure | Workspace + cluster `Storage Blob Data Contributor` pada `georisk-ml`; Function App `Storage Blob Data Reader` | Tanpa account key | LOCKED |
 | D-032 | Bukti 3x retraining | Tiga fold rolling-origin: test 2024 H2, 2026 Q1, 2026 H2; hyperparameter tetap; fold historis tidak dipromosikan | Memenuhi syarat 3x retraining tanpa test leakage | LOCKED |
+| D-033 | Scope Phase 6 | End-to-end: ingestion eksternal → Bronze → Silver/Gold → fitur ML → retrain → serving | Menutup gap data refresh | LOCKED |
+| D-034 | Orchestrator MVP | GitHub Actions; pekerjaan berat di Azure ML/Synapse | Repo GitHub; CI/CD dan scheduler satu tempat | LOCKED |
+| D-035 | Ingest | Azure ML command job `ingest_job.yml`, bukan GitHub runner | Akses storage private dan kredensial lebih aman | LOCKED |
+| D-036 | Synapse trigger | `pl_bronze_to_silver_to_gold` wajib daily trigger | Saat ini trigger kosong | LOCKED |
+| D-037 | Feature + data asset | Feature job menghasilkan `ml_province_day` dan data asset versi baru | Data asset lama terkunci versi 1 | LOCKED |
+| D-038 | Retrain input | Versi data eksplisit, bukan `@latest` | Mencegah retrain data lama | LOCKED |
+| D-039 | Freshness gate | `latest_date`, coverage, label completeness, row count, hash; gagal = skip + alert | Mencegah retrain data basi/rusak | LOCKED |
+| D-040 | Jadwal harian | Ingest 05.30, Synapse 06.00, fitur 06.30, retrain 07.00 WIB; fallback bulanan tanggal 12 | Memberi ruang latensi sumber | LOCKED |
+| D-041 | CI/CD | CI push/PR; CD Function App; workflow harian + `concurrency` + OIDC/Key Vault | Mencegah deploy manual dan duplikasi job | LOCKED |
+| D-042 | Observability | Job ID, manifest, `state.json`, alert failure, cek `/api/health` | Kegagalan tidak silent | LOCKED |
+| D-043 | Migrasi production | ADF/Synapse trigger + Container Apps Job setelah presentasi | Waktu terbatas; MVP lebih cepat | LOCKED |
 
 ---
 
@@ -84,6 +95,7 @@ Keputusan ini final untuk Fase 0. Perubahan berikutnya dicatat sebagai `D-016`, 
 | 2026-12-04 | D-020..D-022 | Deploy Function App baru + adapter web | Flex lama tidak mendukung zip deploy |
 | 2026-12-04 | D-023..D-031 | Automated retraining Azure ML + pointer model | Model otomatis, promote non-inferior, serving tanpa redeploy |
 | 2026-12-04 | D-032 | Tiga fold rolling-origin untuk bukti 3x retraining | Syarat dosen; test out-of-time tanpa tuning |
+| 2026-12-04 | D-033..D-043 | Lock Phase 6: scheduling ingestion → ML | Menutup gap data refresh dan CI/CD |
 
 ---
 

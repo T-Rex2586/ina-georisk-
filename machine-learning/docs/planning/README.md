@@ -13,6 +13,7 @@
 **Fase 4:** SELESAI 2026-12-04 — lihat [`11-phase4-deployment.md`](11-phase4-deployment.md).
 **Fase 5:** SELESAI (model retraining otomatis; data refresh belum) 2026-12-04 — lihat [`12-phase5-automated-retraining.md`](12-phase5-automated-retraining.md).
 **Bukti 3x retraining:** SELESAI 2026-12-04 — lihat [`13-retraining-3x.md`](13-retraining-3x.md).
+**Fase 6:** LOCKED (rencana; implementasi belum) 2026-12-04 — lihat [`14-phase6-end-to-end-scheduling.md`](14-phase6-end-to-end-scheduling.md).
 
 ---
 
@@ -55,6 +56,7 @@ Keputusan yang masih terbuka dan default sementaranya ada di [`06-decisions.md`]
 | [`11-phase4-deployment.md`](11-phase4-deployment.md) | Deployment Function App, endpoint, web |
 | [`12-phase5-automated-retraining.md`](12-phase5-automated-retraining.md) | Azure ML retraining otomatis, promosi, pointer, schedule |
 | [`13-retraining-3x.md`](13-retraining-3x.md) | Bukti 3 siklus retraining rolling-origin |
+| [`14-phase6-end-to-end-scheduling.md`](14-phase6-end-to-end-scheduling.md) | Rencana terkunci scheduling ingestion → ML |
 | [`99-history/`](99-history/) | Planning sebelumnya (superseded, referensi) |
 
 ---
