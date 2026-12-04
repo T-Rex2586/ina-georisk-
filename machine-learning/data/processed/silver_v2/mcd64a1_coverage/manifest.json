@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-12-04T00:12:41.638377+00:00",
+  "rows": 816,
+  "periods": 48,
+  "tiles": 17,
+  "status": {
+    "available": 669,
+    "missing": 96,
+    "not_yet_available": 51
+  },
+  "output": "E:\\ina-georisk-\\machine-learning\\data\\processed\\silver_v2\\mcd64a1_coverage\\mcd64a1_coverage.parquet"
+}

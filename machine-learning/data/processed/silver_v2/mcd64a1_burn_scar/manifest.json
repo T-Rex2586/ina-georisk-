@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-04T00:12:41.346263+00:00",
+  "source": "MCD64A1 Burn Date COG (Planetary Computer)",
+  "bbox_filter": true,
+  "bbox": [
+    94.5,
+    -11.1,
+    141.1,
+    6.1
+  ],
+  "rows_before_bbox": 4544288,
+  "rows": 110681,
+  "tiles": 12,
+  "periods": 36,
+  "date_range": {
+    "start": "2023-02-02",
+    "end": "2026-09-30"
+  },
+  "qa_valid_rows": 110681,
+  "land_rows": 110681,
+  "output": "E:\\ina-georisk-\\machine-learning\\data\\processed\\silver_v2\\mcd64a1_burn_scar\\mcd64a1_burn_scar.parquet"
+}

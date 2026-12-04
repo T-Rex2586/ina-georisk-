@@ -1,0 +1,37 @@
+{
+  "features": [
+    "temp_mean",
+    "temp_max",
+    "humidity_mean",
+    "humidity_min",
+    "precip_sum",
+    "wind_speed_mean",
+    "wind_speed_max",
+    "wind_direction_mean",
+    "pressure_mean",
+    "pm2_5_mean",
+    "pm2_5_max",
+    "pm10_mean",
+    "co_mean",
+    "us_aqi_max",
+    "is_dry_day",
+    "hotspot_count_50km",
+    "frp_sum_50km",
+    "brightness_max_50km",
+    "hotspot_lag_1d",
+    "hotspot_lag_3d",
+    "frp_lag_1d",
+    "dry_days_3d",
+    "pm2_5_3d_avg",
+    "has_hotspot_today",
+    "day_of_year",
+    "burn_area_prev_year",
+    "burn_area_lag_60d",
+    "burn_area_roll_60_90d",
+    "days_since_burn",
+    "province"
+  ],
+  "categorical": [
+    "province"
+  ]
+}

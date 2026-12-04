@@ -1,0 +1,187 @@
+{
+  "features": [
+    "n_night",
+    "n_satellite",
+    "frp_mean",
+    "frp_max",
+    "frp_p95",
+    "brightness_mean",
+    "confidence_max",
+    "confidence_mean",
+    "hour_of_max_frp",
+    "hour_sin",
+    "hour_cos",
+    "scar_pixels",
+    "scar_area_km2",
+    "scar_pixels_cum",
+    "scar_area_km2_cum",
+    "scar_pixels_30d",
+    "days_since_scar",
+    "temp_max",
+    "temp_min",
+    "rh_mean",
+    "precip_sum",
+    "wind_speed_max",
+    "wind_direction_mean",
+    "pressure_mean",
+    "pm25_max",
+    "pm10_mean",
+    "co_mean",
+    "us_aqi_max",
+    "hotspot_lag1",
+    "hotspot_lag3",
+    "frp_lag1",
+    "precip_3d",
+    "precip_7d",
+    "dry_days_7d"
+  ],
+  "feature_count": 34,
+  "params": {
+    "objective": "binary",
+    "metric": "average_precision",
+    "learning_rate": 0.03,
+    "n_estimators": 2000,
+    "lambda_l2": 1.0,
+    "scale_pos_weight": 1,
+    "random_state": 42,
+    "deterministic": true,
+    "force_col_wise": true,
+    "n_jobs": 4,
+    "verbose": -1,
+    "num_leaves": 15,
+    "min_child_samples": 20,
+    "feature_fraction": 0.8
+  },
+  "valid": {
+    "pr_auc": 0.6544756522357776,
+    "roc_auc": 0.9705219024245129,
+    "brier": 0.012344841149703377,
+    "log_loss": 0.045668321691213994,
+    "positives": 162,
+    "rows": 6802
+  },
+  "test": {
+    "pr_auc": 0.9079129502481298,
+    "roc_auc": 0.9473671046817607,
+    "brier": 0.08465799843615887,
+    "log_loss": 0.31611307933944954,
+    "positives": 1121,
+    "rows": 3154
+  },
+  "ece_valid": 0.0,
+  "ece_test": 0.02705194733645781,
+  "lift_test": 2.5544669447659247,
+  "event": {
+    "event_recall": 0.7431,
+    "event_precision": 0.9831,
+    "false_alarm_days": 12
+  },
+  "topk": [
+    {
+      "k": 1,
+      "precision": 0.9639,
+      "recall": 0.0714,
+      "f2": 0.0876,
+      "alerts_per_day": 1.0
+    },
+    {
+      "k": 2,
+      "precision": 0.9398,
+      "recall": 0.1392,
+      "f2": 0.1677,
+      "alerts_per_day": 2.0
+    },
+    {
+      "k": 3,
+      "precision": 0.9357,
+      "recall": 0.2079,
+      "f2": 0.2461,
+      "alerts_per_day": 3.0
+    },
+    {
+      "k": 5,
+      "precision": 0.8819,
+      "recall": 0.3265,
+      "f2": 0.3735,
+      "alerts_per_day": 5.0
+    },
+    {
+      "k": 7,
+      "precision": 0.8348,
+      "recall": 0.4326,
+      "f2": 0.4788,
+      "alerts_per_day": 7.0
+    },
+    {
+      "k": 10,
+      "precision": 0.7843,
+      "recall": 0.5807,
+      "f2": 0.6125,
+      "alerts_per_day": 10.0
+    },
+    {
+      "k": 15,
+      "precision": 0.6908,
+      "recall": 0.7672,
+      "f2": 0.7506,
+      "alerts_per_day": 15.0
+    },
+    {
+      "k": 20,
+      "precision": 0.6078,
+      "recall": 0.9001,
+      "f2": 0.8211,
+      "alerts_per_day": 20.0
+    }
+  ],
+  "per_island": {
+    "Bali-Nusa": {
+      "rows": 249,
+      "positives": 67,
+      "pr_auc": 0.7860191921604114,
+      "roc_auc": 0.8977365917664425
+    },
+    "Jawa": {
+      "rows": 498,
+      "positives": 46,
+      "pr_auc": 0.7406514315254614,
+      "roc_auc": 0.9377404771065794
+    },
+    "Kalimantan": {
+      "rows": 415,
+      "positives": 299,
+      "pr_auc": 0.9846407092072772,
+      "roc_auc": 0.9679391073693923
+    },
+    "Maluku": {
+      "rows": 166,
+      "positives": 109,
+      "pr_auc": 0.9648523655758399,
+      "roc_auc": 0.940045066795429
+    },
+    "Papua": {
+      "rows": 498,
+      "positives": 199,
+      "pr_auc": 0.8872741604080996,
+      "roc_auc": 0.9237743903463808
+    },
+    "Sulawesi": {
+      "rows": 498,
+      "positives": 142,
+      "pr_auc": 0.7411647911252827,
+      "roc_auc": 0.8954245133723691
+    },
+    "Sumatra": {
+      "rows": 830,
+      "positives": 259,
+      "pr_auc": 0.9118092159983928,
+      "roc_auc": 0.9616131017181806
+    }
+  },
+  "bootstrap": {
+    "mean": 0.9066,
+    "low": 0.8895,
+    "high": 0.9226
+  },
+  "calibration": "isotonic"
+}

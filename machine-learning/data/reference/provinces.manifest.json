@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-12-03T23:40:51.335924+00:00",
+  "source_url": "https://github.com/ardian28/GeoJson-Indonesia-38-Provinsi",
+  "license": "MIT (repository); data atribusi ke sumber asli",
+  "input_sha256": "1147408da06361773983128b36e92bb2b942bf53f4fdc97731815f0378797828",
+  "output_sha256": "bb891fe02de84bb5ef0c24bf3b790f9797d4583ffadbd1cc349adbe4481551ae",
+  "features": 38,
+  "crs": "EPSG:4326",
+  "columns": [
+    "province",
+    "province_code",
+    "province_id",
+    "geometry"
+  ],
+  "validation_report": "E:\\ina-georisk-\\machine-learning\\artifacts\\validation\\provinces_validation.json"
+}

@@ -41,6 +41,7 @@ Container `bronze`/`silver`/`gold` utama dan Synapse milik pemilik akun tidak di
 | `docs/phase0-audit.md` | audit dan hasil tiap tahap |
 | `docs/project-summary.md` | ringkasan proyek |
 | `docs/handoff-frontend.md` | panduan untuk tim frontend |
+| `docs/planning/` | **Planning locked**: task D–D+2, data, label, model, serving |
 
 ## Struktur repo
 

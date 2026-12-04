@@ -1,0 +1,19 @@
+{
+  "generated_at": "2026-12-03T17:42:56.177942+00:00",
+  "source": "MCD64A1 Burn Date (Planetary Computer COG)",
+  "radius_km": 50.0,
+  "start": "2023-01-01",
+  "end": "2026-09-30",
+  "locations": 38,
+  "dates": 1369,
+  "rows": 52022,
+  "coverage_ok_rows": 45402,
+  "coverage_rate": 0.8727,
+  "burn_days": 1345,
+  "burn_pixels": 12701,
+  "burn_area_ha": 272638.0,
+  "burn_area_ha_unc_le2": 152622.3,
+  "first_burn_date": "2023-02-28",
+  "last_burn_date": "2026-09-30",
+  "tile_months_processed": 669
+}

@@ -1,0 +1,42 @@
+{
+  "features": [
+    "hotspot_count",
+    "n_night",
+    "n_satellite",
+    "frp_mean",
+    "frp_max",
+    "frp_p95",
+    "brightness_mean",
+    "confidence_max",
+    "confidence_mean",
+    "hour_of_max_frp",
+    "hour_sin",
+    "hour_cos",
+    "scar_pixels",
+    "scar_area_km2",
+    "scar_pixels_cum",
+    "scar_area_km2_cum",
+    "scar_pixels_30d",
+    "days_since_scar",
+    "temp_max",
+    "temp_min",
+    "rh_mean",
+    "precip_sum",
+    "wind_speed_max",
+    "wind_direction_mean",
+    "pressure_mean",
+    "pm25_max",
+    "pm10_mean",
+    "co_mean",
+    "us_aqi_max",
+    "hotspot_lag1",
+    "hotspot_lag3",
+    "frp_lag1",
+    "precip_3d",
+    "precip_7d",
+    "dry_days_7d"
+  ],
+  "categorical": [
+    "province"
+  ]
+}

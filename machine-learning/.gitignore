@@ -28,6 +28,9 @@ data/interim/*
 # File besar dideklarasikan di .gitattributes (Git LFS).
 mlflow.db
 
+# ===== Arsip snapshot (data besar) =====
+archive/
+
 # ===== Azure local state =====
 .azure/
 .azureml/

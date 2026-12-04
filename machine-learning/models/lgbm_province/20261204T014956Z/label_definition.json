@@ -1,0 +1,10 @@
+{
+  "target": "label_d0_d2",
+  "tiers": {
+    "kuat": "0-3",
+    "sedang": "4-7",
+    "lemah": "8-14",
+    "kandidat": ">14"
+  },
+  "positive": "kuat+sedang pada D..D+2"
+}

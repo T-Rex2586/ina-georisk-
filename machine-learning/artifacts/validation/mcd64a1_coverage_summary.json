@@ -1,0 +1,42 @@
+{
+  "generated_at": "2026-12-03T23:39:37.435937+00:00",
+  "start": "2023-01",
+  "end": "2026-09",
+  "expected_tiles": [
+    "h27v08",
+    "h27v09",
+    "h27v10",
+    "h28v08",
+    "h28v09",
+    "h28v10",
+    "h29v08",
+    "h29v09",
+    "h29v10",
+    "h30v08",
+    "h30v09",
+    "h30v10",
+    "h31v08",
+    "h31v09",
+    "h31v10",
+    "h32v08",
+    "h32v09"
+  ],
+  "months": 45,
+  "available": 38,
+  "partial": 2,
+  "missing": 5,
+  "not_yet_available": 3,
+  "missing_months": [
+    "2023-09",
+    "2025-05",
+    "2025-08",
+    "2025-09",
+    "2025-10"
+  ],
+  "partial_months": [
+    "2024-07",
+    "2025-07"
+  ],
+  "coverage_rate": 0.8745,
+  "output": "E:\\ina-georisk-\\machine-learning\\artifacts\\validation\\mcd64a1_coverage_matrix.csv"
+}

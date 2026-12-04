@@ -1,0 +1,61 @@
+id: lgbm-province-d0d2-v1
+target: label_d0_d2
+features:
+- hotspot_count
+- n_night
+- n_satellite
+- frp_mean
+- frp_max
+- frp_p95
+- brightness_mean
+- confidence_max
+- confidence_mean
+- hour_of_max_frp
+- hour_sin
+- hour_cos
+- scar_pixels
+- scar_area_km2
+- scar_pixels_cum
+- scar_area_km2_cum
+- scar_pixels_30d
+- days_since_scar
+- temp_max
+- temp_min
+- rh_mean
+- precip_sum
+- wind_speed_max
+- wind_direction_mean
+- pressure_mean
+- pm25_max
+- pm10_mean
+- co_mean
+- us_aqi_max
+- hotspot_lag1
+- hotspot_lag3
+- frp_lag1
+- precip_3d
+- precip_7d
+- dry_days_7d
+feature_count: 35
+categorical:
+- province
+dropped_by_vif:
+- feature: pm10_max
+  vif: 416.119
+- feature: pm25_mean
+  vif: 51.349
+- feature: temp_mean
+  vif: 34.888
+- feature: frp_sum
+  vif: 16.925
+- feature: rh_min
+  vif: 14.54
+- feature: brightness_max
+  vif: 12.668
+- feature: active_cells
+  vif: 10.283
+vif_threshold: 10.0
+target_count: 29
+stop_reason: max_vif_below_10
+train_end_for_vif: '2025-12-31'
+created_at: '2026-12-04T00:38:04.595275+00:00'
