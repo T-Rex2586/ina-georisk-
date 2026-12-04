@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-12-04T00:33:44.889614+00:00",
+  "rows": 54340,
+  "provinces": 38,
+  "dates": 1430,
+  "scar_pixels": 107577,
+  "scar_area_km2": 23092.4,
+  "assigned_inside": 103587,
+  "assigned_nearest": 3990,
+  "unassigned": 0,
+  "output": "E:\\ina-georisk-\\machine-learning\\data\\processed\\silver_v2\\scar_province_daily\\scar_province_daily.parquet"
+}

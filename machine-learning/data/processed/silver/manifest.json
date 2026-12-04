@@ -1,0 +1,100 @@
+{
+  "generated_at": "2026-12-01T03:59:17.027587+00:00",
+  "bronze_root": "data/backfill/_merged/2023/01/01/0000",
+  "sources": {
+    "air_quality": {
+      "rows": 1304160,
+      "duplicates_removed": 0,
+      "columns": [
+        "location",
+        "province",
+        "latitude",
+        "longitude",
+        "timestamp_utc",
+        "pm10",
+        "pm2_5",
+        "carbon_monoxide",
+        "nitrogen_dioxide",
+        "sulphur_dioxide",
+        "ozone",
+        "us_aqi",
+        "ingested_at_utc",
+        "year",
+        "month"
+      ],
+      "partitions": 47
+    },
+    "weather": {
+      "rows": 1304160,
+      "duplicates_removed": 0,
+      "columns": [
+        "location",
+        "province",
+        "latitude",
+        "longitude",
+        "timestamp_utc",
+        "temperature_2m",
+        "relative_humidity_2m",
+        "precipitation",
+        "wind_speed_10m",
+        "wind_direction_10m",
+        "surface_pressure",
+        "ingested_at_utc",
+        "year",
+        "month"
+      ],
+      "partitions": 47
+    },
+    "firms": {
+      "rows": 253597,
+      "duplicates_removed": 0,
+      "columns": [
+        "sensor",
+        "latitude",
+        "longitude",
+        "brightness",
+        "acq_date",
+        "acq_time",
+        "satellite",
+        "instrument",
+        "confidence",
+        "frp",
+        "daynight",
+        "ingested_at_utc",
+        "year",
+        "month"
+      ],
+      "partitions": 47
+    },
+    "mcd_burned_scar": {
+      "rows": 669,
+      "duplicates_removed": 0,
+      "columns": [
+        "item_id",
+        "collection",
+        "platform",
+        "tile_horizontal",
+        "tile_vertical",
+        "tile_id",
+        "start_datetime",
+        "end_datetime",
+        "created",
+        "bbox_west",
+        "bbox_south",
+        "bbox_east",
+        "bbox_north",
+        "burn_date_href",
+        "burn_date_uncertainty_href",
+        "qa_href",
+        "first_day_href",
+        "last_day_href",
+        "hdf_href",
+        "ingested_at_utc",
+        "year",
+        "month"
+      ],
+      "partitions": 40
+    }
+  },
+  "total_rows": 2862586
+}

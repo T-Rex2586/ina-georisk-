@@ -1,0 +1,571 @@
+{
+  "generated_at": "2026-12-03T17:44:28.226076+00:00",
+  "radius_km": 50.0,
+  "window_days": 3,
+  "rows": 52022,
+  "coverage_rate": 0.8727,
+  "burn_days": 1345,
+  "burn_area_ha_total": 272638.0,
+  "firms_days": 5476,
+  "burn_to_firms_hit_rate": 0.9138,
+  "firms_to_burn_hit_rate": 0.2277,
+  "monthly_burn_area_vs_hotspot_corr": 0.9467,
+  "monthly": [
+    {
+      "year": 2023,
+      "month": 1,
+      "burn_area_ha": 0.0,
+      "burn_days": 0,
+      "hotspot_count": 64.0,
+      "hotspots": 39
+    },
+    {
+      "year": 2023,
+      "month": 2,
+      "burn_area_ha": 21.466,
+      "burn_days": 1,
+      "hotspot_count": 47.0,
+      "hotspots": 31
+    },
+    {
+      "year": 2023,
+      "month": 3,
+      "burn_area_ha": 0.0,
+      "burn_days": 0,
+      "hotspot_count": 128.0,
+      "hotspots": 80
+    },
+    {
+      "year": 2023,
+      "month": 4,
+      "burn_area_ha": 0.0,
+      "burn_days": 0,
+      "hotspot_count": 151.0,
+      "hotspots": 93
+    },
+    {
+      "year": 2023,
+      "month": 5,
+      "burn_area_ha": 643.976,
+      "burn_days": 7,
+      "hotspot_count": 224.0,
+      "hotspots": 111
+    },
+    {
+      "year": 2023,
+      "month": 6,
+      "burn_area_ha": 257.59,
+      "burn_days": 3,
+      "hotspot_count": 247.0,
+      "hotspots": 136
+    },
+    {
+      "year": 2023,
+      "month": 7,
+      "burn_area_ha": 3391.607,
+      "burn_days": 46,
+      "hotspot_count": 400.0,
+      "hotspots": 147
+    },
+    {
+      "year": 2023,
+      "month": 8,
+      "burn_area_ha": 25587.314,
+      "burn_days": 137,
+      "hotspot_count": 1329.0,
+      "hotspots": 277
+    },
+    {
+      "year": 2023,
+      "month": 10,
+      "burn_area_ha": 56734.287,
+      "burn_days": 147,
+      "hotspot_count": 1939.0,
+      "hotspots": 343
+    },
+    {
+      "year": 2023,
+      "month": 11,
+      "burn_area_ha": 3713.595,
+      "burn_days": 58,
+      "hotspot_count": 562.0,
+      "hotspots": 169
+    },
+    {
+      "year": 2023,
+      "month": 12,
+      "burn_area_ha": 236.125,
+      "burn_days": 6,
+      "hotspot_count": 215.0,
+      "hotspots": 118
+    },
+    {
+      "year": 2024,
+      "month": 1,
+      "burn_area_ha": 0.0,
+      "burn_days": 0,
+      "hotspot_count": 90.0,
+      "hotspots": 62
+    },
+    {
+      "year": 2024,
+      "month": 2,
+      "burn_area_ha": 0.0,
+      "burn_days": 0,
+      "hotspot_count": 102.0,
+      "hotspots": 73
+    },
+    {
+      "year": 2024,
+      "month": 3,
+      "burn_area_ha": 64.398,
+      "burn_days": 3,
+      "hotspot_count": 111.0,
+      "hotspots": 77
+    },
+    {
+      "year": 2024,
+      "month": 4,
+      "burn_area_ha": 579.578,
+      "burn_days": 9,
+      "hotspot_count": 116.0,
+      "hotspots": 80
+    },
+    {
+      "year": 2024,
+      "month": 5,
+      "burn_area_ha": 214.659,
+      "burn_days": 3,
+      "hotspot_count": 127.0,
+      "hotspots": 78
+    },
+    {
+      "year": 2024,
+      "month": 6,
+      "burn_area_ha": 193.193,
+      "burn_days": 3,
+      "hotspot_count": 128.0,
+      "hotspots": 72
+    },
+    {
+      "year": 2024,
+      "month": 7,
+      "burn_area_ha": 2447.109,
+      "burn_days": 24,
+      "hotspot_count": 141.0,
+      "hotspots": 56
+    },
+    {
+      "year": 2024,
+      "month": 8,
+      "burn_area_ha": 3241.346,
+      "burn_days": 47,
+      "hotspot_count": 426.0,
+      "hotspots": 156
+    },
+    {
+      "year": 2024,
+      "month": 9,
+      "burn_area_ha": 5366.467,
+      "burn_days": 60,
+      "hotspot_count": 607.0,
+      "hotspots": 196
+    },
+    {
+      "year": 2024,
+      "month": 10,
+      "burn_area_ha": 880.101,
+      "burn_days": 20,
+      "hotspot_count": 502.0,
+      "hotspots": 170
+    },
+    {
+      "year": 2024,
+      "month": 11,
+      "burn_area_ha": 0.0,
+      "burn_days": 0,
+      "hotspot_count": 149.0,
+      "hotspots": 85
+    },
+    {
+      "year": 2024,
+      "month": 12,
+      "burn_area_ha": 0.0,
+      "burn_days": 0,
+      "hotspot_count": 38.0,
+      "hotspots": 28
+    },
+    {
+      "year": 2025,
+      "month": 1,
+      "burn_area_ha": 0.0,
+      "burn_days": 0,
+      "hotspot_count": 64.0,
+      "hotspots": 37
+    },
+    {
+      "year": 2025,
+      "month": 2,
+      "burn_area_ha": 107.329,
+      "burn_days": 1,
+      "hotspot_count": 53.0,
+      "hotspots": 28
+    },
+    {
+      "year": 2025,
+      "month": 3,
+      "burn_area_ha": 21.466,
+      "burn_days": 1,
+      "hotspot_count": 73.0,
+      "hotspots": 44
+    },
+    {
+      "year": 2025,
+      "month": 4,
+      "burn_area_ha": 0.0,
+      "burn_days": 0,
+      "hotspot_count": 90.0,
+      "hotspots": 48
+    },
+    {
+      "year": 2025,
+      "month": 6,
+      "burn_area_ha": 171.727,
+      "burn_days": 6,
+      "hotspot_count": 79.0,
+      "hotspots": 53
+    },
+    {
+      "year": 2025,
+      "month": 7,
+      "burn_area_ha": 1695.804,
+      "burn_days": 29,
+      "hotspot_count": 374.0,
+      "hotspots": 105
+    },
+    {
+      "year": 2025,
+      "month": 11,
+      "burn_area_ha": 150.261,
+      "burn_days": 6,
+      "hotspot_count": 99.0,
+      "hotspots": 54
+    },
+    {
+      "year": 2025,
+      "month": 12,
+      "burn_area_ha": 0.0,
+      "burn_days": 0,
+      "hotspot_count": 56.0,
+      "hotspots": 34
+    },
+    {
+      "year": 2026,
+      "month": 1,
+      "burn_area_ha": 300.522,
+      "burn_days": 11,
+      "hotspot_count": 123.0,
+      "hotspots": 46
+    },
+    {
+      "year": 2026,
+      "month": 2,
+      "burn_area_ha": 1781.667,
+      "burn_days": 22,
+      "hotspot_count": 82.0,
+      "hotspots": 43
+    },
+    {
+      "year": 2026,
+      "month": 3,
+      "burn_area_ha": 3563.334,
+      "burn_days": 32,
+      "hotspot_count": 304.0,
+      "hotspots": 97
+    },
+    {
+      "year": 2026,
+      "month": 4,
+      "burn_area_ha": 558.113,
+      "burn_days": 17,
+      "hotspot_count": 138.0,
+      "hotspots": 73
+    },
+    {
+      "year": 2026,
+      "month": 5,
+      "burn_area_ha": 343.454,
+      "burn_days": 8,
+      "hotspot_count": 123.0,
+      "hotspots": 70
+    },
+    {
+      "year": 2026,
+      "month": 6,
+      "burn_area_ha": 1695.804,
+      "burn_days": 18,
+      "hotspot_count": 223.0,
+      "hotspots": 98
+    },
+    {
+      "year": 2026,
+      "month": 7,
+      "burn_area_ha": 15154.902,
+      "burn_days": 124,
+      "hotspot_count": 921.0,
+      "hotspots": 228
+    },
+    {
+      "year": 2026,
+      "month": 8,
+      "burn_area_ha": 53535.873,
+      "burn_days": 245,
+      "hotspot_count": 5102.0,
+      "hotspots": 422
+    },
+    {
+      "year": 2026,
+      "month": 9,
+      "burn_area_ha": 89984.916,
+      "burn_days": 251,
+      "hotspot_count": 6230.0,
+      "hotspots": 438
+    }
+  ],
+  "old_label_rate": 0.1102,
+  "new_y_d3_rate": 0.035,
+  "new_y_d3_labeled": 45030,
+  "overlap_old_new": {
+    "both_positive": 896,
+    "old_only": 3628,
+    "new_only": 678,
+    "both_negative": 39828
+  },
+  "coverage_by_month": [
+    {
+      "year": 2023,
+      "month": 1,
+      "coverage_ok": 1.0
+    },
+    {
+      "year": 2023,
+      "month": 2,
+      "coverage_ok": 1.0
+    },
+    {
+      "year": 2023,
+      "month": 3,
+      "coverage_ok": 1.0
+    },
+    {
+      "year": 2023,
+      "month": 4,
+      "coverage_ok": 1.0
+    },
+    {
+      "year": 2023,
+      "month": 5,
+      "coverage_ok": 1.0
+    },
+    {
+      "year": 2023,
+      "month": 6,
+      "coverage_ok": 1.0
+    },
+    {
+      "year": 2023,
+      "month": 7,
+      "coverage_ok": 1.0
+    },
+    {
+      "year": 2023,
+      "month": 8,
+      "coverage_ok": 1.0
+    },
+    {
+      "year": 2023,
+      "month": 9,
+      "coverage_ok": 0.0
+    },
+    {
+      "year": 2023,
+      "month": 10,
+      "coverage_ok": 1.0
+    },
+    {
+      "year": 2023,
+      "month": 11,
+      "coverage_ok": 1.0
+    },
+    {
+      "year": 2023,
+      "month": 12,
+      "coverage_ok": 1.0
+    },
+    {
+      "year": 2024,
+      "month": 1,
+      "coverage_ok": 1.0
+    },
+    {
+      "year": 2024,
+      "month": 2,
+      "coverage_ok": 1.0
+    },
+    {
+      "year": 2024,
+      "month": 3,
+      "coverage_ok": 1.0
+    },
+    {
+      "year": 2024,
+      "month": 4,
+      "coverage_ok": 1.0
+    },
+    {
+      "year": 2024,
+      "month": 5,
+      "coverage_ok": 1.0
+    },
+    {
+      "year": 2024,
+      "month": 6,
+      "coverage_ok": 1.0
+    },
+    {
+      "year": 2024,
+      "month": 7,
+      "coverage_ok": 0.6053
+    },
+    {
+      "year": 2024,
+      "month": 8,
+      "coverage_ok": 1.0
+    },
+    {
+      "year": 2024,
+      "month": 9,
+      "coverage_ok": 1.0
+    },
+    {
+      "year": 2024,
+      "month": 10,
+      "coverage_ok": 1.0
+    },
+    {
+      "year": 2024,
+      "month": 11,
+      "coverage_ok": 1.0
+    },
+    {
+      "year": 2024,
+      "month": 12,
+      "coverage_ok": 1.0
+    },
+    {
+      "year": 2025,
+      "month": 1,
+      "coverage_ok": 1.0
+    },
+    {
+      "year": 2025,
+      "month": 2,
+      "coverage_ok": 1.0
+    },
+    {
+      "year": 2025,
+      "month": 3,
+      "coverage_ok": 1.0
+    },
+    {
+      "year": 2025,
+      "month": 4,
+      "coverage_ok": 1.0
+    },
+    {
+      "year": 2025,
+      "month": 5,
+      "coverage_ok": 0.0
+    },
+    {
+      "year": 2025,
+      "month": 6,
+      "coverage_ok": 1.0
+    },
+    {
+      "year": 2025,
+      "month": 7,
+      "coverage_ok": 0.7105
+    },
+    {
+      "year": 2025,
+      "month": 8,
+      "coverage_ok": 0.0
+    },
+    {
+      "year": 2025,
+      "month": 9,
+      "coverage_ok": 0.0
+    },
+    {
+      "year": 2025,
+      "month": 10,
+      "coverage_ok": 0.0
+    },
+    {
+      "year": 2025,
+      "month": 11,
+      "coverage_ok": 1.0
+    },
+    {
+      "year": 2025,
+      "month": 12,
+      "coverage_ok": 1.0
+    },
+    {
+      "year": 2026,
+      "month": 1,
+      "coverage_ok": 1.0
+    },
+    {
+      "year": 2026,
+      "month": 2,
+      "coverage_ok": 1.0
+    },
+    {
+      "year": 2026,
+      "month": 3,
+      "coverage_ok": 1.0
+    },
+    {
+      "year": 2026,
+      "month": 4,
+      "coverage_ok": 1.0
+    },
+    {
+      "year": 2026,
+      "month": 5,
+      "coverage_ok": 1.0
+    },
+    {
+      "year": 2026,
+      "month": 6,
+      "coverage_ok": 1.0
+    },
+    {
+      "year": 2026,
+      "month": 7,
+      "coverage_ok": 1.0
+    },
+    {
+      "year": 2026,
+      "month": 8,
+      "coverage_ok": 1.0
+    },
+    {
+      "year": 2026,
+      "month": 9,
+      "coverage_ok": 1.0
+    }
+  ]
+}

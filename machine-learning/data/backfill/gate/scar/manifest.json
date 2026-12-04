@@ -1,0 +1,28 @@
+{
+  "run_slot": "gate/scar",
+  "generated_at": "2026-12-01T00:26:49.766789+00:00",
+  "mode": "backfill-dry-run",
+  "backfill_range": {
+    "start": "2026-09-01",
+    "end": "2026-09-30"
+  },
+  "summary": {
+    "total_sources": 1,
+    "succeeded": 1,
+    "failed": 0
+  },
+  "totals": {
+    "records": 17
+  },
+  "sources": {
+    "mcd_burned_scar": {
+      "status": "success",
+      "records": 17,
+      "output": "mcd_burned_scar/latest_burned_scar.csv",
+      "history": "mcd_burned_scar/history/burned_scar_20261201T002649Z.csv",
+      "sha256": "7d8f8b775138f2f1f6338571afdaeb123f0146acfd1f0ab2651a71329dec9118",
+      "size_mb": 0.016
+    }
+  },
+  "written_at": "2026-12-01T00:26:51.973423+00:00"
+}

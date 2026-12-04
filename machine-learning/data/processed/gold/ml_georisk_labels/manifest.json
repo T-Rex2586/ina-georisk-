@@ -1,0 +1,99 @@
+{
+  "generated_at": "2026-12-03T17:44:12.966719+00:00",
+  "source": "ml_burned_area_daily (MCD64A1)",
+  "min_area_ha": 21.4659,
+  "horizons": [
+    1,
+    3,
+    7
+  ],
+  "rows": 52022,
+  "locations": 38,
+  "date_range": {
+    "start": "2023-01-01",
+    "end": "2026-09-30"
+  },
+  "positive": {
+    "y_d1": {
+      "labeled": 45364,
+      "positive": 985,
+      "rate": 0.0217,
+      "by_year": {
+        "2023": {
+          "rows": 13870,
+          "positive": 306,
+          "rate": 0.024
+        },
+        "2024": {
+          "rows": 13908,
+          "positive": 108,
+          "rate": 0.008
+        },
+        "2025": {
+          "rows": 13870,
+          "positive": 21,
+          "rate": 0.0024
+        },
+        "2026": {
+          "rows": 10374,
+          "positive": 550,
+          "rate": 0.0532
+        }
+      }
+    },
+    "y_d3": {
+      "labeled": 45030,
+      "positive": 1574,
+      "rate": 0.035,
+      "by_year": {
+        "2023": {
+          "rows": 13870,
+          "positive": 481,
+          "rate": 0.038
+        },
+        "2024": {
+          "rows": 13908,
+          "positive": 208,
+          "rate": 0.0155
+        },
+        "2025": {
+          "rows": 13870,
+          "positive": 46,
+          "rate": 0.0053
+        },
+        "2026": {
+          "rows": 10374,
+          "positive": 839,
+          "rate": 0.0818
+        }
+      }
+    },
+    "y_d7": {
+      "labeled": 44362,
+      "positive": 2098,
+      "rate": 0.0473,
+      "by_year": {
+        "2023": {
+          "rows": 13870,
+          "positive": 629,
+          "rate": 0.0503
+        },
+        "2024": {
+          "rows": 13908,
+          "positive": 309,
+          "rate": 0.0231
+        },
+        "2025": {
+          "rows": 13870,
+          "positive": 95,
+          "rate": 0.0113
+        },
+        "2026": {
+          "rows": 10374,
+          "positive": 1065,
+          "rate": 0.1054
+        }
+      }
+    }
+  }
+}

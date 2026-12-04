@@ -1,0 +1,43 @@
+# ===== Secrets & environment =====
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+env/
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# ===== Data =====
+# Dataset utama di-commit agar repo bisa direproduksi.
+# Hanya area unduhan mentah dan interim yang tetap diabaikan.
+data/raw/*
+data/interim/*
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+
+# ===== Model & experiment artifacts =====
+# models/, artifacts/, logs/, mlruns/, dan build/ ikut di-commit.
+# File besar dideklarasikan di .gitattributes (Git LFS).
+mlflow.db
+
+# ===== Arsip snapshot (data besar) =====
+archive/
+
+# ===== Azure local state =====
+.azure/
+.azureml/
+
+# ===== OS / IDE =====
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

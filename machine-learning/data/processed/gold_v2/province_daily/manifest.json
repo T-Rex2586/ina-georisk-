@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-12-04T00:35:45.469890+00:00",
+  "rows": 54340,
+  "provinces": 38,
+  "dates": 1430,
+  "label_status": {
+    "negative": 39857,
+    "incomplete": 12061,
+    "positive": 2422
+  },
+  "label_positive_rate": {
+    "same_day": 0.0338,
+    "d0_d2": 0.0573,
+    "d1_d3": 0.0573
+  },
+  "tier_totals": {
+    "kuat": 10367,
+    "sedang": 4617,
+    "lemah": 3176,
+    "kandidat": 173251
+  },
+  "output": "E:\\ina-georisk-\\machine-learning\\data\\processed\\gold_v2\\province_daily\\province_daily.parquet"
+}

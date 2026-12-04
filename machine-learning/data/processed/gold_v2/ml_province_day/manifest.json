@@ -1,0 +1,76 @@
+{
+  "generated_at": "2026-12-04T00:38:04.601410+00:00",
+  "rows": 54340,
+  "features": [
+    "hotspot_count",
+    "n_night",
+    "n_satellite",
+    "frp_mean",
+    "frp_max",
+    "frp_p95",
+    "brightness_mean",
+    "confidence_max",
+    "confidence_mean",
+    "hour_of_max_frp",
+    "hour_sin",
+    "hour_cos",
+    "scar_pixels",
+    "scar_area_km2",
+    "scar_pixels_cum",
+    "scar_area_km2_cum",
+    "scar_pixels_30d",
+    "days_since_scar",
+    "temp_max",
+    "temp_min",
+    "rh_mean",
+    "precip_sum",
+    "wind_speed_max",
+    "wind_direction_mean",
+    "pressure_mean",
+    "pm25_max",
+    "pm10_mean",
+    "co_mean",
+    "us_aqi_max",
+    "hotspot_lag1",
+    "hotspot_lag3",
+    "frp_lag1",
+    "precip_3d",
+    "precip_7d",
+    "dry_days_7d"
+  ],
+  "feature_count": 35,
+  "dropped_by_vif": [
+    {
+      "feature": "pm10_max",
+      "vif": 416.119
+    },
+    {
+      "feature": "pm25_mean",
+      "vif": 51.349
+    },
+    {
+      "feature": "temp_mean",
+      "vif": 34.888
+    },
+    {
+      "feature": "frp_sum",
+      "vif": 16.925
+    },
+    {
+      "feature": "rh_min",
+      "vif": 14.54
+    },
+    {
+      "feature": "brightness_max",
+      "vif": 12.668
+    },
+    {
+      "feature": "active_cells",
+      "vif": 10.283
+    }
+  ],
+  "label_positive_rate_d0_d2": 0.0573,
+  "train_rows_vif": 41648,
+  "output": "E:\\ina-georisk-\\machine-learning\\data\\processed\\gold_v2\\ml_province_day\\ml_province_day.parquet",
+  "config": "E:\\ina-georisk-\\machine-learning\\experiments\\lgbm-province-d0d2.yaml"
+}

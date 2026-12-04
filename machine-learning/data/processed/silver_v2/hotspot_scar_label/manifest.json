@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-12-04T00:31:46.656547+00:00",
+  "rows": 198864,
+  "events": 198864,
+  "tier": {
+    "kandidat": 180344,
+    "kuat": 10567,
+    "sedang": 4708,
+    "lemah": 3245
+  },
+  "label_complete": 121474,
+  "label_reason": {
+    "no_scar_match": 100575,
+    "incomplete": 77390,
+    "matched": 13057,
+    "scar_outside_window": 7842
+  },
+  "date_range": {
+    "start": "2023-01-01",
+    "end": "2026-11-30"
+  },
+  "output": "E:\\ina-georisk-\\machine-learning\\data\\processed\\silver_v2\\hotspot_scar_label\\hotspot_scar_label.parquet"
+}
