@@ -11,6 +11,7 @@ import './styles/nav-pills.css';
 import './styles/mlops.css';
 import './styles/risk-page.css';
 import './styles/dashboard-gold.css';
+import './styles/prediksi-redesign.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

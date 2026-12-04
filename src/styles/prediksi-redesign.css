@@ -1,0 +1,752 @@
+/* Prediksi redesign — hero, tabs, cards, and chart framing. */
+
+:root {
+  color-scheme: dark;
+}
+
+.fs-risk-page {
+  padding-top: 10px;
+}
+
+.fs-risk-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  min-height: 190px;
+  padding: 28px;
+  margin-bottom: 14px;
+  border-radius: 22px;
+  border: 1px solid rgba(233, 237, 227, 0.1);
+  background: #07130e;
+  color: #eef3e7;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.fs-risk-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: url('/images/hero-fire.jpg') center 45% / cover no-repeat;
+  filter: brightness(1.24) saturate(1.06);
+}
+
+.fs-risk-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    linear-gradient(90deg, rgba(7, 19, 14, 0.78) 0%, rgba(7, 19, 14, 0.44) 52%, rgba(7, 19, 14, 0.1) 100%),
+    linear-gradient(180deg, rgba(7, 19, 14, 0.06) 0%, transparent 48%, rgba(7, 19, 14, 0.34) 100%);
+  pointer-events: none;
+}
+
+.fs-risk-hero__content {
+  position: relative;
+  z-index: 1;
+  max-width: 660px;
+}
+
+.fs-risk-hero .fs-eyebrow {
+  color: #ffb27a;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.fs-risk-hero h1 {
+  margin: 0;
+  max-width: 18ch;
+  font-family: 'Plus Jakarta Sans', Manrope, sans-serif;
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  color: #f7f3e8;
+  text-wrap: balance;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+}
+
+.fs-risk-hero h1 em {
+  font-style: normal;
+  color: #ffb27a;
+}
+
+.fs-risk-hero p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(247, 241, 228, 0.82);
+}
+
+.fs-risk-hero__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 16px;
+}
+
+.fs-risk-chip {
+  padding: 7px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(233, 237, 227, 0.16);
+  background: rgba(7, 19, 14, 0.48);
+  color: #dce6dc;
+  font-size: 10px;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+
+.fs-risk-chip.is-live {
+  border-color: rgba(16, 185, 129, 0.35);
+  background: rgba(16, 185, 129, 0.12);
+  color: #a7e3c4;
+}
+
+.fs-risk-chip.is-off {
+  border-color: rgba(245, 158, 11, 0.35);
+  color: #f5c76b;
+}
+
+.fs-risk-hero__side {
+  position: absolute;
+  z-index: 1;
+  top: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.fs-risk-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(233, 237, 227, 0.14);
+  background: rgba(7, 19, 14, 0.5);
+  color: #dce6dc;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.fs-risk-status i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #93a497;
+}
+
+.fs-risk-status.is-live {
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #a7e3c4;
+}
+
+.fs-risk-status.is-live i {
+  background: #10b981;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12);
+}
+
+.fs-risk-status.is-off {
+  border-color: rgba(245, 158, 11, 0.35);
+  color: #f5c76b;
+}
+
+.fs-risk-status.is-off i {
+  background: #f59e0b;
+}
+
+.fs-risk-date {
+  padding: 7px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(233, 237, 227, 0.14);
+  background: rgba(7, 19, 14, 0.5);
+  color: #dce6dc;
+  font-size: 9px;
+}
+
+.fs-risk-tabs {
+  display: flex;
+  gap: 4px;
+  width: max-content;
+  max-width: 100%;
+  padding: 5px;
+  margin: 0 0 14px;
+  overflow: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  border: 1px solid rgba(233, 237, 227, 0.08);
+  border-radius: 14px;
+  background: rgba(13, 33, 24, 0.72);
+}
+
+.fs-risk-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.fs-risk-tab {
+  display: inline-block;
+  padding: 8px 13px;
+  border-radius: 10px;
+  color: #93a497;
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.18s ease, background 0.18s ease;
+}
+
+.fs-risk-tab:hover {
+  color: #eef3e7;
+}
+
+.fs-risk-tab.is-active {
+  background: #ff873d;
+  color: #13251d;
+}
+
+#prediksi-ringkasan,
+#prediksi-peringkat,
+#prediksi-tren,
+#prediksi-fitur,
+#prediksi-model {
+  scroll-margin-top: 92px;
+}
+
+.fs-risk-toolbar {
+  gap: 10px;
+  padding: 12px;
+  margin-bottom: 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(233, 237, 227, 0.08);
+  background: rgba(13, 33, 24, 0.72);
+}
+
+.fs-risk-filter {
+  gap: 5px;
+}
+
+.fs-risk-filter > span {
+  color: #7f8f83;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+.fs-risk-filter .fs-select,
+.fs-risk-search {
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid rgba(233, 237, 227, 0.12);
+  border-radius: 10px;
+  background: rgba(233, 237, 227, 0.04);
+  color: #eef3e7;
+  font-size: 12px;
+}
+
+.fs-risk-page select {
+  color-scheme: dark;
+}
+
+.fs-risk-page select option {
+  background-color: #0d2118;
+  color: #eef3e7;
+}
+
+.fs-risk-toolbar__meta {
+  color: #93a497;
+  font-size: 10px;
+}
+
+.fs-risk-kpis {
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.fs-risk-kpis > div {
+  position: relative;
+  overflow: hidden;
+  padding: 12px 13px;
+  border: 1px solid rgba(233, 237, 227, 0.09);
+  border-radius: 14px;
+  background: linear-gradient(180deg, #0e241a 0%, #0b1d15 100%);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.fs-risk-kpis svg {
+  width: 24px;
+  height: 24px;
+  padding: 4px;
+  box-sizing: content-box;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  background: rgba(255, 135, 61, 0.1);
+  color: #ffb27a;
+}
+
+.fs-risk-kpis span {
+  display: block;
+  color: #93a497;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.fs-risk-kpis strong {
+  display: block;
+  margin-top: 6px;
+  color: #eef3e7;
+  font-family: 'Plus Jakarta Sans', Manrope, sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.fs-risk-kpi__hint {
+  display: block;
+  margin-top: 3px;
+  color: #7f8f83;
+  font-size: 9px;
+}
+
+.fs-risk-layout {
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.fs-risk-rank,
+.fs-risk-detail,
+.fs-risk-trend,
+.fs-risk-model,
+.fs-risk-manual {
+  border: 1px solid rgba(233, 237, 227, 0.09);
+  border-radius: 18px;
+  background: linear-gradient(180deg, #0e241a 0%, #0b1d15 100%);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.2);
+}
+
+.fs-risk-rank {
+  padding: 16px;
+  margin-bottom: 0;
+}
+
+.fs-risk-rank__head {
+  margin-bottom: 10px;
+}
+
+.fs-risk-rank__head h2 {
+  font-size: 14px;
+  letter-spacing: -0.02em;
+}
+
+.fs-risk-rank__head span {
+  color: #7f8f83;
+  font-size: 10px;
+}
+
+.fs-risk-rank__legend {
+  grid-template-columns: 24px minmax(120px, 1.2fr) minmax(80px, 1fr) 44px auto;
+  gap: 10px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid rgba(233, 237, 227, 0.08);
+  color: #7f8f83;
+  font-size: 9px;
+}
+
+.fs-risk-rank__row {
+  grid-template-columns: 24px minmax(120px, 1.2fr) minmax(80px, 1fr) 44px auto;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(233, 237, 227, 0.05);
+}
+
+.fs-risk-rank__name {
+  font-size: 12px;
+}
+
+.fs-risk-rank__drivers {
+  color: #7f8f83;
+  font-size: 8.5px;
+}
+
+.fs-risk-rank__row > b {
+  font-size: 12px;
+}
+
+.fs-risk-rank__row > small {
+  font-size: 8.5px;
+}
+
+.fs-risk-detail {
+  padding: 16px;
+}
+
+.fs-risk-detail .fs-risk-trend__head {
+  margin-bottom: 10px;
+}
+
+.fs-risk-detail .fs-risk-trend__head h2 {
+  font-size: 16px;
+}
+
+.fs-risk-detail__card.fs-risk-card {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.fs-risk-charts {
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.fs-risk-charts > .fs-risk-trend {
+  padding: 16px;
+}
+
+.fs-risk-trend__head {
+  margin-bottom: 10px;
+}
+
+.fs-risk-trend__head h2 {
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+.fs-risk-trend__head .fs-eyebrow {
+  font-size: 9px;
+}
+
+.fs-risk-charts .fs-risk-chart {
+  min-height: 280px;
+}
+
+.fs-risk-chart {
+  height: 280px;
+}
+
+.fs-risk-chart-note {
+  color: #7f8f83;
+  font-size: 9px;
+}
+
+.fs-risk-model {
+  gap: 16px;
+  padding: 16px;
+  margin: 0 0 12px;
+}
+
+.fs-risk-model h3 {
+  font-size: 14px;
+}
+
+.fs-risk-model__metrics {
+  gap: 6px;
+}
+
+.fs-risk-model__metrics > span {
+  padding: 7px 9px;
+  border: 1px solid rgba(233, 237, 227, 0.09);
+  border-radius: 9px;
+  background: rgba(233, 237, 227, 0.04);
+}
+
+.fs-risk-model__side {
+  padding-left: 16px;
+}
+
+.fs-risk-model__features {
+  color: #93a497;
+  font-size: 10.5px;
+}
+
+.fs-risk-manual {
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.fs-risk-manual .fs-risk-trend__head h2 {
+  font-size: 14px;
+}
+
+.fs-risk-manual .fs-risk-trend__empty {
+  font-size: 11px;
+}
+
+.fs-risk-normal-note {
+  margin: -2px 0 12px;
+  padding: 9px 12px;
+  border: 1px solid rgba(255, 135, 61, 0.18);
+  border-radius: 10px;
+  background: rgba(255, 135, 61, 0.06);
+  color: #d8c7a8;
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+.fs-risk-manual-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  margin: 0 0 12px;
+  border: 1px solid rgba(233, 237, 227, 0.09);
+  border-radius: 18px;
+  background: linear-gradient(180deg, #0e241a 0%, #0b1d15 100%);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.2);
+}
+
+.fs-risk-manual-card .fs-eyebrow {
+  color: #ffb27a;
+  font-size: 9px;
+}
+
+.fs-risk-manual-card h2 {
+  margin: 4px 0 0;
+  font-family: 'Plus Jakarta Sans', Manrope, sans-serif;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  color: #eef3e7;
+}
+
+.fs-risk-manual-card p {
+  margin: 6px 0 0;
+  max-width: 62ch;
+  font-size: 10.5px;
+  line-height: 1.6;
+  color: #93a497;
+}
+
+.fs-risk-manual-card code {
+  color: #dce6dc;
+}
+
+.fs-risk-manual-card__btn {
+  flex: none;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: #ff873d;
+  color: #13251d;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.fs-risk-manual-card__btn:hover {
+  background: #ff9c5c;
+}
+
+.fs-risk-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.fs-risk-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 10, 7, 0.76);
+  backdrop-filter: blur(6px);
+}
+
+.fs-risk-modal__panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(980px, 100%);
+  max-height: 88vh;
+  overflow: hidden;
+  border: 1px solid rgba(233, 237, 227, 0.12);
+  border-radius: 20px;
+  background: #0b1d15;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
+}
+
+.fs-risk-modal__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 22px 14px;
+  border-bottom: 1px solid rgba(233, 237, 227, 0.08);
+}
+
+.fs-risk-modal__head .fs-eyebrow {
+  color: #ffb27a;
+  font-size: 9px;
+}
+
+.fs-risk-modal__head h2 {
+  margin: 6px 0 0;
+  font-family: 'Plus Jakarta Sans', Manrope, sans-serif;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  color: #eef3e7;
+}
+
+.fs-risk-modal__head p {
+  margin: 6px 0 0;
+  max-width: 60ch;
+  font-size: 10.5px;
+  line-height: 1.6;
+  color: #93a497;
+}
+
+.fs-risk-modal__close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(233, 237, 227, 0.14);
+  border-radius: 9px;
+  background: rgba(233, 237, 227, 0.04);
+  color: #93a497;
+  cursor: pointer;
+}
+
+.fs-risk-modal__close:hover {
+  color: #eef3e7;
+}
+
+.fs-risk-modal__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 22px 20px;
+  scrollbar-color: #2a4636 #0b1d15;
+}
+
+.fs-risk-modal__body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.fs-risk-modal__body::-webkit-scrollbar-track {
+  background: #0b1d15;
+}
+
+.fs-risk-modal__body::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: #2a4636;
+}
+
+.fs-risk-modal .fs-risk-predict__groups {
+  max-height: none;
+  overflow: visible;
+}
+
+.fs-risk-modal .fs-risk-predict__actions {
+  position: sticky;
+  bottom: 0;
+  margin: 0 -22px -20px;
+  padding: 12px 22px;
+  background: #0b1d15;
+}
+
+@media (max-width: 1000px) {
+  .fs-risk-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .fs-risk-detail {
+    position: static;
+  }
+}
+
+@media (max-width: 900px) {
+  .fs-risk-charts {
+    grid-template-columns: 1fr;
+  }
+
+  .fs-risk-model {
+    grid-template-columns: 1fr;
+  }
+
+  .fs-risk-model__side {
+    padding-left: 0;
+    padding-top: 14px;
+    border-left: 0;
+    border-top: 1px solid rgba(233, 237, 227, 0.08);
+  }
+}
+
+@media (max-width: 700px) {
+  .fs-risk-hero {
+    display: block;
+    min-height: 0;
+    padding: 20px;
+  }
+
+  .fs-risk-hero h1 {
+    max-width: 100%;
+    font-size: 30px;
+  }
+
+  .fs-risk-hero__side {
+    position: relative;
+    z-index: 1;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 14px;
+  }
+
+  .fs-risk-kpis {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .fs-risk-tabs {
+    width: 100%;
+  }
+
+  .fs-risk-rank__legend,
+  .fs-risk-rank__row {
+    grid-template-columns: 20px minmax(90px, 1fr) 52px 38px auto;
+    gap: 7px;
+  }
+
+  .fs-risk-manual-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .fs-risk-manual-card__btn {
+    width: 100%;
+  }
+
+  .fs-risk-modal {
+    padding: 0;
+  }
+
+  .fs-risk-modal__panel {
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+
+  .fs-risk-modal__head {
+    padding: 16px;
+  }
+
+  .fs-risk-modal__body {
+    padding: 14px 16px 18px;
+  }
+
+  .fs-risk-modal .fs-risk-predict__actions {
+    margin: 0 -16px -18px;
+    padding: 12px 16px;
+  }
+}

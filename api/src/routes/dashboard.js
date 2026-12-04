@@ -1,7 +1,8 @@
 ﻿const { app } = require('@azure/functions');
 const { query } = require('../db.js');
-const { getQuery, ok, serverError, toDateString, toIsoString, toNumber } = require('../http.js');
+const { getQuery, json, ok, serverError, toDateString, toIsoString, toNumber } = require('../http.js');
 const { loadGoldDashboardRows } = require('../shared/dashboard.js');
+const { authorize } = require('../shared/swaAuth.js');
 
 const CACHE_TTL_MS = 60_000;
 let cache = { at: 0, payload: null };
@@ -339,6 +340,9 @@ async function loadSynapseRows() {
 }
 
 async function dashboardHandler(request) {
+  const access = authorize(request, ['pemerintah', 'admin']);
+  if (!access.ok) return json(access.status, { error: access.error });
+
   try {
       const forceRefresh = getQuery(request, 'refresh') === '1';
       if (!forceRefresh && cache.payload && Date.now() - cache.at < CACHE_TTL_MS) {

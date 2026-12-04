@@ -18,6 +18,8 @@
 - Data terakhir: **2026-11-30** (snapshot). Model **tidak** update otomatis setiap hari.
 - `POST /api/predict` **butuh function key** dan **bukan untuk browser** — jangan dipanggil dari frontend.
 - Kalau endpoint gagal/timeout, tampilkan status **“belum aktif”**. Jangan mengarang angka.
+- Di web GeoRisk, `/api/ml/series` publik dibatasi **30 hari**. Data lebih besar wajib lewat
+  `/api/ext/*` dengan token 12 jam (registrasi memakai registration key).
 
 ---
 

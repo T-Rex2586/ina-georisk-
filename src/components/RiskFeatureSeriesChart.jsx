@@ -69,7 +69,7 @@ export default function RiskFeatureSeriesChart({ province, endDate, days = 30 })
         datasets: [
           {
             type: 'bar',
-            label: 'Hotspot count',
+            label: 'Jumlah hotspot',
             data: points.map((point) => point.hotspot_count),
             backgroundColor: alpha(CHART_THEME.amber, 0.55),
             borderRadius: 3,
@@ -77,7 +77,7 @@ export default function RiskFeatureSeriesChart({ province, endDate, days = 30 })
             yAxisID: 'y'
           },
           {
-            label: 'Scar pixels 30d',
+            label: 'Bekas terbakar 30 hari',
             data: points.map((point) => point.scar_pixels_30d),
             borderColor: CHART_THEME.teal,
             backgroundColor: alpha(CHART_THEME.teal, 0.12),
@@ -87,7 +87,7 @@ export default function RiskFeatureSeriesChart({ province, endDate, days = 30 })
             yAxisID: 'y'
           },
           {
-            label: 'FRP max',
+            label: 'FRP maks',
             data: points.map((point) => point.frp_max),
             borderColor: CHART_THEME.coral,
             backgroundColor: alpha(CHART_THEME.coral, 0.12),
@@ -121,13 +121,13 @@ export default function RiskFeatureSeriesChart({ province, endDate, days = 30 })
             position: 'left',
             ticks: { color: CHART_THEME.axis },
             grid: { color: CHART_THEME.grid },
-            title: { display: true, text: 'Hotspot / Scar', color: CHART_THEME.muted }
+            title: { display: true, text: 'Hotspot / bekas terbakar', color: CHART_THEME.muted }
           },
           y1: {
             position: 'right',
             ticks: { color: CHART_THEME.axis },
             grid: { drawOnChartArea: false },
-            title: { display: true, text: 'FRP max', color: CHART_THEME.muted }
+            title: { display: true, text: 'FRP maks', color: CHART_THEME.muted }
           }
         }
       }
@@ -146,7 +146,7 @@ export default function RiskFeatureSeriesChart({ province, endDate, days = 30 })
   }
 
   if (state.loading) {
-    return <p className="fs-risk-trend__empty">Memuat fitur harianâ€¦</p>;
+    return <p className="fs-risk-trend__empty">Memuat fitur harian…</p>;
   }
 
   if (!state.data?.points?.length) {

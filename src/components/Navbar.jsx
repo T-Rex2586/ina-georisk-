@@ -7,20 +7,24 @@ const links = [
   { to: '/', label: 'Beranda', end: true },
   { to: '/peta', label: 'Peta' },
   { to: '/risiko', label: 'Prediksi' },
-  { to: '/dashboard', label: 'Dashboard', restricted: true }
+  { to: '/dashboard', label: 'Dashboard', restricted: true },
+  { to: '/admin', label: 'Admin', adminOnly: true }
 ];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, hasRole } = useAuth();
   const overHero = pathname === '/';
+  const canDashboard = isAuthenticated && hasRole(['pemerintah', 'admin']);
+  const canAdmin = isAuthenticated && hasRole('admin');
+  const visibleLinks = links.filter(link => !link.adminOnly || canAdmin);
 
   return (
     <header className={`fs-nav fs-nav--pills ${overHero ? 'fs-nav--hero' : 'fs-nav--solid'}`}>
       <div className="fs-nav__inner">
         <nav className="fs-nav__links" aria-label="Navigasi utama">
-          {links.map(link => (
+          {visibleLinks.map(link => (
             <NavLink
               key={link.to}
               to={link.to}
@@ -28,7 +32,7 @@ export default function Navbar() {
               className={({ isActive }) => `fs-nav__link ${isActive ? 'is-active' : ''}`}
             >
               {link.label}
-              {link.restricted && !isAuthenticated && (
+              {link.restricted && !canDashboard && (
                 <LockKeyhole size={11} aria-label="Perlu login" />
               )}
             </NavLink>
@@ -48,7 +52,7 @@ export default function Navbar() {
 
       {open && (
         <div className="fs-nav__mobile">
-          {links.map(link => (
+          {visibleLinks.map(link => (
             <NavLink
               key={link.to}
               to={link.to}
@@ -57,7 +61,7 @@ export default function Navbar() {
               onClick={() => setOpen(false)}
             >
               {link.label}
-              {link.restricted && !isAuthenticated && (
+              {link.restricted && !canDashboard && (
                 <LockKeyhole size={12} aria-label="Perlu login" />
               )}
             </NavLink>
