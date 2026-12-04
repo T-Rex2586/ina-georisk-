@@ -5,7 +5,7 @@
 **Workspace:** `georisk-ml-ws` (`rg-georisk`, East Asia)
 **Pipeline:** `georisk-retrain-pipeline`
 **Schedule:** `georisk-retrain-monthly`
-**Model aktif:** `lgbm-province-lean-20261204T055403Z`
+**Model aktif:** `lgbm-province-lean-20261204T060854Z` (schedule trigger test)
 
 ---
 
@@ -95,12 +95,13 @@ Function App
 |---|---|
 | Manual command job `frosty_cherry_lxmt3lvwkj` | **Completed** |
 | Pipeline job `eager_actor_ps19jbvkwq` | **Completed** |
+| Schedule trigger `georisk-retrain-monthly-dfb640d6-a1e5-4c00-940a-fb3c419d1297` | **Completed** |
 | Test PR-AUC | **0,9079** (sama dengan model lokal) |
 | Lift test | **2,554×** |
 | Brier test | **0,0847** |
 | Top-5/hari precision / recall | **0,8819 / 0,3265** |
 | Top-10/hari precision / recall | **0,7843 / 0,5807** |
-| Promosi | kandidat `20261204T055403Z` dipromosikan |
+| Promosi | kandidat `20261204T060854Z` dipromosikan lewat schedule trigger |
 
 Catatan: test prevalence 35,5% vs validasi 2,4%; PR-AUC 0,9079 tidak boleh
 dibaca sebagai performa pada prevalence operasional. Lift 2,554× dan top-k
@@ -111,8 +112,8 @@ adalah klaim yang lebih jujur.
 | Uji | Hasil |
 |---|---|
 | `GET /api/health` | 200; `model_pointer=models/province-d0d2/current.json` |
-| `GET /api/risk/latest` | 200; 38 provinsi; `model_version=lgbm-province-lean-20261204T055403Z` |
-| Pointer berubah tanpa restart | Terbukti: health berubah dari `lean-20261204` ke `20261204T055403Z` |
+| `GET /api/risk/latest` | 200; 38 provinsi; `model_version=lgbm-province-lean-20261204T060854Z` |
+| Pointer berubah tanpa restart | Terbukti dua kali: `lean-20261204` → `...055403Z` → `...060854Z` |
 | Deploy | `--build-remote true` berhasil; zip tanpa remote build → 404 |
 
 ---
@@ -153,8 +154,8 @@ az functionapp deployment source config-zip `
 | Pointer model + champion metrics | ✅ |
 | Function App membaca pointer + refresh 300 detik | ✅ |
 | Deploy Function App dengan remote build | ✅ |
-| Schedule bulanan | ✅ |
-| Endpoint memakai model hasil retraining | ✅ (diuji) |
+| Schedule bulanan + trigger manual | ✅ |
+| Endpoint memakai model hasil retraining | ✅ (diuji, termasuk refresh pointer) |
 | Dokumentasi + decision log | ✅ |
 
 ## 7. Yang belum selesai
@@ -169,7 +170,7 @@ az functionapp deployment source config-zip `
 | Monitoring drift & performa | Belum ada alert | Job monitoring bulanan + metrik drift + evaluasi scar |
 | Serving bundle harian | `latest.parquet` masih 2026-11-30 | Batch harian untuk `gold_v2/_serving` |
 | Multi-step pipeline | Pipeline saat ini satu step | Selesaikan penanganan output Azure ML atau gunakan Blob handoff dengan dependency eksplisit |
-| Schedule pertama | Belum pernah fired | Akan berjalan 2026-12-10 02.00 WIB |
+| Jadwal otomatis pertama | Trigger manual sudah diuji; jadwal kalender berikutnya 2026-12-10 02.00 WIB | Pantau run pertama |
 | CORS `*` | Terbuka untuk demo | Batasi ke origin web produksi |
 | MCD64A1 gap | 2023-09, 2025-05/08/09/10 hilang; 2024-07/2025-07 parsial | Backfill/quality flag sebelum data refresh |
 
@@ -188,6 +189,6 @@ az functionapp deployment source config-zip `
 
 - Retraining otomatis saat ini berarti **model** otomatis, bukan **data** otomatis.
 - Metrik test tetap prevalence-inflated; gunakan lift/top-k untuk klaim operasional.
-- Schedule belum diuji fired; trigger manual sudah diuji lewat pipeline job.
+- Trigger schedule manual sudah diuji; jadwal kalender pertama 2026-12-10 02.00 WIB.
 - Biaya: cluster min 0, tetapi setiap run menyalakan `Standard_DS3_v2` selama beberapa menit.
 - Model registry belum dipakai; lineage hanya dari `metrics.json` + `metadata.json` di Blob.

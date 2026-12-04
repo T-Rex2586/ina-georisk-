@@ -1,6 +1,6 @@
-# Handoff Frontend — GeoRisk D–D+2 (Model Lean)
+﻿# Handoff Frontend â€” GeoRisk Dâ€“D+2 (Model Lean)
 
-**Model:** LightGBM lean provinsi, target **D–D+2** (hotspot kuat/sedang + scar MCD64A1).
+**Model:** LightGBM lean provinsi, target **Dâ€“D+2** (hotspot kuat/sedang + scar MCD64A1).
 **Tanggal model:** 2026-12-04
 **Status:** endpoint Azure Function App aktif.
 
@@ -37,7 +37,7 @@ VITE_SHOW_MLOPS=true
 | GET | `/api/provinces` | 38 provinsi + centroid |
 | GET | `/api/risk/latest` | 38 provinsi + probability/rank/tier |
 | GET | `/api/risk/latest?province=Riau` | filter satu provinsi |
-| GET | `/api/risk?province=33` | **adapter UI**: skor 0–100 + level + drivers |
+| GET | `/api/risk?province=33` | **adapter UI**: skor 0â€“100 + level + drivers |
 | GET | `/api/model/meta` | versi model, metrik, fitur |
 | GET | `/api/risk/history?province=Riau&days=30` | riwayat 30 hari |
 | GET | `/api/series?province=Riau&metrics=hotspot_count,frp_max` | data grafik |
@@ -53,7 +53,7 @@ VITE_SHOW_MLOPS=true
 {
   "valid_date": "2026-11-30",
   "horizon": "D0-D2",
-  "model_version": "lgbm-province-lean-20261204T055403Z",
+  "model_version": "lgbm-province-lean-20261204T060854Z",
   "topk": {"siaga": 5, "waspada": 10, "min_probability_siaga": 0.1, "min_probability_waspada": 0.05},
   "count": 38,
   "predictions": [
@@ -74,8 +74,8 @@ VITE_SHOW_MLOPS=true
 meng-hardcode nilai ini. Ambang top-k tetap 5/10.
 
 Tier:
-- `SIAGA`: rank 1–5 dan probability ≥ 0,10.
-- `WASPADA`: rank 6–10 dan probability ≥ 0,05.
+- `SIAGA`: rank 1â€“5 dan probability â‰¥ 0,10.
+- `WASPADA`: rank 6â€“10 dan probability â‰¥ 0,05.
 - `NORMAL`: lainnya.
 
 `risk_flag = 1` hanya untuk SIAGA.
@@ -95,7 +95,7 @@ Adapter untuk komponen UI lama (`RiskScoreCard`):
     "drivers": [{"label": "days_since_scar", "weight": 0.333}],
     "model": {
       "name": "lgbm-province-lean",
-      "version": "lgbm-province-lean-20261204T055403Z",
+      "version": "lgbm-province-lean-20261204T060854Z",
       "trainedAt": null
     }
   },
@@ -108,8 +108,8 @@ Adapter untuk komponen UI lama (`RiskScoreCard`):
 ```json
 {
   "data": {
-    "version": "lgbm-province-lean-20261204T055403Z",
-    "trainedAt": "2026-12-04T05:54:03+00:00",
+    "version": "lgbm-province-lean-20261204T060854Z",
+    "trainedAt": "2026-12-04T06:08:54+00:00",
     "trainRows": null,
     "metrics": {"pr_auc": 0.9079, "roc_auc": 0.9474, "brier": 0.0847},
     "features": ["n_night", "frp_mean", "scar_pixels_cum", "..."],
@@ -137,7 +137,7 @@ if (mlopsEnabled) {
 ```js
 {
   province: null,
-  score: 0.1,            // 0–100
+  score: 0.1,            // 0â€“100
   level: 'rendah',       // rendah/sedang/tinggi/ekstrem
   confidence: 0.0012,
   horizonDays: 3,
@@ -160,3 +160,4 @@ if (mlopsEnabled) {
 - Jangan memakai ambang probabilitas tetap; gunakan tier/top-k.
 - Jangan menaruh function key Azure di frontend.
 - CORS saat ini `*` untuk demo; batasi ke domain web sebelum produksi.
+

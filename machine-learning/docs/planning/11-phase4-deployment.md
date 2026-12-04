@@ -2,7 +2,7 @@
 
 **Status:** SELESAI
 **Tanggal:** 2026-12-04
-**Model:** pointer `models/province-d0d2/current.json` (aktif: `lgbm-province-lean-20261204T055403Z`)
+**Model:** pointer `models/province-d0d2/current.json` (aktif: `lgbm-province-lean-20261204T060854Z`)
 **Endpoint:** `https://georisk-province-func.azurewebsites.net`
 
 ---
@@ -146,7 +146,7 @@ src/training/preprocess.py
 | Uji | Hasil |
 |---|---|
 | `GET /api/health` | 200, `model_pointer` + `model_path` benar |
-| `GET /api/risk/latest` | 200, 38 provinsi, `model_version=lgbm-province-lean-20261204T055403Z` |
+| `GET /api/risk/latest` | 200, 38 provinsi, `model_version=lgbm-province-lean-20261204T060854Z` |
 | `GET /api/risk?province=33` | 200, Jawa Tengah, score/level/drivers |
 | `GET /api/model/meta` | 200, PR-AUC 0,9079, ROC 0,9474, Brier 0,0847 |
 | `POST /api/predict` (38 baris, 2026-07-01) | 200, top-5 SIAGA |
