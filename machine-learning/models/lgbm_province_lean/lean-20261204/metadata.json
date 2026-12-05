@@ -43,5 +43,6 @@
     "precip_7d",
     "dry_days_7d"
   ],
-  "calibration": "isotonic"
+  "calibration": "isotonic",
+  "model_version": "lgbm-province-lean-20261204"
 }

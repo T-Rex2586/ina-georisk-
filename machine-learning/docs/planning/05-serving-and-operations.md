@@ -84,14 +84,17 @@ Ambang awal:
 
 ## 5. Retrain
 
-- **Bulanan** setelah scar bulan sebelumnya tersedia.
+- **Bulanan** tanggal 10 pukul 02.00 WIB setelah scar bulan sebelumnya tersedia.
 - **Setelah musim kebakaran** (Nov–Des) untuk evaluasi tahunan.
-- Promosi hanya jika:
-  - ΔPR-AUC valid ≥ +0,01,
-  - Brier tidak memburuk,
-  - tidak ada regresi event recall,
-  - test window baru (belum dilihat).
-- Simpan versi lama untuk rollback.
+- Implementasi: Azure ML pipeline `georisk-retrain-pipeline`, schedule
+  `georisk-retrain-monthly` (lihat `12-phase5-automated-retraining.md`).
+- Promosi non-inferiority (D-026):
+  - PR-AUC kandidat ≥ champion − 0,005,
+  - Brier kandidat ≤ champion + 0,005,
+  - PR-AUC kandidat ≥ 0,5.
+- Model baru ditulis ke `models/province-d0d2/<run_id>/`; `current.json` menjadi
+  pointer serving dan `champion.json` menyimpan metrik champion.
+- Simpan versi lama untuk rollback; Function App memuat ulang pointer ≤300 detik.
 
 ---
 
@@ -142,6 +145,8 @@ Jika 2 minggu: same-day + D–D+2, 29 fitur, LR + LightGBM, tanpa spatial holdou
 
 - Simpan model versi sebelumnya.
 - Jika endpoint error >1% atau kalibrasi memburuk, kembalikan versi sebelumnya.
+- Rollback serving: ubah `models/province-d0d2/current.json` ke run lama;
+  Function App memuat ulang ≤300 detik.
 - Catat insiden di `docs/planning/06-decisions.md`.
 
 ---

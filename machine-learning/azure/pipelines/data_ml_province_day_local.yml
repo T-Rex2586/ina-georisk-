@@ -1,0 +1,6 @@
+$schema: https://azuremlschemas.azureedge.net/latest/data.schema.json
+name: ml-province-day-local
+version: "1"
+description: Gold v2 ml_province_day (upload lokal ke workspace storage)
+type: uri_file
+path: ../../data/processed/gold_v2/ml_province_day/ml_province_day.parquet

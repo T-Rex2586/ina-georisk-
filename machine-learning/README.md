@@ -13,7 +13,7 @@ Retraining berikutnya berjalan otomatis di Azure.
 |---|---|---|
 | A | Lokal | unduh dataset, validasi, EDA, preprocessing, training, evaluasi, pilih model |
 | B | Azure | registrasi model, inference environment, scoring script, managed online endpoint |
-| C | Azure | retraining otomatis: Function App -> Azure ML Pipeline -> Compute Cluster -> registry |
+| C | Azure | retraining otomatis model: Azure ML Pipeline -> Compute Cluster -> Blob pointer -> Function App (rebuild data belum otomatis) |
 
 Data platform (bronze -> silver -> gold) sudah berjalan di Azure Synapse dan **tidak diubah**
 oleh repo ini. Notebook dan pipeline-nya tetap menjadi tanggung jawab platform data.

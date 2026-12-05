@@ -1,0 +1,24 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+type: command
+experiment_name: georisk-ingestion
+display_name: georisk-daily-ingestion
+description: Fetch FIRMS/MCD64A1/Open-Meteo ke Bronze dan upload ke Azure
+code: ../../
+command: >-
+  python -m scripts.run_daily_ingestion
+  --slot $SLOT
+  --start $START
+  --end $END
+environment: azureml:georisk-training-env@latest
+compute: azureml:georisk-cluster
+environment_variables:
+  AZURE_SUBSCRIPTION_ID: b7670f23-7ad3-4147-85b1-09f967f42021
+  AZURE_RESOURCE_GROUP: rg-georisk
+  AZURE_STORAGE_ACCOUNT: georisk
+  AZURE_BRONZE_CONTAINER: bronze
+  DATA_DIR: /tmp/georisk-data
+  ARTIFACT_DIR: /tmp/georisk-artifacts
+  LOG_DIR: /tmp/georisk-logs
+  SLOT: "2026/12/04/0600"
+  START: "2026-12-04"
+  END: "2026-12-04"
