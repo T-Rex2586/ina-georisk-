@@ -1,0 +1,24 @@
+{
+  "properties": {
+    "type": "ScheduleTrigger",
+    "typeProperties": {
+      "recurrence": {
+        "frequency": "Day",
+        "interval": 1,
+        "startTime": "2026-12-04T23:00:00Z",
+        "timeZone": "SE Asia Standard Time"
+      }
+    },
+    "pipelines": [
+      {
+        "pipelineReference": {
+          "referenceName": "pl_bronze_to_silver_to_gold",
+          "type": "PipelineReference"
+        },
+        "parameters": {
+          "run_slot": "@formatDateTime(convertTimeZone(trigger().scheduledTime, 'UTC', 'SE Asia Standard Time'), 'yyyy/MM/dd/0600')"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+name: Deploy Province Function App
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, feat/merge-all]
+    paths:
+      - "machine-learning/azure/functions/**"
+      - "machine-learning/src/deployment/**"
+      - "machine-learning/src/training/preprocess.py"
+      - "machine-learning/azure/pipelines/env.yml"
+      - ".github/workflows/deploy-function.yml"
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: machine-learning
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Azure login (OIDC)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install build dependencies
+        run: pip install pydantic-settings python-dotenv
+
+      - name: Build Function App zip
+        run: python -m scripts.build_functionapp
+
+      - name: Deploy zip (remote build)
+        run: |
+          az functionapp deployment source config-zip \
+            -g rg-georisk \
+            -n georisk-province-func \
+            --src build/functionapp_v2.zip \
+            --build-remote true
+
+      - name: Verify health
+        run: |
+          for attempt in $(seq 1 20); do
+            if curl -fsS https://georisk-province-func.azurewebsites.net/api/health; then
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1

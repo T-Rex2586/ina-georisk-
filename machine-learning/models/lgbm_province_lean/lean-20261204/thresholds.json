@@ -1,5 +1,7 @@
 {
   "topk_siaga": 5,
   "topk_waspada": 10,
-  "note": "Top-k provinsi per hari; lebih stabil dari ambang probabilitas lintas musim."
+  "note": "Top-k provinsi per hari; lebih stabil dari ambang probabilitas lintas musim.",
+  "min_probability_siaga": 0.1,
+  "min_probability_waspada": 0.05
 }

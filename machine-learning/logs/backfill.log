@@ -520,3 +520,20 @@ RuntimeError: Permintaan gagal setelah 4 percobaan: HTTP 429
 2026-12-04 08:56:37 | INFO    | train | Run: 20261204T015629Z
 2026-12-04 08:56:37 | INFO    | train | Valid PR-AUC 0.5052 | Test PR-AUC 0.4824 | ROC-AUC 0.4694
 2026-12-04 08:56:37 | INFO    | train | Baseline hotspot-only test PR-AUC 0.4882
+2026-12-04 10:48:34 | INFO    | labels | Label: 10 baris; y_d1=0.222, y_d3=0.714
+2026-12-04 10:48:34 | INFO    | labels | Label: 6 baris; y_d3=0.667
+2026-12-04 10:48:34 | INFO    | merge | air_quality: 3 baris (duplikat dibuang: 1)
+2026-12-04 10:48:34 | INFO    | merge | firms: 2 baris (duplikat dibuang: 0)
+2026-12-04 10:48:34 | INFO    | silver | air_quality: 2 baris (0 duplikat), 1 partisi
+2026-12-04 10:48:35 | INFO    | silver | weather: 2 baris (0 duplikat), 1 partisi
+2026-12-04 10:48:35 | INFO    | silver | firms: 1 baris (0 duplikat), 1 partisi
+2026-12-04 10:48:35 | INFO    | silver | mcd_burned_scar: 1 baris (0 duplikat), 1 partisi
+2026-12-04 10:48:35 | INFO    | firms_silver | FIRMS bersih: 3 baris, 1 unassigned, 1 nearest
+2026-12-04 10:48:35 | INFO    | openmeteo_daily | Weather daily: 1 baris, 1 provinsi, complete 100.0%
+2026-12-04 10:48:35 | INFO    | openmeteo_daily | AQ daily: 1 baris, 1 provinsi, complete 100.0%
+2026-12-04 10:48:36 | INFO    | train | Split: {"train": {"rows": 116, "start": "2023-01-01", "end": "2023-02-27", "positives": 58}, "valid": {"rows": 60, "start": "2023-03-01", "end": "2023-03-30", "positives": 30}, "test": {"rows": 60, "start": "2023-04-01", "end": "2023-04-30", "positives": 30}}
+2026-12-04 10:48:36 | INFO    | train | Menjalankan baseline...
+2026-12-04 10:48:36 | INFO    | train | Tuning {} -> PR-AUC 0.5052 Brier 0.2500
+2026-12-04 10:48:44 | INFO    | train | Run: 20261204T034836Z
+2026-12-04 10:48:44 | INFO    | train | Valid PR-AUC 0.5052 | Test PR-AUC 0.4824 | ROC-AUC 0.4694
+2026-12-04 10:48:44 | INFO    | train | Baseline hotspot-only test PR-AUC 0.4882

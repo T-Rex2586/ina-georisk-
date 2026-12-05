@@ -143,6 +143,7 @@ def main(argv: list[str] | None = None) -> int:
         {
             "created_at": utc_now_iso(),
             "model": "lightgbm-lean",
+            "model_version": "lgbm-province-lean-20261204",
             "excluded_features": ["hotspot_count", "province"],
             "dataset": args.dataset,
             "config": args.config,
