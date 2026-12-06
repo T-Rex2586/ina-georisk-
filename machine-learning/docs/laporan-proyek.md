@@ -77,7 +77,11 @@ FASE C — OTOMATIS (6B)
 - **Promosi:** kandidat dengan hash data sama atau metrik inferior tidak dipromosikan.
 - **Jadwal bulanan lama:** `georisk-retrain-monthly` dinonaktifkan agar tidak
   mempromosikan model redundant sebelum label baru; jalur produksi adalah workflow
-  harian bergate (aktif setelah push ke `dev`).
+  harian bergate (aktif setelah push ke `dev`/`main`).
+- **Label MCD64A1:** snapshot scar di-seed dan tidak diperbarui job fitur harian.
+  Saat label baru tersedia, rebuild coverage → tiles → scar dari metadata Bronze
+  terbaru, lalu jalankan `seed_feature_snapshot --confirm --overwrite`; gate baru
+  akan melihat `latest_label_complete_date` yang lebih baru.
 - **Verifikasi 2026-12-06:** job fitur `20261206T0820Z-6b-manual` menghasilkan
   54.568 baris, 35 fitur, validasi 15/15, data terakhir 2026-12-06, label terakhir
   2026-09-21. Gate hanya gagal di `new_labels` (belum ada label MCD64A1 baru).
