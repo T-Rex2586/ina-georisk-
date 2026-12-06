@@ -1,0 +1,591 @@
+{
+  "slot": "2023/01/01/0000",
+  "range": {
+    "start": "2023-01-01",
+    "end": "2026-11-30"
+  },
+  "radius_km": 50.0,
+  "provinces": 38,
+  "province_days": 54340,
+  "positive_days": 5874,
+  "positive_rate": 0.1081,
+  "hotspots": 253597,
+  "per_month": [
+    {
+      "month": "2023-01",
+      "province_days": 1178,
+      "positive_days": 39,
+      "rate": 0.0331
+    },
+    {
+      "month": "2023-02",
+      "province_days": 1064,
+      "positive_days": 28,
+      "rate": 0.0263
+    },
+    {
+      "month": "2023-03",
+      "province_days": 1178,
+      "positive_days": 78,
+      "rate": 0.0662
+    },
+    {
+      "month": "2023-04",
+      "province_days": 1140,
+      "positive_days": 88,
+      "rate": 0.0772
+    },
+    {
+      "month": "2023-05",
+      "province_days": 1178,
+      "positive_days": 104,
+      "rate": 0.0883
+    },
+    {
+      "month": "2023-06",
+      "province_days": 1140,
+      "positive_days": 131,
+      "rate": 0.1149
+    },
+    {
+      "month": "2023-07",
+      "province_days": 1178,
+      "positive_days": 148,
+      "rate": 0.1256
+    },
+    {
+      "month": "2023-08",
+      "province_days": 1178,
+      "positive_days": 280,
+      "rate": 0.2377
+    },
+    {
+      "month": "2023-09",
+      "province_days": 1140,
+      "positive_days": 356,
+      "rate": 0.3123
+    },
+    {
+      "month": "2023-10",
+      "province_days": 1178,
+      "positive_days": 330,
+      "rate": 0.2801
+    },
+    {
+      "month": "2023-11",
+      "province_days": 1140,
+      "positive_days": 164,
+      "rate": 0.1439
+    },
+    {
+      "month": "2023-12",
+      "province_days": 1178,
+      "positive_days": 111,
+      "rate": 0.0942
+    },
+    {
+      "month": "2024-01",
+      "province_days": 1178,
+      "positive_days": 63,
+      "rate": 0.0535
+    },
+    {
+      "month": "2024-02",
+      "province_days": 1102,
+      "positive_days": 68,
+      "rate": 0.0617
+    },
+    {
+      "month": "2024-03",
+      "province_days": 1178,
+      "positive_days": 73,
+      "rate": 0.062
+    },
+    {
+      "month": "2024-04",
+      "province_days": 1140,
+      "positive_days": 75,
+      "rate": 0.0658
+    },
+    {
+      "month": "2024-05",
+      "province_days": 1178,
+      "positive_days": 74,
+      "rate": 0.0628
+    },
+    {
+      "month": "2024-06",
+      "province_days": 1140,
+      "positive_days": 73,
+      "rate": 0.064
+    },
+    {
+      "month": "2024-07",
+      "province_days": 1178,
+      "positive_days": 144,
+      "rate": 0.1222
+    },
+    {
+      "month": "2024-08",
+      "province_days": 1178,
+      "positive_days": 157,
+      "rate": 0.1333
+    },
+    {
+      "month": "2024-09",
+      "province_days": 1140,
+      "positive_days": 196,
+      "rate": 0.1719
+    },
+    {
+      "month": "2024-10",
+      "province_days": 1178,
+      "positive_days": 165,
+      "rate": 0.1401
+    },
+    {
+      "month": "2024-11",
+      "province_days": 1140,
+      "positive_days": 84,
+      "rate": 0.0737
+    },
+    {
+      "month": "2024-12",
+      "province_days": 1178,
+      "positive_days": 24,
+      "rate": 0.0204
+    },
+    {
+      "month": "2025-01",
+      "province_days": 1178,
+      "positive_days": 34,
+      "rate": 0.0289
+    },
+    {
+      "month": "2025-02",
+      "province_days": 1064,
+      "positive_days": 27,
+      "rate": 0.0254
+    },
+    {
+      "month": "2025-03",
+      "province_days": 1178,
+      "positive_days": 44,
+      "rate": 0.0374
+    },
+    {
+      "month": "2025-04",
+      "province_days": 1140,
+      "positive_days": 47,
+      "rate": 0.0412
+    },
+    {
+      "month": "2025-05",
+      "province_days": 1178,
+      "positive_days": 62,
+      "rate": 0.0526
+    },
+    {
+      "month": "2025-06",
+      "province_days": 1140,
+      "positive_days": 50,
+      "rate": 0.0439
+    },
+    {
+      "month": "2025-07",
+      "province_days": 1178,
+      "positive_days": 140,
+      "rate": 0.1188
+    },
+    {
+      "month": "2025-08",
+      "province_days": 1178,
+      "positive_days": 122,
+      "rate": 0.1036
+    },
+    {
+      "month": "2025-09",
+      "province_days": 1140,
+      "positive_days": 107,
+      "rate": 0.0939
+    },
+    {
+      "month": "2025-10",
+      "province_days": 1178,
+      "positive_days": 108,
+      "rate": 0.0917
+    },
+    {
+      "month": "2025-11",
+      "province_days": 1140,
+      "positive_days": 46,
+      "rate": 0.0404
+    },
+    {
+      "month": "2025-12",
+      "province_days": 1178,
+      "positive_days": 28,
+      "rate": 0.0238
+    },
+    {
+      "month": "2026-01",
+      "province_days": 1178,
+      "positive_days": 42,
+      "rate": 0.0357
+    },
+    {
+      "month": "2026-02",
+      "province_days": 1064,
+      "positive_days": 38,
+      "rate": 0.0357
+    },
+    {
+      "month": "2026-03",
+      "province_days": 1178,
+      "positive_days": 91,
+      "rate": 0.0772
+    },
+    {
+      "month": "2026-04",
+      "province_days": 1140,
+      "positive_days": 72,
+      "rate": 0.0632
+    },
+    {
+      "month": "2026-05",
+      "province_days": 1178,
+      "positive_days": 66,
+      "rate": 0.056
+    },
+    {
+      "month": "2026-06",
+      "province_days": 1140,
+      "positive_days": 101,
+      "rate": 0.0886
+    },
+    {
+      "month": "2026-07",
+      "province_days": 1178,
+      "positive_days": 228,
+      "rate": 0.1935
+    },
+    {
+      "month": "2026-08",
+      "province_days": 1178,
+      "positive_days": 419,
+      "rate": 0.3557
+    },
+    {
+      "month": "2026-09",
+      "province_days": 1140,
+      "positive_days": 440,
+      "rate": 0.386
+    },
+    {
+      "month": "2026-10",
+      "province_days": 1178,
+      "positive_days": 363,
+      "rate": 0.3081
+    },
+    {
+      "month": "2026-11",
+      "province_days": 1140,
+      "positive_days": 146,
+      "rate": 0.1281
+    }
+  ],
+  "per_province": [
+    {
+      "province": "Sulawesi Tenggara",
+      "province_days": 1430,
+      "positive_days": 622,
+      "rate": 0.435
+    },
+    {
+      "province": "DI Yogyakarta",
+      "province_days": 1430,
+      "positive_days": 308,
+      "rate": 0.2154
+    },
+    {
+      "province": "Papua Selatan",
+      "province_days": 1430,
+      "positive_days": 285,
+      "rate": 0.1993
+    },
+    {
+      "province": "Jawa Timur",
+      "province_days": 1430,
+      "positive_days": 272,
+      "rate": 0.1902
+    },
+    {
+      "province": "Jawa Barat",
+      "province_days": 1430,
+      "positive_days": 265,
+      "rate": 0.1853
+    },
+    {
+      "province": "Kalimantan Selatan",
+      "province_days": 1430,
+      "positive_days": 265,
+      "rate": 0.1853
+    },
+    {
+      "province": "Kepulauan Bangka Belitung",
+      "province_days": 1430,
+      "positive_days": 254,
+      "rate": 0.1776
+    },
+    {
+      "province": "Nusa Tenggara Timur",
+      "province_days": 1430,
+      "positive_days": 252,
+      "rate": 0.1762
+    },
+    {
+      "province": "Kalimantan Barat",
+      "province_days": 1430,
+      "positive_days": 251,
+      "rate": 0.1755
+    },
+    {
+      "province": "Sumatera Selatan",
+      "province_days": 1430,
+      "positive_days": 245,
+      "rate": 0.1713
+    },
+    {
+      "province": "Kalimantan Timur",
+      "province_days": 1430,
+      "positive_days": 217,
+      "rate": 0.1517
+    },
+    {
+      "province": "Kalimantan Tengah",
+      "province_days": 1430,
+      "positive_days": 213,
+      "rate": 0.149
+    },
+    {
+      "province": "Banten",
+      "province_days": 1430,
+      "positive_days": 212,
+      "rate": 0.1483
+    },
+    {
+      "province": "Sulawesi Utara",
+      "province_days": 1430,
+      "positive_days": 212,
+      "rate": 0.1483
+    },
+    {
+      "province": "Maluku Utara",
+      "province_days": 1430,
+      "positive_days": 195,
+      "rate": 0.1364
+    },
+    {
+      "province": "Jawa Tengah",
+      "province_days": 1430,
+      "positive_days": 170,
+      "rate": 0.1189
+    },
+    {
+      "province": "Jambi",
+      "province_days": 1430,
+      "positive_days": 166,
+      "rate": 0.1161
+    },
+    {
+      "province": "Kalimantan Utara",
+      "province_days": 1430,
+      "positive_days": 139,
+      "rate": 0.0972
+    },
+    {
+      "province": "Sulawesi Selatan",
+      "province_days": 1430,
+      "positive_days": 137,
+      "rate": 0.0958
+    },
+    {
+      "province": "Papua Pegunungan",
+      "province_days": 1430,
+      "positive_days": 126,
+      "rate": 0.0881
+    },
+    {
+      "province": "Bengkulu",
+      "province_days": 1430,
+      "positive_days": 120,
+      "rate": 0.0839
+    },
+    {
+      "province": "DKI Jakarta",
+      "province_days": 1430,
+      "positive_days": 114,
+      "rate": 0.0797
+    },
+    {
+      "province": "Riau",
+      "province_days": 1430,
+      "positive_days": 96,
+      "rate": 0.0671
+    },
+    {
+      "province": "Gorontalo",
+      "province_days": 1430,
+      "positive_days": 89,
+      "rate": 0.0622
+    },
+    {
+      "province": "Papua",
+      "province_days": 1430,
+      "positive_days": 87,
+      "rate": 0.0608
+    },
+    {
+      "province": "Sumatera Utara",
+      "province_days": 1430,
+      "positive_days": 62,
+      "rate": 0.0434
+    },
+    {
+      "province": "Nusa Tenggara Barat",
+      "province_days": 1430,
+      "positive_days": 61,
+      "rate": 0.0427
+    },
+    {
+      "province": "Kepulauan Riau",
+      "province_days": 1430,
+      "positive_days": 61,
+      "rate": 0.0427
+    },
+    {
+      "province": "Lampung",
+      "province_days": 1430,
+      "positive_days": 61,
+      "rate": 0.0427
+    },
+    {
+      "province": "Aceh",
+      "province_days": 1430,
+      "positive_days": 48,
+      "rate": 0.0336
+    },
+    {
+      "province": "Sulawesi Barat",
+      "province_days": 1430,
+      "positive_days": 46,
+      "rate": 0.0322
+    },
+    {
+      "province": "Papua Tengah",
+      "province_days": 1430,
+      "positive_days": 45,
+      "rate": 0.0315
+    },
+    {
+      "province": "Papua Barat Daya",
+      "province_days": 1430,
+      "positive_days": 44,
+      "rate": 0.0308
+    },
+    {
+      "province": "Maluku",
+      "province_days": 1430,
+      "positive_days": 44,
+      "rate": 0.0308
+    },
+    {
+      "province": "Sulawesi Tengah",
+      "province_days": 1430,
+      "positive_days": 35,
+      "rate": 0.0245
+    },
+    {
+      "province": "Papua Barat",
+      "province_days": 1430,
+      "positive_days": 28,
+      "rate": 0.0196
+    },
+    {
+      "province": "Sumatera Barat",
+      "province_days": 1430,
+      "positive_days": 16,
+      "rate": 0.0112
+    },
+    {
+      "province": "Bali",
+      "province_days": 1430,
+      "positive_days": 11,
+      "rate": 0.0077
+    }
+  ],
+  "top5": [
+    {
+      "province": "Sulawesi Tenggara",
+      "province_days": 1430,
+      "positive_days": 622,
+      "rate": 0.435
+    },
+    {
+      "province": "DI Yogyakarta",
+      "province_days": 1430,
+      "positive_days": 308,
+      "rate": 0.2154
+    },
+    {
+      "province": "Papua Selatan",
+      "province_days": 1430,
+      "positive_days": 285,
+      "rate": 0.1993
+    },
+    {
+      "province": "Jawa Timur",
+      "province_days": 1430,
+      "positive_days": 272,
+      "rate": 0.1902
+    },
+    {
+      "province": "Jawa Barat",
+      "province_days": 1430,
+      "positive_days": 265,
+      "rate": 0.1853
+    }
+  ],
+  "bottom5": [
+    {
+      "province": "Maluku",
+      "province_days": 1430,
+      "positive_days": 44,
+      "rate": 0.0308
+    },
+    {
+      "province": "Sulawesi Tengah",
+      "province_days": 1430,
+      "positive_days": 35,
+      "rate": 0.0245
+    },
+    {
+      "province": "Papua Barat",
+      "province_days": 1430,
+      "positive_days": 28,
+      "rate": 0.0196
+    },
+    {
+      "province": "Sumatera Barat",
+      "province_days": 1430,
+      "positive_days": 16,
+      "rate": 0.0112
+    },
+    {
+      "province": "Bali",
+      "province_days": 1430,
+      "positive_days": 11,
+      "rate": 0.0077
+    }
+  ]
+}

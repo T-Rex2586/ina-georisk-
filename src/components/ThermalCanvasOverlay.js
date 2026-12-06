@@ -57,8 +57,8 @@ export class ThermalHeatEngine {
     ctx.globalCompositeOperation = 'screen';
 
     const zoom = this.map.getZoom();
-    // Skala radius berdasarkan level zoom peta
-    const baseRadius = Math.max(14, Math.min(48, 12 * Math.pow(1.22, zoom - 5)));
+    // Skala radius berdasarkan level zoom peta (dibuat lebih kecil agar tidak menutupi peta)
+    const baseRadius = Math.max(4, Math.min(14, 5 * Math.pow(1.16, zoom - 5)));
 
     for (let i = 0; i < this.hotspots.length; i++) {
       const h = this.hotspots[i];
@@ -73,15 +73,15 @@ export class ThermalHeatEngine {
 
       // Intensitas dan ukuran berdasarkan Fire Radiative Power (FRP)
       const frp = h.frp || 10;
-      const frpFactor = Math.min(2.0, Math.max(0.7, Math.sqrt(frp) * 0.25));
+      const frpFactor = Math.min(1.8, Math.max(0.7, Math.sqrt(frp) * 0.22));
       const radius = baseRadius * frpFactor;
 
       // Radial Gradient: Inti putih-kuning panas -> oranye pijar -> merah pudar
       const grad = ctx.createRadialGradient(point.x, point.y, 0, point.x, point.y, radius);
-      grad.addColorStop(0, 'rgba(255, 255, 220, 0.95)');
-      grad.addColorStop(0.2, 'rgba(254, 215, 60, 0.80)');
-      grad.addColorStop(0.5, 'rgba(249, 115, 22, 0.50)');
-      grad.addColorStop(0.8, 'rgba(239, 68, 68, 0.22)');
+      grad.addColorStop(0, 'rgba(255, 255, 220, 0.55)');
+      grad.addColorStop(0.2, 'rgba(254, 215, 60, 0.38)');
+      grad.addColorStop(0.5, 'rgba(249, 115, 22, 0.20)');
+      grad.addColorStop(0.8, 'rgba(239, 68, 68, 0.08)');
       grad.addColorStop(1, 'rgba(239, 68, 68, 0)');
 
       ctx.beginPath();

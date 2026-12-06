@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-03T23:55:13.441690+00:00",
+  "source": "Open-Meteo Air Quality hourly",
+  "rows": 54340,
+  "provinces": 38,
+  "date_range": {
+    "start": "2023-01-01",
+    "end": "2026-11-30"
+  },
+  "complete_rate": 1.0,
+  "hours": {
+    "count": 54340.0,
+    "mean": 24.0,
+    "std": 0.0,
+    "min": 24.0,
+    "25%": 24.0,
+    "50%": 24.0,
+    "75%": 24.0,
+    "max": 24.0
+  },
+  "output": "E:\\ina-georisk-\\machine-learning\\data\\processed\\silver_v2\\open_meteo_air_quality_daily\\air_quality_daily.parquet"
+}

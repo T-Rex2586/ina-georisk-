@@ -1,0 +1,140 @@
+{
+  "generated_at": "2026-12-04T00:38:36.112982+00:00",
+  "tables": {
+    "hotspot_scar_label": {
+      "rows": 198864,
+      "tier": {
+        "kandidat": 180344,
+        "kuat": 10567,
+        "sedang": 4708,
+        "lemah": 3245
+      },
+      "label_complete": 121474,
+      "label_reason": {
+        "no_scar_match": 100575,
+        "incomplete": 77390,
+        "matched": 13057,
+        "scar_outside_window": 7842
+      }
+    },
+    "province_daily": {
+      "rows": 54340,
+      "label_status": {
+        "negative": 39857,
+        "incomplete": 12061,
+        "positive": 2422
+      },
+      "label_rate": {
+        "same_day": 0.0338,
+        "d0_d2": 0.0573,
+        "d1_d3": 0.0573
+      },
+      "coverage_rate": 0.7843
+    },
+    "ml_province_day": {
+      "rows": 54340,
+      "features": 35,
+      "label_rate_d0_d2": 0.0573
+    }
+  },
+  "checks": [
+    {
+      "name": "label_event_unique",
+      "passed": true,
+      "details": 0
+    },
+    {
+      "name": "label_tier_allowed",
+      "passed": true,
+      "details": {
+        "kandidat": 180344,
+        "kuat": 10567,
+        "sedang": 4708,
+        "lemah": 3245
+      }
+    },
+    {
+      "name": "label_tier_gap_consistent",
+      "passed": true,
+      "details": 0
+    },
+    {
+      "name": "label_reason_allowed",
+      "passed": true,
+      "details": {
+        "no_scar_match": 100575,
+        "incomplete": 77390,
+        "matched": 13057,
+        "scar_outside_window": 7842
+      }
+    },
+    {
+      "name": "province_unique_key",
+      "passed": true,
+      "details": 0
+    },
+    {
+      "name": "province_count_sum",
+      "passed": true,
+      "details": 0
+    },
+    {
+      "name": "province_confirmed_sum",
+      "passed": true,
+      "details": 0
+    },
+    {
+      "name": "province_incomplete_null",
+      "passed": true,
+      "details": 0
+    },
+    {
+      "name": "province_positive_consistent",
+      "passed": true,
+      "details": 0
+    },
+    {
+      "name": "province_no_null_weather",
+      "passed": true,
+      "details": {
+        "temp_max": 0,
+        "rh_min": 0,
+        "precip_sum": 0,
+        "pm25_mean": 0
+      }
+    },
+    {
+      "name": "province_no_null_scar",
+      "passed": true,
+      "details": {
+        "scar_pixels": 0,
+        "scar_pixels_cum": 0,
+        "days_since_scar": 0
+      }
+    },
+    {
+      "name": "ml_unique_key",
+      "passed": true,
+      "details": 0
+    },
+    {
+      "name": "ml_no_forbidden_features",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "ml_feature_count",
+      "passed": true,
+      "details": {
+        "features": 35,
+        "config": 35
+      }
+    },
+    {
+      "name": "ml_no_null_features",
+      "passed": true,
+      "details": {}
+    }
+  ],
+  "passed": true
+}

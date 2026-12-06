@@ -1,0 +1,112 @@
+{
+  "run_dir": "E:\\ina-georisk-\\machine-learning\\models\\lgbm\\20261203T174555Z",
+  "target": "target_fire_risk_next_day",
+  "target_definition": "y_d3: burned area MCD64A1 H+1..H+3 >= 1 piksel",
+  "split": {
+    "train": {
+      "rows": 19418,
+      "start": "2023-01-01",
+      "end": "2024-06-26",
+      "positives": 502
+    },
+    "valid": {
+      "rows": 6390,
+      "start": "2024-07-01",
+      "end": "2024-12-27",
+      "positives": 183
+    },
+    "test": {
+      "rows": 10260,
+      "start": "2026-01-01",
+      "end": "2026-09-27",
+      "positives": 839
+    }
+  },
+  "threshold_selection": {
+    "mode": "alert_budget_on_validation",
+    "siaga_alerts_per_day": 3.0,
+    "waspada_alerts_per_day": 7.0,
+    "siaga": 0.17278163767615037,
+    "waspada": 0.042287246483307124
+  },
+  "valid": {
+    "siaga": {
+      "threshold": 0.17278163767615037,
+      "precision": 0.1725417439703154,
+      "recall": 0.5081967213114754,
+      "f1": 0.25761772853185594,
+      "f2": 0.3658536585365854,
+      "tp": 93,
+      "fp": 446,
+      "fn": 90,
+      "tn": 5761,
+      "predicted_positive_rate": 0.08435054773082942,
+      "alerts": 539,
+      "alerts_per_day": 2.994,
+      "prevalence": 0.0286,
+      "lift_precision": 6.025,
+      "event_recall": 1.0,
+      "event_precision": 0.7866,
+      "false_alarm_days": 115
+    },
+    "waspada": {
+      "threshold": 0.042287246483307124,
+      "precision": 0.0963375796178344,
+      "recall": 0.6612021857923497,
+      "f1": 0.1681723419041001,
+      "f2": 0.3043259557344064,
+      "tp": 121,
+      "fp": 1135,
+      "fn": 62,
+      "tn": 5072,
+      "predicted_positive_rate": 0.19655712050078247,
+      "alerts": 1256,
+      "alerts_per_day": 6.978,
+      "prevalence": 0.0286,
+      "lift_precision": 3.364,
+      "event_recall": 1.0,
+      "event_precision": 0.7046,
+      "false_alarm_days": 371
+    }
+  },
+  "test": {
+    "siaga": {
+      "threshold": 0.17278163767615037,
+      "precision": 0.7115044247787611,
+      "recall": 0.4791418355184744,
+      "f1": 0.5726495726495727,
+      "f2": 0.5126243305279267,
+      "tp": 402,
+      "fp": 163,
+      "fn": 437,
+      "tn": 9258,
+      "predicted_positive_rate": 0.0550682261208577,
+      "alerts": 565,
+      "alerts_per_day": 2.093,
+      "prevalence": 0.0818,
+      "lift_precision": 8.701,
+      "event_recall": 0.8498,
+      "event_precision": 1.0,
+      "false_alarm_days": 0
+    },
+    "waspada": {
+      "threshold": 0.042287246483307124,
+      "precision": 0.48746238716148443,
+      "recall": 0.5792610250297974,
+      "f1": 0.5294117647058824,
+      "f2": 0.5582356995175741,
+      "tp": 486,
+      "fp": 511,
+      "fn": 353,
+      "tn": 8910,
+      "predicted_positive_rate": 0.09717348927875244,
+      "alerts": 997,
+      "alerts_per_day": 3.693,
+      "prevalence": 0.0818,
+      "lift_precision": 5.961,
+      "event_recall": 0.9011,
+      "event_precision": 0.995,
+      "false_alarm_days": 5
+    }
+  }
+}

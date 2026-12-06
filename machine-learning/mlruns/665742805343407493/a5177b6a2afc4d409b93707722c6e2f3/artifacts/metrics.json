@@ -1,0 +1,675 @@
+{
+  "baselines": {
+    "dummy_prior": {
+      "valid": {
+        "pr_auc": 0.08038538970376762,
+        "roc_auc": 0.5,
+        "brier": 0.0742404375211375,
+        "log_loss": 0.28160516247522727,
+        "positives": 559,
+        "rows": 6954
+      },
+      "test": {
+        "pr_auc": 0.15979137031768612,
+        "roc_auc": 0.5,
+        "brier": 0.13805332043405022,
+        "log_loss": 0.4576915464403828,
+        "positives": 2022,
+        "rows": 12654
+      },
+      "valid_at_threshold": {
+        "threshold": 0.09818591484198971,
+        "precision": 0.08038538970376762,
+        "recall": 1.0,
+        "f1": 0.14880873153201118,
+        "predicted_positive_rate": 1.0
+      },
+      "test_at_threshold": {
+        "threshold": 0.09818591484198971,
+        "precision": 0.15979137031768612,
+        "recall": 1.0,
+        "f1": 0.27555192150449714,
+        "predicted_positive_rate": 1.0
+      }
+    },
+    "hotspot_only": {
+      "valid": {
+        "pr_auc": 0.13371833388249077,
+        "roc_auc": 0.575547617282621,
+        "brier": 0.07240375588967649,
+        "log_loss": 0.27455897526209,
+        "positives": 559,
+        "rows": 6954
+      },
+      "test": {
+        "pr_auc": 0.41930714353726734,
+        "roc_auc": 0.698784960617556,
+        "brier": 0.11505258941260595,
+        "log_loss": 0.39597644546251376,
+        "positives": 2022,
+        "rows": 12654
+      },
+      "valid_at_threshold": {
+        "threshold": 0.11198159051838004,
+        "precision": 0.21530249110320285,
+        "recall": 0.21645796064400716,
+        "f1": 0.215878679750223,
+        "predicted_positive_rate": 0.08081679608858211
+      },
+      "test_at_threshold": {
+        "threshold": 0.11198159051838004,
+        "precision": 0.4769459593455627,
+        "recall": 0.47576656775469833,
+        "f1": 0.4763555335479079,
+        "predicted_positive_rate": 0.15939623834360678
+      }
+    },
+    "logistic": {
+      "valid": {
+        "pr_auc": 0.23602800423732548,
+        "roc_auc": 0.725577479051305,
+        "brier": 0.06863878551784239,
+        "log_loss": 0.25500559929174493,
+        "positives": 559,
+        "rows": 6954
+      },
+      "test": {
+        "pr_auc": 0.5779635217803596,
+        "roc_auc": 0.8222723015229765,
+        "brier": 0.09857533002596439,
+        "log_loss": 0.34505911339696527,
+        "positives": 2022,
+        "rows": 12654
+      },
+      "valid_at_threshold": {
+        "threshold": 0.16650646815257333,
+        "precision": 0.2823343848580442,
+        "recall": 0.32021466905187834,
+        "f1": 0.3000838222967309,
+        "predicted_positive_rate": 0.09117054932412999
+      },
+      "test_at_threshold": {
+        "threshold": 0.16650646815257333,
+        "precision": 0.4981195152528207,
+        "recall": 0.5895153313550939,
+        "f1": 0.5399773499433749,
+        "predicted_positive_rate": 0.18911016279437332
+      }
+    }
+  },
+  "lgbm": {
+    "valid": {
+      "pr_auc": 0.30754959809438004,
+      "roc_auc": 0.7886167217512563,
+      "brier": 0.06621119958803759,
+      "log_loss": 0.2388334240678445,
+      "positives": 559,
+      "rows": 6954
+    },
+    "test": {
+      "pr_auc": 0.613468621769319,
+      "roc_auc": 0.8523017871881835,
+      "brier": 0.09164212996891315,
+      "log_loss": 0.30802285241116945,
+      "positives": 2022,
+      "rows": 12654
+    },
+    "valid_at_threshold": {
+      "threshold": 0.18912632614329647,
+      "precision": 0.2688821752265861,
+      "recall": 0.4776386404293381,
+      "f1": 0.3440721649484536,
+      "predicted_positive_rate": 0.14279551337359792
+    },
+    "test_at_threshold": {
+      "threshold": 0.18912632614329647,
+      "precision": 0.4755801870453758,
+      "recall": 0.679030662710188,
+      "f1": 0.5593807292727643,
+      "predicted_positive_rate": 0.22814920183341236
+    },
+    "precision_at_100": 0.88,
+    "segments": {
+      "sp_jan_aug": {
+        "pr_auc": 0.5095974632850799,
+        "roc_auc": 0.8282116850813792,
+        "brier": 0.07826688894132701,
+        "log_loss": 0.27220425919917085,
+        "positives": 1090,
+        "rows": 9234,
+        "threshold": 0.18912632614329647,
+        "precision": 0.4317211948790896,
+        "recall": 0.5568807339449541,
+        "f1": 0.4863782051282051,
+        "predicted_positive_rate": 0.1522633744855967
+      },
+      "nrt_sep_nov": {
+        "pr_auc": 0.7174975241162099,
+        "roc_auc": 0.8552351717428205,
+        "brier": 0.12775528074339573,
+        "log_loss": 0.4047330540835657,
+        "positives": 932,
+        "rows": 3420,
+        "threshold": 0.18912632614329647,
+        "precision": 0.5172180958811614,
+        "recall": 0.8218884120171673,
+        "f1": 0.6348943224202238,
+        "predicted_positive_rate": 0.4330409356725146
+      }
+    },
+    "per_month": {
+      "1": {
+        "rows": 1178,
+        "positives": 48,
+        "pr_auc": 0.25947402818285825,
+        "roc_auc": 0.7834623893805309
+      },
+      "2": {
+        "rows": 1064,
+        "positives": 43,
+        "pr_auc": 0.09520301593700446,
+        "roc_auc": 0.7086076122360658
+      },
+      "3": {
+        "rows": 1178,
+        "positives": 97,
+        "pr_auc": 0.2500903499806534,
+        "roc_auc": 0.7356018196210076
+      },
+      "4": {
+        "rows": 1140,
+        "positives": 76,
+        "pr_auc": 0.34853944354176475,
+        "roc_auc": 0.8231846062524734
+      },
+      "5": {
+        "rows": 1178,
+        "positives": 67,
+        "pr_auc": 0.12496796461582953,
+        "roc_auc": 0.6706476617811035
+      },
+      "6": {
+        "rows": 1140,
+        "positives": 102,
+        "pr_auc": 0.24325430675951243,
+        "roc_auc": 0.7240734444066644
+      },
+      "7": {
+        "rows": 1178,
+        "positives": 236,
+        "pr_auc": 0.4980636144991093,
+        "roc_auc": 0.7606786858109323
+      },
+      "8": {
+        "rows": 1178,
+        "positives": 421,
+        "pr_auc": 0.7283980401187848,
+        "roc_auc": 0.8124676416784595
+      },
+      "9": {
+        "rows": 1140,
+        "positives": 443,
+        "pr_auc": 0.762423942208847,
+        "roc_auc": 0.8394829825339813
+      },
+      "10": {
+        "rows": 1178,
+        "positives": 347,
+        "pr_auc": 0.7195937685504079,
+        "roc_auc": 0.8342748745478694
+      },
+      "11": {
+        "rows": 1102,
+        "positives": 142,
+        "pr_auc": 0.5079141586058097,
+        "roc_auc": 0.829482100938967
+      }
+    },
+    "per_province": {
+      "Aceh": {
+        "rows": 333,
+        "positives": 6,
+        "pr_auc": 0.12264694183109623,
+        "roc_auc": 0.8690112130479102
+      },
+      "Bali": {
+        "rows": 333,
+        "positives": 2,
+        "pr_auc": 0.07150900900900901,
+        "roc_auc": 0.8247734138972809
+      },
+      "Banten": {
+        "rows": 333,
+        "positives": 49,
+        "pr_auc": 0.24850161173225782,
+        "roc_auc": 0.6916498993963783
+      },
+      "Bengkulu": {
+        "rows": 333,
+        "positives": 25,
+        "pr_auc": 0.24237215672578383,
+        "roc_auc": 0.7805194805194805
+      },
+      "DI Yogyakarta": {
+        "rows": 333,
+        "positives": 43,
+        "pr_auc": 0.16445879932691732,
+        "roc_auc": 0.5767441860465117
+      },
+      "DKI Jakarta": {
+        "rows": 333,
+        "positives": 26,
+        "pr_auc": 0.14847866163574266,
+        "roc_auc": 0.679904785767978
+      },
+      "Gorontalo": {
+        "rows": 333,
+        "positives": 45,
+        "pr_auc": 0.5084572252211768,
+        "roc_auc": 0.9018518518518518
+      },
+      "Jambi": {
+        "rows": 333,
+        "positives": 71,
+        "pr_auc": 0.7406459524713687,
+        "roc_auc": 0.9294699494677993
+      },
+      "Jawa Barat": {
+        "rows": 333,
+        "positives": 57,
+        "pr_auc": 0.40321492346093857,
+        "roc_auc": 0.7390668700737351
+      },
+      "Jawa Tengah": {
+        "rows": 333,
+        "positives": 32,
+        "pr_auc": 0.24603531114997185,
+        "roc_auc": 0.6461794019933556
+      },
+      "Jawa Timur": {
+        "rows": 333,
+        "positives": 71,
+        "pr_auc": 0.42542466772594895,
+        "roc_auc": 0.7807225029566713
+      },
+      "Kalimantan Barat": {
+        "rows": 333,
+        "positives": 97,
+        "pr_auc": 0.6478744754639741,
+        "roc_auc": 0.8173160929582386
+      },
+      "Kalimantan Selatan": {
+        "rows": 333,
+        "positives": 114,
+        "pr_auc": 0.8875099691679843,
+        "roc_auc": 0.9661539693983818
+      },
+      "Kalimantan Tengah": {
+        "rows": 333,
+        "positives": 111,
+        "pr_auc": 0.9260475211484179,
+        "roc_auc": 0.9704569434299164
+      },
+      "Kalimantan Timur": {
+        "rows": 333,
+        "positives": 95,
+        "pr_auc": 0.5985819973023314,
+        "roc_auc": 0.8004422821760283
+      },
+      "Kalimantan Utara": {
+        "rows": 333,
+        "positives": 72,
+        "pr_auc": 0.5089641458485796,
+        "roc_auc": 0.7597914005959983
+      },
+      "Kepulauan Bangka Belitung": {
+        "rows": 333,
+        "positives": 103,
+        "pr_auc": 0.6787851752824859,
+        "roc_auc": 0.8290417897847193
+      },
+      "Kepulauan Riau": {
+        "rows": 333,
+        "positives": 26,
+        "pr_auc": 0.17615514722493658,
+        "roc_auc": 0.669005261839138
+      },
+      "Lampung": {
+        "rows": 333,
+        "positives": 24,
+        "pr_auc": 0.3015940548187952,
+        "roc_auc": 0.8259169363538296
+      },
+      "Maluku": {
+        "rows": 333,
+        "positives": 10,
+        "pr_auc": 0.16260364374691513,
+        "roc_auc": 0.8455108359133128
+      },
+      "Maluku Utara": {
+        "rows": 333,
+        "positives": 144,
+        "pr_auc": 0.6632986602682649,
+        "roc_auc": 0.6772486772486772
+      },
+      "Nusa Tenggara Barat": {
+        "rows": 333,
+        "positives": 9,
+        "pr_auc": 0.25861939063926004,
+        "roc_auc": 0.7544581618655692
+      },
+      "Nusa Tenggara Timur": {
+        "rows": 333,
+        "positives": 43,
+        "pr_auc": 0.35086911871841153,
+        "roc_auc": 0.8225340817963112
+      },
+      "Papua": {
+        "rows": 333,
+        "positives": 25,
+        "pr_auc": 0.19304645209135674,
+        "roc_auc": 0.7214285714285714
+      },
+      "Papua Barat": {
+        "rows": 333,
+        "positives": 11,
+        "pr_auc": 0.3171098351364006,
+        "roc_auc": 0.8571428571428571
+      },
+      "Papua Barat Daya": {
+        "rows": 333,
+        "positives": 17,
+        "pr_auc": 0.3114210010776975,
+        "roc_auc": 0.8842144452717795
+      },
+      "Papua Pegunungan": {
+        "rows": 333,
+        "positives": 68,
+        "pr_auc": 0.6399613708485739,
+        "roc_auc": 0.8643729189789123
+      },
+      "Papua Selatan": {
+        "rows": 333,
+        "positives": 143,
+        "pr_auc": 0.9111209579682068,
+        "roc_auc": 0.9399705557600294
+      },
+      "Papua Tengah": {
+        "rows": 333,
+        "positives": 31,
+        "pr_auc": 0.3390106518953511,
+        "roc_auc": 0.7961973937192908
+      },
+      "Riau": {
+        "rows": 333,
+        "positives": 19,
+        "pr_auc": 0.2572179161074554,
+        "roc_auc": 0.7757291317465639
+      },
+      "Sulawesi Barat": {
+        "rows": 333,
+        "positives": 19,
+        "pr_auc": 0.16081534624677943,
+        "roc_auc": 0.7708682534361381
+      },
+      "Sulawesi Selatan": {
+        "rows": 333,
+        "positives": 51,
+        "pr_auc": 0.5146919482308863,
+        "roc_auc": 0.8619107217355028
+      },
+      "Sulawesi Tengah": {
+        "rows": 333,
+        "positives": 16,
+        "pr_auc": 0.09674888113170296,
+        "roc_auc": 0.5970031545741324
+      },
+      "Sulawesi Tenggara": {
+        "rows": 333,
+        "positives": 180,
+        "pr_auc": 0.7156334309175745,
+        "roc_auc": 0.7293028322440087
+      },
+      "Sulawesi Utara": {
+        "rows": 333,
+        "positives": 46,
+        "pr_auc": 0.3741374770474751,
+        "roc_auc": 0.8326768671413423
+      },
+      "Sumatera Barat": {
+        "rows": 333,
+        "positives": 1,
+        "pr_auc": 0.004608294930875576,
+        "roc_auc": 0.3493975903614458
+      },
+      "Sumatera Selatan": {
+        "rows": 333,
+        "positives": 110,
+        "pr_auc": 0.8911706762818159,
+        "roc_auc": 0.9310232368528333
+      },
+      "Sumatera Utara": {
+        "rows": 333,
+        "positives": 10,
+        "pr_auc": 0.041173236251960586,
+        "roc_auc": 0.58328173374613
+      }
+    },
+    "calibration": [
+      {
+        "bin": "(0.0034200000000000003, 0.0984]",
+        "count": 7809,
+        "mean_predicted": 0.04367961311726463,
+        "observed": 0.044820079395569215
+      },
+      {
+        "bin": "(0.0984, 0.192]",
+        "count": 1987,
+        "mean_predicted": 0.13594822130757758,
+        "observed": 0.1545042778057373
+      },
+      {
+        "bin": "(0.192, 0.285]",
+        "count": 826,
+        "mean_predicted": 0.23217375782834343,
+        "observed": 0.2627118644067797
+      },
+      {
+        "bin": "(0.285, 0.378]",
+        "count": 537,
+        "mean_predicted": 0.3314172756842532,
+        "observed": 0.31843575418994413
+      },
+      {
+        "bin": "(0.378, 0.471]",
+        "count": 404,
+        "mean_predicted": 0.41870320562361557,
+        "observed": 0.47029702970297027
+      },
+      {
+        "bin": "(0.471, 0.564]",
+        "count": 301,
+        "mean_predicted": 0.512187210720175,
+        "observed": 0.49169435215946844
+      },
+      {
+        "bin": "(0.564, 0.657]",
+        "count": 196,
+        "mean_predicted": 0.6105247015885665,
+        "observed": 0.6479591836734694
+      },
+      {
+        "bin": "(0.657, 0.75]",
+        "count": 199,
+        "mean_predicted": 0.7029136585585,
+        "observed": 0.8241206030150754
+      },
+      {
+        "bin": "(0.75, 0.843]",
+        "count": 186,
+        "mean_predicted": 0.7972075527003475,
+        "observed": 0.8870967741935484
+      },
+      {
+        "bin": "(0.843, 0.936]",
+        "count": 209,
+        "mean_predicted": 0.8904834399855324,
+        "observed": 0.8755980861244019
+      }
+    ]
+  },
+  "tuning": [
+    {
+      "num_leaves": 15,
+      "min_child_samples": 20,
+      "feature_fraction": 0.6,
+      "best_iteration": 421,
+      "valid_pr_auc": 0.3015104246766188,
+      "valid_brier": 0.0659246741067547
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 20,
+      "feature_fraction": 0.8,
+      "best_iteration": 360,
+      "valid_pr_auc": 0.29963328741842055,
+      "valid_brier": 0.06594525524308667
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 20,
+      "feature_fraction": 1.0,
+      "best_iteration": 262,
+      "valid_pr_auc": 0.29859342360228863,
+      "valid_brier": 0.06624667288461551
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 50,
+      "feature_fraction": 0.6,
+      "best_iteration": 304,
+      "valid_pr_auc": 0.29941875760221354,
+      "valid_brier": 0.06602475125790913
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 50,
+      "feature_fraction": 0.8,
+      "best_iteration": 334,
+      "valid_pr_auc": 0.29842440823856903,
+      "valid_brier": 0.06610794879247889
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 50,
+      "feature_fraction": 1.0,
+      "best_iteration": 271,
+      "valid_pr_auc": 0.3029854867686287,
+      "valid_brier": 0.06606346719793091
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 20,
+      "feature_fraction": 0.6,
+      "best_iteration": 373,
+      "valid_pr_auc": 0.3017324880289287,
+      "valid_brier": 0.06606831872044237
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 20,
+      "feature_fraction": 0.8,
+      "best_iteration": 252,
+      "valid_pr_auc": 0.301527424455051,
+      "valid_brier": 0.06608963363777173
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 20,
+      "feature_fraction": 1.0,
+      "best_iteration": 273,
+      "valid_pr_auc": 0.3054648745531214,
+      "valid_brier": 0.06601919263868516
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 50,
+      "feature_fraction": 0.6,
+      "best_iteration": 246,
+      "valid_pr_auc": 0.3016169811288302,
+      "valid_brier": 0.06592916212492342
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 50,
+      "feature_fraction": 0.8,
+      "best_iteration": 219,
+      "valid_pr_auc": 0.29900291616305325,
+      "valid_brier": 0.06628444705374008
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 50,
+      "feature_fraction": 1.0,
+      "best_iteration": 213,
+      "valid_pr_auc": 0.304668752655511,
+      "valid_brier": 0.06615135168914975
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 20,
+      "feature_fraction": 0.6,
+      "best_iteration": 196,
+      "valid_pr_auc": 0.3044726288615721,
+      "valid_brier": 0.06571688120880317
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 20,
+      "feature_fraction": 0.8,
+      "best_iteration": 146,
+      "valid_pr_auc": 0.29787759348459486,
+      "valid_brier": 0.06627643375908662
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 20,
+      "feature_fraction": 1.0,
+      "best_iteration": 205,
+      "valid_pr_auc": 0.3025818667884435,
+      "valid_brier": 0.0664740972194539
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 50,
+      "feature_fraction": 0.6,
+      "best_iteration": 194,
+      "valid_pr_auc": 0.30182475631080563,
+      "valid_brier": 0.06605774042954156
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 50,
+      "feature_fraction": 0.8,
+      "best_iteration": 136,
+      "valid_pr_auc": 0.3033062089272047,
+      "valid_brier": 0.06601375111576271
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 50,
+      "feature_fraction": 1.0,
+      "best_iteration": 156,
+      "valid_pr_auc": 0.30754959809438004,
+      "valid_brier": 0.06621119958803759
+    }
+  ],
+  "best": {
+    "num_leaves": 63,
+    "min_child_samples": 50,
+    "feature_fraction": 1.0,
+    "best_iteration": 156,
+    "valid_pr_auc": 0.30754959809438004,
+    "valid_brier": 0.06621119958803759
+  }
+}

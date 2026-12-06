@@ -1,0 +1,14 @@
+artifact_uri: file:E:/machine-learning-georisk/mlruns/665742805343407493/a5177b6a2afc4d409b93707722c6e2f3/artifacts
+end_time: 1796102975970
+entry_point_name: ''
+experiment_id: '665742805343407493'
+lifecycle_stage: active
+run_id: a5177b6a2afc4d409b93707722c6e2f3
+run_name: 20261201T052929Z
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1796102975627
+status: 3
+tags: []
+user_id: Asus

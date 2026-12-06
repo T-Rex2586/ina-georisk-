@@ -4,14 +4,8 @@
  */
 
 export const CONFIG = {
-  APP_NAME: 'INA-RISK MONITOR',
-  APP_TITLE: 'Sistem Pemantauan Gunung Api, Kualitas Udara, dan Titik Panas Indonesia',
-
-  // MAP KEY NASA FIRMS dari Pengguna
-  DEFAULT_FIRMS_MAP_KEY: 'b116c8e8a24077ed97e3cdba2266f3e8',
-
-  // Bounding box Indonesia (MinLon, MinLat, MaxLon, MaxLat)
-  FIRMS_BBOX: '95.0,-11.0,141.0,6.0',
+  APP_NAME: 'GEORISK',
+  APP_TITLE: 'Platform Pemantauan Lingkungan dan Risiko Kebakaran Hutan dan Lahan Indonesia',
 
   // Peta Default
   MAP_DEFAULT: {
@@ -66,7 +60,7 @@ export const CONFIG = {
     }
   },
 
-  // Kategori AQI & ISPU Indonesia
+  // Kategori AQI (US EPA)
   AQI_CATEGORIES: [
     { min: 0, max: 50, label: 'Baik', color: '#10b981', textColor: '#ffffff', desc: 'Kualitas udara sangat sehat, risiko minimal bagi kesehatan.' },
     { min: 51, max: 100, label: 'Sedang', color: '#38bdf8', textColor: '#ffffff', desc: 'Kualitas udara dapat diterima bagi sebagian besar orang.' },

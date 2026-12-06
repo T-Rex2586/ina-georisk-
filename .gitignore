@@ -37,6 +37,8 @@ $RECYCLE.BIN/
 .env.production.local
 .env.local
 *.pem
+api/local.settings.json
+api/.func/
 
 # Build caches & temp
 .vite/
@@ -44,3 +46,15 @@ $RECYCLE.BIN/
 .cache
 .parcel-cache
 .turbo
+.openchamber/
+
+# Azure Functions
+api/node_modules/
+api/local.settings.json
+api/.staging/
+api/uploaded_blobs.json
+
+# Machine-learning artifacts are tracked (datasets, models, logs)
+!machine-learning/logs/
+!machine-learning/logs/**
+

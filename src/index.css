@@ -621,53 +621,66 @@ html, body, #root, .aero-root {
 .telemetry-item .val.white { color: #ffffff; }
 
 /* ==========================================================================
-   VOLCANO DIRECTIONAL ASH BARBS
+   VOLCANO MARKERS — bentuk per status + arah abu
    ========================================================================== */
 .custom-div-icon {
   background: transparent;
   border: none;
 }
 
-.psn-volcano-barb {
+.psn-volcano-marker {
   position: relative;
-  width: 28px;
-  height: 48px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  pointer-events: auto;
+  width: 44px;
+  height: 44px;
   cursor: pointer;
-  transition: transform 0.3s ease;
 }
 
-.psn-volcano-barb:hover {
-  filter: drop-shadow(0 0 8px #fff);
-}
-
-.barb-crater {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  border: 1px solid #fff;
+.psn-volcano-shape {
   position: absolute;
-  bottom: 0;
-  left: 11px;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.psn-volcano-shape svg {
+  display: block;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.55));
+  transition: transform 0.2s ease;
+}
+
+.psn-volcano-marker:hover .psn-volcano-shape svg {
+  transform: scale(1.15);
+}
+
+/* Lengan arah abu: berputar dari titik pusat gunung, hanya level II ke atas. */
+.psn-volcano-barb {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
 }
 
 .barb-stem {
-  width: 2.5px;
-  height: 36px;
+  position: absolute;
+  left: -1px;
+  bottom: 0;
+  width: 2px;
+  height: 27px;
   border-radius: 2px;
 }
 
 .barb-head {
+  position: absolute;
+  left: -3.5px;
+  bottom: 27px;
   width: 0;
   height: 0;
   border-left: 3.5px solid transparent;
   border-right: 3.5px solid transparent;
   border-bottom: 7px solid;
-  margin-top: -2px;
 }
 
 .psn-aqi-bubble {

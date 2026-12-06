@@ -1,0 +1,52 @@
+{
+  "run_slot": "2023/01/01/0000",
+  "generated_at": "2026-12-01T02:24:27.463709+00:00",
+  "mode": "backfill-dry-run",
+  "backfill_range": {
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+  },
+  "summary": {
+    "total_sources": 4,
+    "succeeded": 4,
+    "failed": 0
+  },
+  "totals": {
+    "records": 722947
+  },
+  "sources": {
+    "weather": {
+      "status": "success",
+      "records": 332880,
+      "output": "weather/latest_weather.csv",
+      "history": null,
+      "sha256": "0e99bafa739dd38b1eeb80629b2429ec0d3d953cd423c9e0dfe729b8c0982052",
+      "size_mb": 40.826
+    },
+    "firms": {
+      "status": "success",
+      "records": 57000,
+      "output": "firms/latest_hotspots.csv",
+      "history": null,
+      "sha256": "b1beb6a6cc68c1f668ac98ecd73506166440cefd30c9726282d77e8edcc51add",
+      "size_mb": 5.482
+    },
+    "mcd_burned_scar": {
+      "status": "success",
+      "records": 187,
+      "output": "mcd_burned_scar/latest_burned_scar.csv",
+      "history": null,
+      "sha256": "b7344d5fa103633b67a20dc460fe3e27b0e43974ac3ec7b089781d107aba6d20",
+      "size_mb": 0.188
+    },
+    "air_quality": {
+      "status": "success",
+      "records": 332880,
+      "output": "air_quality/latest_air_quality.csv",
+      "history": null,
+      "sha256": "a8b355cd2064a4cf0a3e9abef483ca511628d60fb33b51a0ad9fc6dfaefe462d",
+      "size_mb": 40.428
+    }
+  },
+  "written_at": "2026-12-01T02:31:29.920465+00:00"
+}

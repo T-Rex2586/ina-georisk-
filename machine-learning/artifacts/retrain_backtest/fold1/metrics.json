@@ -1,0 +1,137 @@
+{
+  "run_id": "20261204T065534Z",
+  "split": {
+    "train_end": "2023-12-31",
+    "valid_start": "2024-01-01",
+    "valid_end": "2024-06-30",
+    "test_start": "2024-07-01",
+    "test_end": "2024-09-30"
+  },
+  "valid": {
+    "pr_auc": 0.5934854460171783,
+    "roc_auc": 0.9872412765894848,
+    "brier": 0.006740457221485711,
+    "log_loss": 0.024224214033774852,
+    "positives": 82,
+    "rows": 6714
+  },
+  "test": {
+    "pr_auc": 0.5644466445065376,
+    "roc_auc": 0.9337853558713873,
+    "brier": 0.05707375490367407,
+    "log_loss": 0.19703457657769033,
+    "positives": 282,
+    "rows": 2812
+  },
+  "ece_valid": 0.0,
+  "ece_test": 0.02081668394636262,
+  "lift_test": 5.628453774299233,
+  "topk": [
+    {
+      "k": 1,
+      "precision": 0.7283,
+      "recall": 0.2376,
+      "f2": 0.2746,
+      "alerts_per_day": 1.0
+    },
+    {
+      "k": 2,
+      "precision": 0.5707,
+      "recall": 0.3723,
+      "f2": 0.4002,
+      "alerts_per_day": 2.0
+    },
+    {
+      "k": 3,
+      "precision": 0.4783,
+      "recall": 0.4681,
+      "f2": 0.4701,
+      "alerts_per_day": 3.0
+    },
+    {
+      "k": 5,
+      "precision": 0.3848,
+      "recall": 0.6277,
+      "f2": 0.5573,
+      "alerts_per_day": 5.0
+    },
+    {
+      "k": 7,
+      "precision": 0.3292,
+      "recall": 0.7518,
+      "f2": 0.5982,
+      "alerts_per_day": 7.0
+    },
+    {
+      "k": 10,
+      "precision": 0.2772,
+      "recall": 0.9043,
+      "f2": 0.6226,
+      "alerts_per_day": 10.0
+    },
+    {
+      "k": 15,
+      "precision": 0.1986,
+      "recall": 0.9716,
+      "f2": 0.5463,
+      "alerts_per_day": 15.0
+    },
+    {
+      "k": 20,
+      "precision": 0.1516,
+      "recall": 0.9894,
+      "f2": 0.47,
+      "alerts_per_day": 20.0
+    }
+  ],
+  "per_island": {
+    "Bali-Nusa": {
+      "rows": 276,
+      "positives": 89,
+      "pr_auc": 0.6292299423686839,
+      "roc_auc": 0.8327825512227364
+    },
+    "Jawa": {
+      "rows": 324,
+      "positives": 22,
+      "pr_auc": 0.5112725437928689,
+      "roc_auc": 0.906005418422637
+    },
+    "Kalimantan": {
+      "rows": 384,
+      "positives": 56,
+      "pr_auc": 0.4739176519346833,
+      "roc_auc": 0.8621243466898956
+    },
+    "Maluku": {
+      "rows": 184,
+      "positives": 13,
+      "pr_auc": 0.32986955871623064,
+      "roc_auc": 0.8565002249212776
+    },
+    "Papua": {
+      "rows": 552,
+      "positives": 23,
+      "pr_auc": 0.7421307454181261,
+      "roc_auc": 0.9895208350456152
+    },
+    "Sulawesi": {
+      "rows": 552,
+      "positives": 14,
+      "pr_auc": 0.3906210069000766,
+      "roc_auc": 0.9735130111524164
+    },
+    "Sumatra": {
+      "rows": 540,
+      "positives": 65,
+      "pr_auc": 0.648932148099044,
+      "roc_auc": 0.9366315789473685
+    }
+  },
+  "bootstrap": {
+    "mean": 0.5659,
+    "low": 0.4993,
+    "high": 0.6323
+  },
+  "calibration": "isotonic"
+}

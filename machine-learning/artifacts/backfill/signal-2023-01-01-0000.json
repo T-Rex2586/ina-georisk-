@@ -1,0 +1,381 @@
+{
+  "slot": "2023/01/01/0000",
+  "range": {
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+  },
+  "radius_km": 50.0,
+  "provinces": 38,
+  "province_days": 13870,
+  "positive_days": 1857,
+  "positive_rate": 0.1339,
+  "hotspots": 57000,
+  "per_month": [
+    {
+      "month": "2023-01",
+      "province_days": 1178,
+      "positive_days": 39,
+      "rate": 0.0331
+    },
+    {
+      "month": "2023-02",
+      "province_days": 1064,
+      "positive_days": 28,
+      "rate": 0.0263
+    },
+    {
+      "month": "2023-03",
+      "province_days": 1178,
+      "positive_days": 78,
+      "rate": 0.0662
+    },
+    {
+      "month": "2023-04",
+      "province_days": 1140,
+      "positive_days": 88,
+      "rate": 0.0772
+    },
+    {
+      "month": "2023-05",
+      "province_days": 1178,
+      "positive_days": 104,
+      "rate": 0.0883
+    },
+    {
+      "month": "2023-06",
+      "province_days": 1140,
+      "positive_days": 131,
+      "rate": 0.1149
+    },
+    {
+      "month": "2023-07",
+      "province_days": 1178,
+      "positive_days": 148,
+      "rate": 0.1256
+    },
+    {
+      "month": "2023-08",
+      "province_days": 1178,
+      "positive_days": 280,
+      "rate": 0.2377
+    },
+    {
+      "month": "2023-09",
+      "province_days": 1140,
+      "positive_days": 356,
+      "rate": 0.3123
+    },
+    {
+      "month": "2023-10",
+      "province_days": 1178,
+      "positive_days": 330,
+      "rate": 0.2801
+    },
+    {
+      "month": "2023-11",
+      "province_days": 1140,
+      "positive_days": 164,
+      "rate": 0.1439
+    },
+    {
+      "month": "2023-12",
+      "province_days": 1178,
+      "positive_days": 111,
+      "rate": 0.0942
+    }
+  ],
+  "per_province": [
+    {
+      "province": "Sulawesi Tenggara",
+      "province_days": 365,
+      "positive_days": 169,
+      "rate": 0.463
+    },
+    {
+      "province": "DI Yogyakarta",
+      "province_days": 365,
+      "positive_days": 144,
+      "rate": 0.3945
+    },
+    {
+      "province": "Kalimantan Selatan",
+      "province_days": 365,
+      "positive_days": 109,
+      "rate": 0.2986
+    },
+    {
+      "province": "Nusa Tenggara Timur",
+      "province_days": 365,
+      "positive_days": 104,
+      "rate": 0.2849
+    },
+    {
+      "province": "Papua Selatan",
+      "province_days": 365,
+      "positive_days": 98,
+      "rate": 0.2685
+    },
+    {
+      "province": "Jawa Barat",
+      "province_days": 365,
+      "positive_days": 92,
+      "rate": 0.2521
+    },
+    {
+      "province": "Sumatera Selatan",
+      "province_days": 365,
+      "positive_days": 90,
+      "rate": 0.2466
+    },
+    {
+      "province": "Kalimantan Tengah",
+      "province_days": 365,
+      "positive_days": 82,
+      "rate": 0.2247
+    },
+    {
+      "province": "Sulawesi Utara",
+      "province_days": 365,
+      "positive_days": 79,
+      "rate": 0.2164
+    },
+    {
+      "province": "Banten",
+      "province_days": 365,
+      "positive_days": 75,
+      "rate": 0.2055
+    },
+    {
+      "province": "Kepulauan Bangka Belitung",
+      "province_days": 365,
+      "positive_days": 74,
+      "rate": 0.2027
+    },
+    {
+      "province": "Jawa Timur",
+      "province_days": 365,
+      "positive_days": 73,
+      "rate": 0.2
+    },
+    {
+      "province": "Kalimantan Barat",
+      "province_days": 365,
+      "positive_days": 70,
+      "rate": 0.1918
+    },
+    {
+      "province": "Jawa Tengah",
+      "province_days": 365,
+      "positive_days": 68,
+      "rate": 0.1863
+    },
+    {
+      "province": "Kalimantan Timur",
+      "province_days": 365,
+      "positive_days": 51,
+      "rate": 0.1397
+    },
+    {
+      "province": "Sulawesi Selatan",
+      "province_days": 365,
+      "positive_days": 39,
+      "rate": 0.1068
+    },
+    {
+      "province": "DKI Jakarta",
+      "province_days": 365,
+      "positive_days": 39,
+      "rate": 0.1068
+    },
+    {
+      "province": "Bengkulu",
+      "province_days": 365,
+      "positive_days": 38,
+      "rate": 0.1041
+    },
+    {
+      "province": "Riau",
+      "province_days": 365,
+      "positive_days": 38,
+      "rate": 0.1041
+    },
+    {
+      "province": "Lampung",
+      "province_days": 365,
+      "positive_days": 31,
+      "rate": 0.0849
+    },
+    {
+      "province": "Kalimantan Utara",
+      "province_days": 365,
+      "positive_days": 29,
+      "rate": 0.0795
+    },
+    {
+      "province": "Nusa Tenggara Barat",
+      "province_days": 365,
+      "positive_days": 28,
+      "rate": 0.0767
+    },
+    {
+      "province": "Gorontalo",
+      "province_days": 365,
+      "positive_days": 28,
+      "rate": 0.0767
+    },
+    {
+      "province": "Jambi",
+      "province_days": 365,
+      "positive_days": 26,
+      "rate": 0.0712
+    },
+    {
+      "province": "Papua Pegunungan",
+      "province_days": 365,
+      "positive_days": 21,
+      "rate": 0.0575
+    },
+    {
+      "province": "Maluku Utara",
+      "province_days": 365,
+      "positive_days": 20,
+      "rate": 0.0548
+    },
+    {
+      "province": "Papua",
+      "province_days": 365,
+      "positive_days": 19,
+      "rate": 0.0521
+    },
+    {
+      "province": "Sumatera Utara",
+      "province_days": 365,
+      "positive_days": 16,
+      "rate": 0.0438
+    },
+    {
+      "province": "Aceh",
+      "province_days": 365,
+      "positive_days": 15,
+      "rate": 0.0411
+    },
+    {
+      "province": "Sulawesi Barat",
+      "province_days": 365,
+      "positive_days": 14,
+      "rate": 0.0384
+    },
+    {
+      "province": "Kepulauan Riau",
+      "province_days": 365,
+      "positive_days": 14,
+      "rate": 0.0384
+    },
+    {
+      "province": "Maluku",
+      "province_days": 365,
+      "positive_days": 13,
+      "rate": 0.0356
+    },
+    {
+      "province": "Papua Barat Daya",
+      "province_days": 365,
+      "positive_days": 12,
+      "rate": 0.0329
+    },
+    {
+      "province": "Sulawesi Tengah",
+      "province_days": 365,
+      "positive_days": 10,
+      "rate": 0.0274
+    },
+    {
+      "province": "Papua Tengah",
+      "province_days": 365,
+      "positive_days": 10,
+      "rate": 0.0274
+    },
+    {
+      "province": "Papua Barat",
+      "province_days": 365,
+      "positive_days": 9,
+      "rate": 0.0247
+    },
+    {
+      "province": "Bali",
+      "province_days": 365,
+      "positive_days": 7,
+      "rate": 0.0192
+    },
+    {
+      "province": "Sumatera Barat",
+      "province_days": 365,
+      "positive_days": 3,
+      "rate": 0.0082
+    }
+  ],
+  "top5": [
+    {
+      "province": "Sulawesi Tenggara",
+      "province_days": 365,
+      "positive_days": 169,
+      "rate": 0.463
+    },
+    {
+      "province": "DI Yogyakarta",
+      "province_days": 365,
+      "positive_days": 144,
+      "rate": 0.3945
+    },
+    {
+      "province": "Kalimantan Selatan",
+      "province_days": 365,
+      "positive_days": 109,
+      "rate": 0.2986
+    },
+    {
+      "province": "Nusa Tenggara Timur",
+      "province_days": 365,
+      "positive_days": 104,
+      "rate": 0.2849
+    },
+    {
+      "province": "Papua Selatan",
+      "province_days": 365,
+      "positive_days": 98,
+      "rate": 0.2685
+    }
+  ],
+  "bottom5": [
+    {
+      "province": "Sulawesi Tengah",
+      "province_days": 365,
+      "positive_days": 10,
+      "rate": 0.0274
+    },
+    {
+      "province": "Papua Tengah",
+      "province_days": 365,
+      "positive_days": 10,
+      "rate": 0.0274
+    },
+    {
+      "province": "Papua Barat",
+      "province_days": 365,
+      "positive_days": 9,
+      "rate": 0.0247
+    },
+    {
+      "province": "Bali",
+      "province_days": 365,
+      "positive_days": 7,
+      "rate": 0.0192
+    },
+    {
+      "province": "Sumatera Barat",
+      "province_days": 365,
+      "positive_days": 3,
+      "rate": 0.0082
+    }
+  ]
+}

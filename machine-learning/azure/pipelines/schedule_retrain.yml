@@ -1,0 +1,18 @@
+$schema: https://azuremlschemas.azureedge.net/latest/schedule.schema.json
+name: georisk-retrain-monthly
+display_name: GeoRisk retrain bulanan
+description: Retraining model lean D-D+2 + promosi champion setiap tanggal 10 pukul 02.00 WIB
+trigger:
+  type: recurrence
+  frequency: month
+  interval: 1
+  schedule:
+    hours: [2]
+    minutes: [0]
+    month_days: [10]
+  start_time: "2026-12-10T02:00:00"
+  time_zone: "SE Asia Standard Time"
+create_job:
+  type: pipeline
+  job: ./retrain_pipeline.yml
+  experiment_name: georisk-retrain

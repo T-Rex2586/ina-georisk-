@@ -1,0 +1,233 @@
+{
+  "generated_at": "2026-12-03T23:40:51.335924+00:00",
+  "input": "E:\\ina-georisk-\\machine-learning\\data\\reference\\provinces_raw.geojson",
+  "output": "E:\\ina-georisk-\\machine-learning\\data\\reference\\provinces.geojson",
+  "features": 38,
+  "valid_geometries": 38,
+  "duplicate_province_ids": 0,
+  "gold_locations": 38,
+  "points_inside": 34,
+  "points_nearest": 4,
+  "assignments": [
+    {
+      "location": "Aceh",
+      "declared_province": "Aceh",
+      "assigned_province": "Aceh",
+      "distance_km": 2.471,
+      "method": "nearest"
+    },
+    {
+      "location": "Jawa Timur",
+      "declared_province": "Jawa Timur",
+      "assigned_province": "Jawa Timur",
+      "distance_km": 2.483,
+      "method": "nearest"
+    },
+    {
+      "location": "Papua Barat",
+      "declared_province": "Papua Barat",
+      "assigned_province": "Papua Barat",
+      "distance_km": 2.684,
+      "method": "nearest"
+    },
+    {
+      "location": "Sulawesi Selatan",
+      "declared_province": "Sulawesi Selatan",
+      "assigned_province": "Sulawesi Selatan",
+      "distance_km": 1.803,
+      "method": "nearest"
+    }
+  ],
+  "province_codes": [
+    {
+      "province": "Aceh",
+      "province_code": "11",
+      "province_id": "11"
+    },
+    {
+      "province": "Bali",
+      "province_code": "51",
+      "province_id": "51"
+    },
+    {
+      "province": "Banten",
+      "province_code": "36",
+      "province_id": "36"
+    },
+    {
+      "province": "Bengkulu",
+      "province_code": "17",
+      "province_id": "17"
+    },
+    {
+      "province": "DI Yogyakarta",
+      "province_code": "34",
+      "province_id": "34"
+    },
+    {
+      "province": "DKI Jakarta",
+      "province_code": "31",
+      "province_id": "31"
+    },
+    {
+      "province": "Gorontalo",
+      "province_code": "75",
+      "province_id": "75"
+    },
+    {
+      "province": "Jambi",
+      "province_code": "15",
+      "province_id": "15"
+    },
+    {
+      "province": "Jawa Barat",
+      "province_code": "32",
+      "province_id": "32"
+    },
+    {
+      "province": "Jawa Tengah",
+      "province_code": "33",
+      "province_id": "33"
+    },
+    {
+      "province": "Jawa Timur",
+      "province_code": "35",
+      "province_id": "35"
+    },
+    {
+      "province": "Kalimantan Barat",
+      "province_code": "61",
+      "province_id": "61"
+    },
+    {
+      "province": "Kalimantan Selatan",
+      "province_code": "63",
+      "province_id": "63"
+    },
+    {
+      "province": "Kalimantan Tengah",
+      "province_code": "62",
+      "province_id": "62"
+    },
+    {
+      "province": "Kalimantan Timur",
+      "province_code": "64",
+      "province_id": "64"
+    },
+    {
+      "province": "Kalimantan Utara",
+      "province_code": "65",
+      "province_id": "65"
+    },
+    {
+      "province": "Kepulauan Bangka Belitung",
+      "province_code": "19",
+      "province_id": "19"
+    },
+    {
+      "province": "Kepulauan Riau",
+      "province_code": "21",
+      "province_id": "21"
+    },
+    {
+      "province": "Lampung",
+      "province_code": "18",
+      "province_id": "18"
+    },
+    {
+      "province": "Maluku",
+      "province_code": "81",
+      "province_id": "81"
+    },
+    {
+      "province": "Maluku Utara",
+      "province_code": "82",
+      "province_id": "82"
+    },
+    {
+      "province": "Nusa Tenggara Barat",
+      "province_code": "52",
+      "province_id": "52"
+    },
+    {
+      "province": "Nusa Tenggara Timur",
+      "province_code": "53",
+      "province_id": "53"
+    },
+    {
+      "province": "Papua",
+      "province_code": "91",
+      "province_id": "91-A"
+    },
+    {
+      "province": "Papua Barat",
+      "province_code": "92",
+      "province_id": "92-A"
+    },
+    {
+      "province": "Papua Barat Daya",
+      "province_code": "92",
+      "province_id": "92-B"
+    },
+    {
+      "province": "Papua Pegunungan",
+      "province_code": "91",
+      "province_id": "91-B"
+    },
+    {
+      "province": "Papua Selatan",
+      "province_code": "91",
+      "province_id": "91-C"
+    },
+    {
+      "province": "Papua Tengah",
+      "province_code": "91",
+      "province_id": "91-D"
+    },
+    {
+      "province": "Riau",
+      "province_code": "14",
+      "province_id": "14"
+    },
+    {
+      "province": "Sulawesi Barat",
+      "province_code": "76",
+      "province_id": "76"
+    },
+    {
+      "province": "Sulawesi Selatan",
+      "province_code": "73",
+      "province_id": "73"
+    },
+    {
+      "province": "Sulawesi Tengah",
+      "province_code": "72",
+      "province_id": "72"
+    },
+    {
+      "province": "Sulawesi Tenggara",
+      "province_code": "74",
+      "province_id": "74"
+    },
+    {
+      "province": "Sulawesi Utara",
+      "province_code": "71",
+      "province_id": "71"
+    },
+    {
+      "province": "Sumatera Barat",
+      "province_code": "13",
+      "province_id": "13"
+    },
+    {
+      "province": "Sumatera Selatan",
+      "province_code": "16",
+      "province_id": "16"
+    },
+    {
+      "province": "Sumatera Utara",
+      "province_code": "12",
+      "province_id": "12"
+    }
+  ]
+}

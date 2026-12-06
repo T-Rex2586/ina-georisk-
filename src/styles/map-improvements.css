@@ -1,0 +1,567 @@
+/* Map improvements: satellite labels, province check, collapsible panel */
+
+.fs-map-panel {
+  transition: transform 220ms ease, opacity 220ms ease;
+}
+
+.fs-map-panel.is-hidden {
+  transform: translateX(-115%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fs-map-panel__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fs-map-panel__collapse {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--fs-line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--fs-muted);
+  cursor: pointer;
+}
+
+.fs-map-panel__collapse:hover {
+  color: var(--fs-mist);
+  background: rgba(233, 237, 227, 0.06);
+}
+
+.fs-map-panel-reopen {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 26;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(233, 237, 227, 0.22);
+  border-radius: 999px;
+  background: rgba(9, 29, 20, 0.94);
+  color: var(--fs-mist);
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+}
+
+.fs-province-card {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 22;
+  width: 300px;
+  padding: 16px;
+  border: 1px solid rgba(233, 237, 227, 0.18);
+  border-radius: var(--fs-radius);
+  background: rgba(9, 29, 20, 0.94);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(14px);
+}
+
+.fs-province-card .fs-eyebrow {
+  margin-bottom: 4px;
+}
+
+.fs-province-card h2 {
+  margin: 0 0 12px;
+  font-family: 'Plus Jakarta Sans', Manrope, sans-serif;
+  font-size: 22px;
+  letter-spacing: -0.03em;
+  color: var(--fs-mist);
+}
+
+.fs-province-card__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--fs-muted);
+  cursor: pointer;
+}
+
+.fs-province-card__close:hover {
+  color: var(--fs-mist);
+  background: rgba(233, 237, 227, 0.08);
+}
+
+.fs-province-card__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.fs-province-card__stats > div {
+  border-top: 1px solid var(--fs-line);
+  padding-top: 8px;
+}
+
+.fs-province-card__stats svg {
+  color: var(--fs-ember);
+  margin-bottom: 4px;
+}
+
+.fs-province-card__stats strong {
+  display: block;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--fs-mist);
+}
+
+.fs-province-card__stats span {
+  display: block;
+  margin-top: 3px;
+  font-size: 8px;
+  letter-spacing: 0.04em;
+  color: var(--fs-muted);
+}
+
+.fs-province-card p {
+  margin: 0 0 12px;
+  font-size: 10px;
+  line-height: 1.55;
+  color: var(--fs-muted);
+}
+
+.fs-province-card > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--fs-ember);
+}
+
+.fs-basemap-list button {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.fs-filter-hint {
+  margin: 6px 0 12px;
+  font-size: 9px;
+  line-height: 1.5;
+  color: #7f8f83;
+}
+
+.fs-detail-panel__meta {
+  margin: 0 0 10px;
+  font-size: 9px;
+  letter-spacing: 0.03em;
+  color: #5c6b5f;
+}
+
+.fs-detail-panel__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #b4471a;
+  text-decoration: none;
+}
+
+.fs-detail-panel__link:hover {
+  text-decoration: underline;
+}
+
+/* Legenda bentuk gunung api */
+
+.fs-map-legend__title {
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #7f8f83;
+}
+
+.fs-map-legend i {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.fs-map-scope {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: -4px 0 12px;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #7f8f83;
+}
+
+.fs-map-scope b {
+  color: var(--fs-mist);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.fs-map-legend-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--fs-line);
+  font-size: 9px;
+  color: var(--fs-muted);
+}
+
+.fs-map-legend-note > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.fs-map-legend-note > span:first-child {
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #7f8f83;
+}
+
+.fs-volcano-dot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  display: inline-block;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+/* Daftar <option> bawaan browser tidak mengikuti tema gelap; paksa gelap. */
+.fs-map-panel .fs-select option {
+  background: #0c1f17;
+  color: var(--fs-mist);
+}
+
+/* Pemilih tanggal: kalender sendiri supaya warnanya terbaca */
+
+.fs-date-filter {
+  position: relative;
+  margin-bottom: 2px;
+}
+
+.fs-date-filter__fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.fs-date-filter__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 8px;
+  border: 1px solid var(--fs-line);
+  border-radius: 6px;
+  background: rgba(9, 29, 20, 0.6);
+  color: var(--fs-mist);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.fs-date-filter__trigger svg {
+  color: var(--fs-ember);
+  flex: none;
+}
+
+.fs-date-filter__trigger span {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.fs-date-filter__trigger em {
+  font-style: normal;
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7f8f83;
+}
+
+.fs-date-filter__trigger b {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--fs-mist);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fs-date-filter__trigger.is-open {
+  border-color: rgba(255, 135, 61, 0.55);
+}
+
+.fs-date-filter__trigger:hover {
+  border-color: rgba(233, 237, 227, 0.28);
+}
+
+.fs-date-filter__panel {
+  margin-top: 8px;
+  padding: 10px;
+  border: 1px solid var(--fs-line);
+  border-radius: 8px;
+  background: #0c1f17;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.28);
+}
+
+@media (min-width: 901px) {
+  /* Panel peta memotong isinya (overflow-y: auto). Selama kalender terbuka,
+     izinkan popover keluar dari panel supaya tidak terpotong. */
+  .fs-map-panel.has-floating-popover {
+    overflow: visible;
+  }
+
+  .fs-date-filter__panel {
+    position: absolute;
+    top: calc(100% + 8px);
+    bottom: auto;
+    left: 0;
+    right: auto;
+    width: min(560px, calc(100vw - 80px));
+    z-index: 40;
+    margin-top: 0;
+    max-height: calc(100vh - 160px);
+    overflow-y: auto;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  .fs-date-filter__months {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    align-items: start;
+  }
+}
+
+.fs-date-filter__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.fs-date-filter__nav strong {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--fs-mist);
+  text-transform: capitalize;
+}
+
+.fs-date-filter__nav button {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--fs-line);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--fs-muted);
+  cursor: pointer;
+}
+
+.fs-date-filter__nav button:hover {
+  color: var(--fs-mist);
+  background: rgba(233, 237, 227, 0.06);
+}
+
+.fs-date-filter__nav button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.fs-date-filter__nav button:disabled:hover {
+  color: var(--fs-muted);
+  background: transparent;
+}
+
+.fs-date-filter__weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  margin-bottom: 4px;
+}
+
+.fs-date-filter__weekdays span {
+  text-align: center;
+  font-size: 8px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #6f7f72;
+}
+
+.fs-date-filter__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.fs-date-filter__mode {
+  margin: 0 0 4px;
+  font-size: 10px;
+  line-height: 1.4;
+  color: #7f8f83;
+}
+
+.fs-date-filter__mode b {
+  color: var(--fs-ember);
+  font-weight: 700;
+}
+
+.fs-date-filter__months {
+  display: grid;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.fs-date-filter__month-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+
+.fs-date-filter__month-head strong {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--fs-mist);
+  text-transform: capitalize;
+}
+
+.fs-date-filter__month .fs-date-filter__weekdays {
+  margin-bottom: 3px;
+}
+
+.fs-date-filter__day {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: rgba(233, 237, 227, 0.04);
+  color: var(--fs-mist);
+  font-family: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.fs-date-filter__day:hover {
+  color: var(--fs-ember);
+  border-color: rgba(255, 135, 61, 0.4);
+}
+
+.fs-date-filter__day.in-range {
+  background: rgba(255, 135, 61, 0.16);
+  color: var(--fs-mist);
+}
+
+.fs-date-filter__day.is-selected {
+  background: var(--fs-ember);
+  border-color: var(--fs-ember);
+  color: #0b1914;
+  font-weight: 700;
+}
+
+.fs-date-filter__day:disabled,
+.fs-date-filter__day:disabled:hover {
+  color: #3a463f;
+  background: transparent;
+  border-color: transparent;
+  cursor: default;
+}
+
+.fs-date-filter__range {
+  margin: 0 0 8px;
+  font-size: 9px;
+  line-height: 1.4;
+  color: #7f8f83;
+}
+
+.fs-date-filter__footer {
+  position: sticky;
+  bottom: -10px;
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+  margin: 10px -10px -10px;
+  padding: 8px 10px;
+  background: #0c1f17;
+  border-top: 1px solid var(--fs-line);
+}
+
+.fs-date-filter__footer .fs-date-filter__all {
+  flex: 1;
+  width: auto;
+  margin-top: 0;
+  padding: 8px;
+}
+
+.fs-date-filter__done {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid var(--fs-ember);
+  border-radius: 6px;
+  background: var(--fs-ember);
+  color: #0b1914;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.fs-date-filter__done:hover {
+  filter: brightness(1.06);
+}
+
+.fs-date-filter__all {
+  width: 100%;
+  margin-top: 8px;
+  padding: 7px;
+  border: 1px solid var(--fs-line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--fs-muted);
+  font-family: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.fs-date-filter__all:hover {
+  border-color: rgba(233, 237, 227, 0.28);
+  color: var(--fs-mist);
+}
+
+.fs-date-filter__all.is-active {
+  border-color: rgba(255, 135, 61, 0.55);
+  color: var(--fs-ember);
+}@media (max-width: 900px) {
+  .fs-map-panel__collapse {
+    display: none;
+  }
+
+  .fs-province-card {
+    top: auto;
+    left: 12px;
+    right: 12px;
+    bottom: 64px;
+    width: auto;
+  }
+}

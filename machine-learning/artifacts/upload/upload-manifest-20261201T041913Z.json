@@ -1,0 +1,1189 @@
+{
+  "uploaded_at": "2026-12-01T04:19:13.429494+00:00",
+  "container": "georisk-ml",
+  "files": [
+    {
+      "blob": "bronze/runs/2023/01/01/0000/air_quality/latest_air_quality.csv",
+      "size_mb": 158.478,
+      "sha256": "8217c05925e99772612d8344735dbf5498cfd938718983753d2aa855e91ce10a"
+    },
+    {
+      "blob": "bronze/runs/2023/01/01/0000/firms/latest_hotspots.csv",
+      "size_mb": 24.889,
+      "sha256": "f95c2701e979fb2b711004fd7bca4cd1e7ad8003c3320cbd37adfa18c1d60c84"
+    },
+    {
+      "blob": "bronze/runs/2023/01/01/0000/manifest.json",
+      "size_mb": 0.001,
+      "sha256": "afac56202f07eb0a1dae63cd474fdaffca9def643d89ad109bdc56ab991e1e93"
+    },
+    {
+      "blob": "bronze/runs/2023/01/01/0000/mcd_burned_scar/latest_burned_scar.csv",
+      "size_mb": 0.651,
+      "sha256": "e121cb34b4bd999e9bf7b8838762ba6d933c4dd5a2bc21714b960bb8b74ad1ce"
+    },
+    {
+      "blob": "bronze/runs/2023/01/01/0000/weather/latest_weather.csv",
+      "size_mb": 159.89,
+      "sha256": "7922643ee11c34f21c2a6dd694cd8f19bfc0f28312fb618804aaf85eef8e79d0"
+    },
+    {
+      "blob": "silver/air_quality/year=2023/month=1/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.409,
+      "sha256": "86db3b5906e224f6d5a96bd74111bcb423138d2d5b4d96b2125f1bf0b54a280a"
+    },
+    {
+      "blob": "silver/air_quality/year=2023/month=10/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.439,
+      "sha256": "f936e6e4e2fd5dd2c9118257736338d75e02acec4384be1cfca347dc9532fdd2"
+    },
+    {
+      "blob": "silver/air_quality/year=2023/month=11/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.419,
+      "sha256": "1aa00c69f0fb3bac9367dfddd358d60c6a8c050e2c620c1ea49f6a1c9374b8ab"
+    },
+    {
+      "blob": "silver/air_quality/year=2023/month=12/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.416,
+      "sha256": "ddabb8aee3ce246fbe2db47202de8498fc834b61892e9794f09396638bf11f23"
+    },
+    {
+      "blob": "silver/air_quality/year=2023/month=2/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.376,
+      "sha256": "0613fe34d2ec5f81f6752b40fafef92e8dfa804ff98c0f20d3bc7e2a231c03d5"
+    },
+    {
+      "blob": "silver/air_quality/year=2023/month=3/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.423,
+      "sha256": "cde6c462bcada676dbc3e4a6a3c0ef627bc1f2e6a801a5b21ff82c883dd652d1"
+    },
+    {
+      "blob": "silver/air_quality/year=2023/month=4/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.414,
+      "sha256": "98273ae115e4d80ceaecd630c37116d94be10ceef8bcf15d81f2ec21ca92f08a"
+    },
+    {
+      "blob": "silver/air_quality/year=2023/month=5/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.425,
+      "sha256": "34d8603e9de88e3c98abc7b5beeeafbb072bb87e39be530b7f57ad66804e6a06"
+    },
+    {
+      "blob": "silver/air_quality/year=2023/month=6/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.423,
+      "sha256": "c178137446cf615ccd44a6c4e3c4e7f8d48842ef6da6e1b9676694d5b3ad1b48"
+    },
+    {
+      "blob": "silver/air_quality/year=2023/month=7/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.422,
+      "sha256": "ee3eced148886807ff73ae3bce70c588bcfcddb732af6e49a1b2f4fe8a00b4d9"
+    },
+    {
+      "blob": "silver/air_quality/year=2023/month=8/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.421,
+      "sha256": "d358d004ee4fa9d30331193864f4174d260009f970d3a6b936d4c8552c49dd9f"
+    },
+    {
+      "blob": "silver/air_quality/year=2023/month=9/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.418,
+      "sha256": "a3fe05f458a70b3715b58e06ee44ac73cb6088c9d1c538d6e02ab8359db3c416"
+    },
+    {
+      "blob": "silver/air_quality/year=2024/month=1/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.409,
+      "sha256": "38b0aa3af5cc562217c4b05032f35a50ada83573aa835cd5bbec1846818543f4"
+    },
+    {
+      "blob": "silver/air_quality/year=2024/month=10/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.43,
+      "sha256": "2d457a4167b15e77757df5e4c7dfea2f7675e2df6ca0b3d9fe808fc765c14a56"
+    },
+    {
+      "blob": "silver/air_quality/year=2024/month=11/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.452,
+      "sha256": "ec0182184900e5dfa33c1e2c3eb160b54cea64681762a7aec3ccd013629cbae3"
+    },
+    {
+      "blob": "silver/air_quality/year=2024/month=12/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.437,
+      "sha256": "57268fc2581cdb8e6408ed0331930edc3d9c5032c671d4da98a17eec97d8a143"
+    },
+    {
+      "blob": "silver/air_quality/year=2024/month=2/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.393,
+      "sha256": "3c3968a37ae58f0cc276b398d0801dd87087cc69d7b9ce03893dcf88600a7ec8"
+    },
+    {
+      "blob": "silver/air_quality/year=2024/month=3/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.424,
+      "sha256": "e22d93db8356d7d6816815f44a547dea4f794bd5d8a2f8488a012b0524986377"
+    },
+    {
+      "blob": "silver/air_quality/year=2024/month=4/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.42,
+      "sha256": "77b0106a03d4d0121fc1f13f29b93b2525e3ed698709c76b5ce5575a8f528d56"
+    },
+    {
+      "blob": "silver/air_quality/year=2024/month=5/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.43,
+      "sha256": "c6418a5094478262ab75b6ee3defc1976ebc1d9f4b478a1b58bc044e1de60a99"
+    },
+    {
+      "blob": "silver/air_quality/year=2024/month=6/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.415,
+      "sha256": "f0f9ca916920c303d31785bc4558fc8fd2091eebf3ca3e4b72d9fde80ae60489"
+    },
+    {
+      "blob": "silver/air_quality/year=2024/month=7/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.422,
+      "sha256": "2e77a38ebe9ceaf82d67b318ce14e3943bbb33bfbd730df5ca14ebd8939c92b6"
+    },
+    {
+      "blob": "silver/air_quality/year=2024/month=8/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.418,
+      "sha256": "a6a44372b513ce394b928f3be18928960301e833f6af71b1532311c14929990f"
+    },
+    {
+      "blob": "silver/air_quality/year=2024/month=9/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.412,
+      "sha256": "1ed178175cf7d1562d886b3e8451fcf9ebe9d7b298b027fd24193354b20da9a7"
+    },
+    {
+      "blob": "silver/air_quality/year=2025/month=1/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.435,
+      "sha256": "8bc91b14e2f32c46d886be0d965c1dcc2c9439757d6712f8a14b0594e772ecf1"
+    },
+    {
+      "blob": "silver/air_quality/year=2025/month=10/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.457,
+      "sha256": "c5351ba4cd288eb3eae0f4f2e41be387f7b3caa7796da741c8318e9334ffc6fa"
+    },
+    {
+      "blob": "silver/air_quality/year=2025/month=11/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.44,
+      "sha256": "964a608eb272d954b833d65406d6397165ac1516cebd5817646de01dd388b3c3"
+    },
+    {
+      "blob": "silver/air_quality/year=2025/month=12/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.431,
+      "sha256": "a80439b41f484f5026431f78f243bc5079e805360ba022d9438a4d3b34a55883"
+    },
+    {
+      "blob": "silver/air_quality/year=2025/month=2/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.407,
+      "sha256": "5611a284245656a45b3a6c8c62cb3ce5f5e1d4f9c8d775a5dcfba3ee01d10150"
+    },
+    {
+      "blob": "silver/air_quality/year=2025/month=3/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.449,
+      "sha256": "f0fadb4dcbebc23813b7d0dd31608f43782c09931adfb749a1eda5e2db629ab4"
+    },
+    {
+      "blob": "silver/air_quality/year=2025/month=4/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.442,
+      "sha256": "0734c50517553c4c1b7c92224f99c4e26aa4f76f18386292d6440fab58ab782f"
+    },
+    {
+      "blob": "silver/air_quality/year=2025/month=5/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.449,
+      "sha256": "8607130c2c93290a62d0b2c5ae7bb5d14392f995401db90ff1311579d85d0841"
+    },
+    {
+      "blob": "silver/air_quality/year=2025/month=6/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.426,
+      "sha256": "a7ffa711abb1844f8740e8afca3eba6157bb7db75ad36e5ae4ac1d30c20b25aa"
+    },
+    {
+      "blob": "silver/air_quality/year=2025/month=7/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.437,
+      "sha256": "3260c00b7bacccc6c2dd35e0528250887f78593c72cd973db60e2f1de8e3bc4b"
+    },
+    {
+      "blob": "silver/air_quality/year=2025/month=8/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.441,
+      "sha256": "759c7acfd467b9fe4d504b0c5ea7801e33aba9e89f1c53bbb1899675bf0c6b78"
+    },
+    {
+      "blob": "silver/air_quality/year=2025/month=9/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.433,
+      "sha256": "65745036843300eb3cb12a58b65d4e5b1783a004924674801bb98a63ae9ff1f4"
+    },
+    {
+      "blob": "silver/air_quality/year=2026/month=1/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.416,
+      "sha256": "d47129882f48dceb22b326b94a8ace1c0fd41185ce4cf7fba1156977690c56c7"
+    },
+    {
+      "blob": "silver/air_quality/year=2026/month=10/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.508,
+      "sha256": "89c220efc8521207509c882e72ba10defd80d8ed244942aa21fe62e42c31e5f5"
+    },
+    {
+      "blob": "silver/air_quality/year=2026/month=11/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.437,
+      "sha256": "f5f407f573fe8f49f7fd09213e9b904947d8ece395f5231815e2edf4817414d8"
+    },
+    {
+      "blob": "silver/air_quality/year=2026/month=2/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.388,
+      "sha256": "d90081ec67ed0c1efb24bf8af03840977055ce502937ae2f0c3cf3e0152bf796"
+    },
+    {
+      "blob": "silver/air_quality/year=2026/month=3/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.423,
+      "sha256": "f8221f5e9801324dd8dcd02a981be0f4b931e6fb9d47737c905875dee82b76f5"
+    },
+    {
+      "blob": "silver/air_quality/year=2026/month=4/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.425,
+      "sha256": "4137e754fda0401bcff80f9390ed275b4227e1c0d298c571b02e65729b997d9e"
+    },
+    {
+      "blob": "silver/air_quality/year=2026/month=5/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.434,
+      "sha256": "a80374b549f3ce35b872a6f6145ea068ccc98204a0a2ea0078ed4c27329ab62c"
+    },
+    {
+      "blob": "silver/air_quality/year=2026/month=6/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.418,
+      "sha256": "9616d2a545b22b8e2219a2a94be8cdb43dd0659bcba0f93d7055dcf947493d2b"
+    },
+    {
+      "blob": "silver/air_quality/year=2026/month=7/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.425,
+      "sha256": "0e869caf2ead617203e01c7f9d7610c58fd33ad3b4a244466643ac4d7a2172a8"
+    },
+    {
+      "blob": "silver/air_quality/year=2026/month=8/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.444,
+      "sha256": "7d63beaf71fa8cb9cf03f35f735a01baf6b745fa717422aa79b344cff6751d37"
+    },
+    {
+      "blob": "silver/air_quality/year=2026/month=9/804fec694fa74d54b3c222a01d19e312-0.parquet",
+      "size_mb": 0.464,
+      "sha256": "9e0a2a03bfa1124f88cdec490a4204e6f5a4f1c39007058cdb4b6485b7514c1b"
+    },
+    {
+      "blob": "silver/firms/year=2023/month=1/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.02,
+      "sha256": "62173929a816f33e41cce668bb73aef2845fd8500c3310c5736082c9faf11bcd"
+    },
+    {
+      "blob": "silver/firms/year=2023/month=10/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.313,
+      "sha256": "ed1bc1186145a8c06d828c8a5f63af77458aac52da3a7affbb22a47b63db09a2"
+    },
+    {
+      "blob": "silver/firms/year=2023/month=11/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.098,
+      "sha256": "78740dc59a4466d6fe08bcbfcfab12e456549328b51ac35c0795fe7a07cc5e78"
+    },
+    {
+      "blob": "silver/firms/year=2023/month=12/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.036,
+      "sha256": "617d5caef27e1d4b004ff8cbb3de69343a4688e4ad1a5be14f5dd56354e486dc"
+    },
+    {
+      "blob": "silver/firms/year=2023/month=2/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.019,
+      "sha256": "896eadcaa43c1f2ec27a85ccb38eeaefb4b2e5847e411ae0d8ce6e75cf7e7d96"
+    },
+    {
+      "blob": "silver/firms/year=2023/month=3/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.028,
+      "sha256": "6c7e76b46d00802c1ac72c18d6676b14988dd0039c5bf0eca7da493d7af0d97e"
+    },
+    {
+      "blob": "silver/firms/year=2023/month=4/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.036,
+      "sha256": "1a420a7976c331dd0d10b8b2be97238938ee197c3b02064fa8202325b473f1d3"
+    },
+    {
+      "blob": "silver/firms/year=2023/month=5/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.042,
+      "sha256": "134b8c6967ab529aea39b2e013c20eb44706570b38328e5c6d656fee4a097662"
+    },
+    {
+      "blob": "silver/firms/year=2023/month=6/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.049,
+      "sha256": "b3813049bd11914612fe71ce33847f3321b097434c643641b9d116027d024d45"
+    },
+    {
+      "blob": "silver/firms/year=2023/month=7/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.097,
+      "sha256": "97c474e4b4426c28b4da4201b58d43cb95832e0c5dae810ad818bf4193746525"
+    },
+    {
+      "blob": "silver/firms/year=2023/month=8/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.209,
+      "sha256": "1c0782c034e3a6ffe374c12d998ed70f1cb64625ae400ab66422e1fab800d3ef"
+    },
+    {
+      "blob": "silver/firms/year=2023/month=9/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.294,
+      "sha256": "3ba769f25e32e685cec373773c8894046175ca511551caf9d86b51800f3402ce"
+    },
+    {
+      "blob": "silver/firms/year=2024/month=1/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.024,
+      "sha256": "7ff595236459586b9596e0f771d8ff479ad486d7cbe1d6a65543696af9b5a443"
+    },
+    {
+      "blob": "silver/firms/year=2024/month=10/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.096,
+      "sha256": "b823d1ae9f1899c57f6bdd30db8809ec3317583b7f890ca50ee0f24bf47c5218"
+    },
+    {
+      "blob": "silver/firms/year=2024/month=11/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.037,
+      "sha256": "eacf05f7de4dcf939882eb42d918acd72ea3cb1205238d9dc17858d7055b3268"
+    },
+    {
+      "blob": "silver/firms/year=2024/month=12/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.017,
+      "sha256": "3fc2611b2002b6bf92391b08bb45b2376fa16396b0a39b347b9785c3dbcbe28e"
+    },
+    {
+      "blob": "silver/firms/year=2024/month=2/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.036,
+      "sha256": "2e80c67b2fb0e06687c7ccc1480ea550aff20caa4756dc7f993a61650dbbbc38"
+    },
+    {
+      "blob": "silver/firms/year=2024/month=3/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.043,
+      "sha256": "e730d5f706e8d0e4c7c1a9073f262c6f1ea9bac05b9c1cd6bcc8b14322ed192c"
+    },
+    {
+      "blob": "silver/firms/year=2024/month=4/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.043,
+      "sha256": "b558682ff1a18994fb17e5930534bb84477535530d0cdb46b4174398be6181e3"
+    },
+    {
+      "blob": "silver/firms/year=2024/month=5/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.033,
+      "sha256": "18edd66b3480dbf427f3c6ac05834d23062d6bd2e640adff39e2d548282a778c"
+    },
+    {
+      "blob": "silver/firms/year=2024/month=6/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.033,
+      "sha256": "be7ea9e3c55b244d56249d07bc54f55ff797b667ebab565534f3f5e65fe685a6"
+    },
+    {
+      "blob": "silver/firms/year=2024/month=7/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.079,
+      "sha256": "57771839efdec4654795e29f845fabbef00195da7ef418976ecd98d8e25dc591"
+    },
+    {
+      "blob": "silver/firms/year=2024/month=8/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.085,
+      "sha256": "4a8f0019e958bf30ef19a62057072f5bea80f39ceee241d3d8b54eb5f40d8aac"
+    },
+    {
+      "blob": "silver/firms/year=2024/month=9/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.166,
+      "sha256": "98a2cb265434423f7021cff3db25c470ac41ff755e74275833ea3a5976823234"
+    },
+    {
+      "blob": "silver/firms/year=2025/month=1/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.016,
+      "sha256": "abdd13635df017156370946d3db2d7b9cc6debe502d0b0276a9a860d870f2616"
+    },
+    {
+      "blob": "silver/firms/year=2025/month=10/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.06,
+      "sha256": "a5bbaf71761b194bb5f426639658f6a2df6f6a5f965b3a385d50a5406a6f7995"
+    },
+    {
+      "blob": "silver/firms/year=2025/month=11/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.028,
+      "sha256": "7750b8368e25c2b4d460e28b7133f593b8c944b9b44bb211709e523791a12cd3"
+    },
+    {
+      "blob": "silver/firms/year=2025/month=12/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.017,
+      "sha256": "dadbf602deebfdd95695801c41b80e7ffdff614ff8d4cc0dc1845b8986c78e16"
+    },
+    {
+      "blob": "silver/firms/year=2025/month=2/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.021,
+      "sha256": "2f9ed2bae1e00881cc57fe6f8021b6da8208a949e38518b729b207d8de2866be"
+    },
+    {
+      "blob": "silver/firms/year=2025/month=3/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.022,
+      "sha256": "d9416723ee1c8563813b595d184926897827993f4f79a1bb59fd0000b19e4efe"
+    },
+    {
+      "blob": "silver/firms/year=2025/month=4/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.023,
+      "sha256": "6b8494941428a6ea65722ed0ae94665103099cbb74f9a210c776a3221c643488"
+    },
+    {
+      "blob": "silver/firms/year=2025/month=5/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.03,
+      "sha256": "0dd9bc11caf9a1c87a87d0bb07ea346cd6c1cb57854b082dea2baa2b772eb7b8"
+    },
+    {
+      "blob": "silver/firms/year=2025/month=6/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.036,
+      "sha256": "99d2f6baad74ff4919b77e07057c1b4d17bf53897170fef6707af27fdc237004"
+    },
+    {
+      "blob": "silver/firms/year=2025/month=7/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.111,
+      "sha256": "eed24bc95412f5603a9b6ee757809459574b60e22fc3eba7b59c8c9259f6389b"
+    },
+    {
+      "blob": "silver/firms/year=2025/month=8/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.08,
+      "sha256": "da13f6223fddd3cdb4253d3fc20b8c292c660dc055e7f8ae0cd5a88bbaf68527"
+    },
+    {
+      "blob": "silver/firms/year=2025/month=9/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.088,
+      "sha256": "a3b27c908bd36266a3178567dacb9895d10478f8006d86b375e8cf1ad25900dd"
+    },
+    {
+      "blob": "silver/firms/year=2026/month=1/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.033,
+      "sha256": "7b13749d9755a55b30306539ba53ac6b4af12bbbb665250430d47bcd75a49a5f"
+    },
+    {
+      "blob": "silver/firms/year=2026/month=10/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 1.091,
+      "sha256": "cdeb4c443fce924ca795d4ac429363f12f93fcf114dd6e44f8ffa5e844413a56"
+    },
+    {
+      "blob": "silver/firms/year=2026/month=11/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.187,
+      "sha256": "103d3a062832f3ab783a261f65e20174a85c9e4fa1ace10285aa859309e244b4"
+    },
+    {
+      "blob": "silver/firms/year=2026/month=2/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.029,
+      "sha256": "e0ac9de0daf94a58141b17de900129d232d932a15a0c946b9b71ef1ceab0465f"
+    },
+    {
+      "blob": "silver/firms/year=2026/month=3/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.054,
+      "sha256": "9b2e748632f84d6006c0c7eb2bd93f597e0368808e43995f3d0f257b23c09d1f"
+    },
+    {
+      "blob": "silver/firms/year=2026/month=4/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.043,
+      "sha256": "cfb5bff6f1dc516ffe91ea40722782fe11fd3189103bcc42002c8f87a9fdb2c8"
+    },
+    {
+      "blob": "silver/firms/year=2026/month=5/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.033,
+      "sha256": "365783b4c365fb96f8c7db4256aa66448522a0285176ba8d345f2ed05cd55913"
+    },
+    {
+      "blob": "silver/firms/year=2026/month=6/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.047,
+      "sha256": "956f1183bf9cc62548dbb1e196fec106d6d50e807c9f1092c1389ddfe5ce52e7"
+    },
+    {
+      "blob": "silver/firms/year=2026/month=7/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.126,
+      "sha256": "d4e7cce046982372a704394a5a580836f7255891c366f3ab4c7c89785b5229fc"
+    },
+    {
+      "blob": "silver/firms/year=2026/month=8/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 0.635,
+      "sha256": "307a33cea5f42abbc62786b11f110094aef961eb14dce1850349ca18236092c7"
+    },
+    {
+      "blob": "silver/firms/year=2026/month=9/e70450e048674d219f143a46f786be35-0.parquet",
+      "size_mb": 1.26,
+      "sha256": "967cb049abba3583cc28fd54599e115d91da38cb3172c0ed97343ac64fcbc604"
+    },
+    {
+      "blob": "silver/manifest.json",
+      "size_mb": 0.002,
+      "sha256": "6723c515644e24275d37d14ba61b9a2ff5847285016460d2898840d29e9bce70"
+    },
+    {
+      "blob": "silver/mcd_burned_scar/year=2023/month=1/191bfc99aec3455da553a059cee295fc-0.parquet",
+      "size_mb": 0.019,
+      "sha256": "8b75da356cdbb62eb488ba3625a74dc5723be0ad641878344e5f17fc8a2c4399"
+    },
+    {
+      "blob": "silver/mcd_burned_scar/year=2023/month=10/191bfc99aec3455da553a059cee295fc-0.parquet",
+      "size_mb": 0.019,
+      "sha256": "fb4ad0859ff6ee3db1dc9225d1980d66b2581f1fc5c7459d3a934d4b0dd6edfc"
+    },
+    {
+      "blob": "silver/mcd_burned_scar/year=2023/month=11/191bfc99aec3455da553a059cee295fc-0.parquet",
+      "size_mb": 0.019,
+      "sha256": "033fd9a8adb20e5b908d20ea46ab1d1c2cd3b91f704328c9d772077d81de33d4"
+    },
+    {
+      "blob": "silver/mcd_burned_scar/year=2023/month=12/191bfc99aec3455da553a059cee295fc-0.parquet",
+      "size_mb": 0.019,
+      "sha256": "9ada399f2cc582c6cb4845176ed55bcf55f2376748e82d08df5588b1dea064e8"
+    },
+    {
+      "blob": "silver/mcd_burned_scar/year=2023/month=2/191bfc99aec3455da553a059cee295fc-0.parquet",
+      "size_mb": 0.019,
+      "sha256": "d0e9a4c6520984d10c427e0536d0ca28455303fd3c9ee9c1c2b2209076229667"
+    },
+    {
+      "blob": "silver/mcd_burned_scar/year=2023/month=3/191bfc99aec3455da553a059cee295fc-0.parquet",
+      "size_mb": 0.019,
+      "sha256": "74780ce1068403a942d99325b11004bfe56d43512dcd12b41d7ba516c1485dac"
+    },
+    {
+      "blob": "silver/mcd_burned_scar/year=2023/month=4/191bfc99aec3455da553a059cee295fc-0.parquet",
+      "size_mb": 0.019,
+      "sha256": "b2b95e59bbe5b121a8120b60381e9914d8592ea049ebce55933848f5936edba9"
+    },
+    {
+      "blob": "silver/mcd_burned_scar/year=2023/month=5/191bfc99aec3455da553a059cee295fc-0.parquet",
+      "size_mb": 0.019,
+      "sha256": "5e696f3579dc0326865f36fece0d68ef747d9cc9fd3d1c335bfa1dccebffe2d4"
+    },
+    {
+      "blob": "silver/mcd_burned_scar/year=2023/month=6/191bfc99aec3455da553a059cee295fc-0.parquet",
+      "size_mb": 0.019,
+      "sha256": "3cc3b343bf6b7d5e11a4b1d35c35adfd5e444963d7a6167c1d0fd181cc870002"
+    },
+    {
+      "blob": "silver/mcd_burned_scar/year=2023/month=7/191bfc99aec3455da553a059cee295fc-0.parquet",
+      "size_mb": 0.019,
+      "sha256": "2148f00ea77347a16b81e7b13c57c8150617fae244a66926cd9bcb13b6300dc8"
+    },
+    {
+      "blob": "silver/mcd_burned_scar/year=2023/month=8/191bfc99aec3455da553a059cee295fc-0.parquet",
+      "size_mb": 0.019,
+      "sha256": "6ecee8ad5d4724d2b18e6bc1588b74f007f59f32c983c96d69b2a94bfe4dfa04"
+    },
+    {
+      "blob": "silver/mcd_burned_scar/year=2024/month=1/191bfc99aec3455da553a059cee295fc-0.parquet",
+      "size_mb": 0.019,
+      "sha256": "ebbea9bbae96dcac432556146105f9d46ed139562090e78e29c5c2fc1a9997cf"
+    },
+    {
+      "blob": "silver/mcd_burned_scar/year=2024/month=10/191bfc99aec3455da553a059cee295fc-0.parquet",
+      "size_mb": 0.019,
+      "sha256": "434f9d54417593e162a4fefb002d2db2f11780f1cc6c3606e7b284c8e47d594c"
+    },
+    {
+      "blob": "silver/mcd_burned_scar/year=2024/month=11/191bfc99aec3455da553a059cee295fc-0.parquet",
+      "size_mb": 0.019,
+      "sha256": "49c384759338ea2c0f60784884bb32aa90f044a6fed5689a90548b1d50cdfb18"
+    },
+    {
+      "blob": "silver/mcd_burned_scar/year=2024/month=12/191bfc99aec3455da553a059cee295fc-0.parquet",
+      "size_mb": 0.019,
+      "sha256": "cb57dde8dbde3e025428fb85741caa46775665499431ad4c61223189bc698371"
+    },
+    {
+      "blob": "silver/mcd_burned_scar/year=2024/month=2/191bfc99aec3455da553a059cee295fc-0.parquet",
+      "size_mb": 0.019,
+      "sha256": "d5a8738b2c79873444d5fc8b8d25da6699b9c6a4a0811abaedf43a284fc26572"
+    },
+    {
+      "blob": "silver/mcd_burned_scar/year=2024/month=3/191bfc99aec3455da553a059cee295fc-0.parquet",
+      "size_mb": 0.019,
+      "sha256": "532a3ed41ed4714c1a1f50b951cf72c846df4a254e1573b61c47f766d2b91806"
+    },
+    {
+      "blob": "silver/mcd_burned_scar/year=2024/month=4/191bfc99aec3455da553a059cee295fc-0.parquet",
+      "size_mb": 0.019,
+      "sha256": "7124d17684e5a959e666328176c92486c0aab98ff181a22c6474c97167cb090a"
+    },
+    {
+      "blob": "silver/mcd_burned_scar/year=2024/month=5/191bfc99aec3455da553a059cee295fc-0.parquet",
+      "size_mb": 0.019,
+      "sha256": "1dcbf709906fa2c3af6fc005ecc9c19beacf461fddd3160e580c3806483e0c88"
+    },
+    {
+      "blob": "silver/mcd_burned_scar/year=2024/month=6/191bfc99aec3455da553a059cee295fc-0.parquet",
+      "size_mb": 0.019,
+      "sha256": "944a4bff319e03b3e1eebfe4df1890f07bcedf7e3628b9a5d9f1a2ee0ee1b90a"
+    },
+    {
+      "blob": "silver/mcd_burned_scar/year=2024/month=7/191bfc99aec3455da553a059cee295fc-0.parquet",
+      "size_mb": 0.018,
+      "sha256": "b7bf1e95fd91e98666a640f4e7bbaf9a9fb71f01849abfad5b2c38708db25555"
+    },
+    {
+      "blob": "silver/mcd_burned_scar/year=2024/month=8/191bfc99aec3455da553a059cee295fc-0.parquet",
+      "size_mb": 0.019,
+      "sha256": "615b57f46b3fe23591acad33c468a066cd8dfcc6539d0f86b5fc8d24a13cd4ec"
+    },
+    {
+      "blob": "silver/mcd_burned_scar/year=2024/month=9/191bfc99aec3455da553a059cee295fc-0.parquet",
+      "size_mb": 0.019,
+      "sha256": "c6f3a9a99bf40bcb0eea9e01a390e126f865c79fe4e8dfd32bdf4e570bcbb8b2"
+    },
+    {
+      "blob": "silver/mcd_burned_scar/year=2025/month=1/191bfc99aec3455da553a059cee295fc-0.parquet",
+      "size_mb": 0.019,
+      "sha256": "3678b41a63a730070f139dad0e3dc2b99a18a98166bc1303d212a7970a55d32e"
+    },
+    {
+      "blob": "silver/mcd_burned_scar/year=2025/month=11/191bfc99aec3455da553a059cee295fc-0.parquet",
+      "size_mb": 0.018,
+      "sha256": "5de50703551a2be7c5f1ce655fb7b0e290ea3b7a5c9786ebd13e16805d219cb1"
+    },
+    {
+      "blob": "silver/mcd_burned_scar/year=2025/month=12/191bfc99aec3455da553a059cee295fc-0.parquet",
+      "size_mb": 0.019,
+      "sha256": "198db4a85b41121bca490fd51f8d2191a8f4984b4c61cf3ee5cf2939d6662877"
+    },
+    {
+      "blob": "silver/mcd_burned_scar/year=2025/month=2/191bfc99aec3455da553a059cee295fc-0.parquet",
+      "size_mb": 0.019,
+      "sha256": "480f3a5e2c6831c55ead813adea357e2c5b4b800fd42a403cc2a7682ee4ae791"
+    },
+    {
+      "blob": "silver/mcd_burned_scar/year=2025/month=3/191bfc99aec3455da553a059cee295fc-0.parquet",
+      "size_mb": 0.018,
+      "sha256": "2293e95b8afd7a6cb025781380aa6a935a4faa4870b7819fe5decfb5ea7d8322"
+    },
+    {
+      "blob": "silver/mcd_burned_scar/year=2025/month=4/191bfc99aec3455da553a059cee295fc-0.parquet",
+      "size_mb": 0.018,
+      "sha256": "35b26527a2271354b1bff9cee07577641e5d28fafd31e6379a74a9b134f91ff3"
+    },
+    {
+      "blob": "silver/mcd_burned_scar/year=2025/month=6/191bfc99aec3455da553a059cee295fc-0.parquet",
+      "size_mb": 0.018,
+      "sha256": "9b0b38780eb2615a2da45bbad829490207fa4a97a0630a9407b2525b74681a70"
+    },
+    {
+      "blob": "silver/mcd_burned_scar/year=2025/month=7/191bfc99aec3455da553a059cee295fc-0.parquet",
+      "size_mb": 0.018,
+      "sha256": "c9be79a65136f37c4964933a741ce19cfa33b8a2bdfd48953055b7a150749869"
+    },
+    {
+      "blob": "silver/mcd_burned_scar/year=2026/month=1/191bfc99aec3455da553a059cee295fc-0.parquet",
+      "size_mb": 0.018,
+      "sha256": "2de67e40130944465d148f9b6fd635f602786f197ec91cc74cd98e4622cd90e3"
+    },
+    {
+      "blob": "silver/mcd_burned_scar/year=2026/month=2/191bfc99aec3455da553a059cee295fc-0.parquet",
+      "size_mb": 0.019,
+      "sha256": "c7284964fd64cb3001933585c1befe028c7d82717158954e9a6eb1c7f5334d3b"
+    },
+    {
+      "blob": "silver/mcd_burned_scar/year=2026/month=3/191bfc99aec3455da553a059cee295fc-0.parquet",
+      "size_mb": 0.018,
+      "sha256": "8dcc0b02187a0ef9702c78fe7c42f36752cb4d9d69d3f90e1d0fc0dd8d920e16"
+    },
+    {
+      "blob": "silver/mcd_burned_scar/year=2026/month=4/191bfc99aec3455da553a059cee295fc-0.parquet",
+      "size_mb": 0.018,
+      "sha256": "eda99a2a9c4f06013f56a130988a2e36e763d963a6720a936a17a771eae5b5f5"
+    },
+    {
+      "blob": "silver/mcd_burned_scar/year=2026/month=5/191bfc99aec3455da553a059cee295fc-0.parquet",
+      "size_mb": 0.018,
+      "sha256": "0813118a5886e489a079c7df29a696d91feac46eac607b50a5c4050d509d6dd8"
+    },
+    {
+      "blob": "silver/mcd_burned_scar/year=2026/month=6/191bfc99aec3455da553a059cee295fc-0.parquet",
+      "size_mb": 0.018,
+      "sha256": "0afe0edfd3f83a0528dcd1ee6b19107a4554db831bebc4f69e2c78e4d5250aeb"
+    },
+    {
+      "blob": "silver/mcd_burned_scar/year=2026/month=7/191bfc99aec3455da553a059cee295fc-0.parquet",
+      "size_mb": 0.018,
+      "sha256": "01363af8f5ace9e85b4dde772d618626569951e7b3f730b0e8b6c406d4d4c14a"
+    },
+    {
+      "blob": "silver/mcd_burned_scar/year=2026/month=8/191bfc99aec3455da553a059cee295fc-0.parquet",
+      "size_mb": 0.018,
+      "sha256": "c7f8155581bbef3039e1a034fd021aa21c66047f54d5a58576758694f75c97de"
+    },
+    {
+      "blob": "silver/mcd_burned_scar/year=2026/month=9/191bfc99aec3455da553a059cee295fc-0.parquet",
+      "size_mb": 0.019,
+      "sha256": "fb26ac86f0f58da8dc944b6a6ca3ba48516d5eef6444c2a0b55ec131dbc0fd92"
+    },
+    {
+      "blob": "silver/weather/year=2023/month=1/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.309,
+      "sha256": "41927d9688964b483341517f5191e757ca3ae5042a0e2cb82fd7272069a9cf07"
+    },
+    {
+      "blob": "silver/weather/year=2023/month=10/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.313,
+      "sha256": "81b81a149ba27d585aff6e2a03c1439a41de594a7cf2103837fa04e68d210808"
+    },
+    {
+      "blob": "silver/weather/year=2023/month=11/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.304,
+      "sha256": "87c4655e1a03150a7a86a1e32aa63c66645b6e5136e2ff8789a42a47fbaa783b"
+    },
+    {
+      "blob": "silver/weather/year=2023/month=12/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.312,
+      "sha256": "f401bf5a8e3b662965df09323ae9b94035cdac4a09053fd952959eaef88e3b3c"
+    },
+    {
+      "blob": "silver/weather/year=2023/month=2/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.285,
+      "sha256": "09e227288207e65c937e61c94512136d71188bfc5ac08a88bc0d99c976843c0e"
+    },
+    {
+      "blob": "silver/weather/year=2023/month=3/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.31,
+      "sha256": "989ad4ec4a59b9c9444b3baf7764cccd64bc10884432c30696cea2c4dc649947"
+    },
+    {
+      "blob": "silver/weather/year=2023/month=4/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.296,
+      "sha256": "5d05dbc44b8c024988c5cb10a08b40c2684b946b0c29fe6e5bf3f6a772b5fe05"
+    },
+    {
+      "blob": "silver/weather/year=2023/month=5/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.307,
+      "sha256": "3d90f60f50a14499f3c051816f28458ab8b9ce44e92040c52678f48ccfe43850"
+    },
+    {
+      "blob": "silver/weather/year=2023/month=6/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.3,
+      "sha256": "b25ebe42c74c7400cf61b406f9bc25ec292ea56caabddd16929ae8521705b539"
+    },
+    {
+      "blob": "silver/weather/year=2023/month=7/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.307,
+      "sha256": "ce807b2a3d8a7424092f04cfae850215b6cc7d5f91dda6b3255135df2cdb9a12"
+    },
+    {
+      "blob": "silver/weather/year=2023/month=8/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.307,
+      "sha256": "3bf29a3e7a9de8f00cc3af852cc3dfad4b2191b67cdf501c26f75f6213d6761d"
+    },
+    {
+      "blob": "silver/weather/year=2023/month=9/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.303,
+      "sha256": "5ddf3b26e87b5bddb43f054302a4646f9cd89b34ff0e0c064af3c94af4306887"
+    },
+    {
+      "blob": "silver/weather/year=2024/month=1/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.313,
+      "sha256": "aa9ddda763d14b656212fb348f050e473ed17a773d0734acb891567e7736e162"
+    },
+    {
+      "blob": "silver/weather/year=2024/month=10/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.313,
+      "sha256": "0ecdb0addc4c2db232afe7268aa8cb8e5d8ad8ac533c67074ef53fd5684e9f30"
+    },
+    {
+      "blob": "silver/weather/year=2024/month=11/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.306,
+      "sha256": "f8f46de7b8cae5be7244405c223d96b4e5b76ad54d392bebb14f6cd84ff3d1b8"
+    },
+    {
+      "blob": "silver/weather/year=2024/month=12/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.312,
+      "sha256": "9f96d300e77d54a73ec0a4048ebc00b1be175a1fafa1fa33d675889f21ed30fe"
+    },
+    {
+      "blob": "silver/weather/year=2024/month=2/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.296,
+      "sha256": "a8192844d97e2106254e015e6b7298fedae4235ec5b846dba1986a40c6a4c3e8"
+    },
+    {
+      "blob": "silver/weather/year=2024/month=3/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.315,
+      "sha256": "cfb5e9b4362348e2e07ed6db5c4cf9defd99f45631cc834b2f09eaca0510e475"
+    },
+    {
+      "blob": "silver/weather/year=2024/month=4/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.304,
+      "sha256": "265f5fd90b55c6773a0bf25ad5e2ddf2f75ca9085f668aa50114fa616712a67b"
+    },
+    {
+      "blob": "silver/weather/year=2024/month=5/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.312,
+      "sha256": "3e3386b198807160e483b5457696b3f7647f748ebc9a0c6b18d93118e9741df8"
+    },
+    {
+      "blob": "silver/weather/year=2024/month=6/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.303,
+      "sha256": "786038d5a0e5df1850f0ab1ac06bf033e564ad6657d5700aa83066a1b14c2c50"
+    },
+    {
+      "blob": "silver/weather/year=2024/month=7/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.311,
+      "sha256": "b9fb49d77cac6c17012e7245ced119c70d402094767b5fc4badb6bd700911c81"
+    },
+    {
+      "blob": "silver/weather/year=2024/month=8/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.312,
+      "sha256": "c6cae6e9c96c4a465aa583854e406fb3601255b5aef8063f62e881564aae899b"
+    },
+    {
+      "blob": "silver/weather/year=2024/month=9/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.309,
+      "sha256": "f0243aa4e02a020db48da9933ea4e5335dc87daf05ec6efd114f783fc4ad6891"
+    },
+    {
+      "blob": "silver/weather/year=2025/month=1/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.315,
+      "sha256": "af0c148a3eadf62a0f60ca9461ed0495ed42ee8a8709330addfefd6d79bad9cf"
+    },
+    {
+      "blob": "silver/weather/year=2025/month=10/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.316,
+      "sha256": "af76de731ad69693e147598cfcfdcea9084bc885beacc17400d7cb1ec81f28a5"
+    },
+    {
+      "blob": "silver/weather/year=2025/month=11/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.304,
+      "sha256": "d32e351d478e45c94b6489170e3c6106fcfcddf905c136382e3203db631ea4f7"
+    },
+    {
+      "blob": "silver/weather/year=2025/month=12/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.303,
+      "sha256": "3d796eaafd6eee552bf37e1b30c4b7103d891d10b4eeb0d8c08689ff90f0f9d1"
+    },
+    {
+      "blob": "silver/weather/year=2025/month=2/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.292,
+      "sha256": "bf61cf395813d2c9fc8fd9b6becf1a0a0cc1f39fe9fab58f3af5eecbf4a0238c"
+    },
+    {
+      "blob": "silver/weather/year=2025/month=3/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.314,
+      "sha256": "838365e690800ff2827a254869aba15c5a6b6d2c7797e47eb53ae9e3ceae17fe"
+    },
+    {
+      "blob": "silver/weather/year=2025/month=4/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.303,
+      "sha256": "d4ff0b6a7dbced9f48d3581e35733f6f4a71bcadcc5ec3a0c52cd0a2ed4dce4c"
+    },
+    {
+      "blob": "silver/weather/year=2025/month=5/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.311,
+      "sha256": "3a3b37e0d55ec1c31f8a7402b2dd52abf988d5beea3a5790d1293b2c596c9836"
+    },
+    {
+      "blob": "silver/weather/year=2025/month=6/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.296,
+      "sha256": "2105034ac307c91a881e7f1b805ebe0b0f6760df88d56285777c88ba6698e19f"
+    },
+    {
+      "blob": "silver/weather/year=2025/month=7/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.306,
+      "sha256": "291c8d928c7aaac3c851353ad9a78d517fc4baafd6a963a5c6af717833decfeb"
+    },
+    {
+      "blob": "silver/weather/year=2025/month=8/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.31,
+      "sha256": "c73e9564edef0342ab6b08de3448773e714de589212277d136eb66805a996946"
+    },
+    {
+      "blob": "silver/weather/year=2025/month=9/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.305,
+      "sha256": "cdd90f766b98f9892ac13b23dc24065b92d3111e6d9e0e6531e62d7b26380f7b"
+    },
+    {
+      "blob": "silver/weather/year=2026/month=1/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.305,
+      "sha256": "a6f08bcacdc9843dc3d4da613311c0ec98e5af9c161634f77eb6b965adf31cb1"
+    },
+    {
+      "blob": "silver/weather/year=2026/month=10/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.302,
+      "sha256": "4a56172f2a90588e66afc582ff1a1f425a88d54a24e6be053e9ffadd41c32d27"
+    },
+    {
+      "blob": "silver/weather/year=2026/month=11/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.294,
+      "sha256": "dec6ea413234634f5f969e7623e87e3a211acf691671ccdf0779f7095d64e3ff"
+    },
+    {
+      "blob": "silver/weather/year=2026/month=2/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.281,
+      "sha256": "d157b8a1d459e9103091d354a99bdad828118af67a3316c37817dce3f75567ac"
+    },
+    {
+      "blob": "silver/weather/year=2026/month=3/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.304,
+      "sha256": "4f4873851c5e03ab35108607a6238437b67dbb44e58a6f19b60760d8e4bad09f"
+    },
+    {
+      "blob": "silver/weather/year=2026/month=4/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.292,
+      "sha256": "844c43d0be9dd767e671f6b5d07414f75f2e427ddffba58895378ecdad82ecb5"
+    },
+    {
+      "blob": "silver/weather/year=2026/month=5/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.302,
+      "sha256": "4c2d6ed1706018746c120e8f3fab56e88f6b41aabe98ae47c7e741007d48cd18"
+    },
+    {
+      "blob": "silver/weather/year=2026/month=6/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.291,
+      "sha256": "59329106564ce4cd0c325cd451349345bd1fbe720c17306afecdd0181ddfc7f0"
+    },
+    {
+      "blob": "silver/weather/year=2026/month=7/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.293,
+      "sha256": "2933caa5787461d6df417f5752320ebcbd541a68c11a2ac5a82bf47a21d0e004"
+    },
+    {
+      "blob": "silver/weather/year=2026/month=8/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.291,
+      "sha256": "517bd0223d15ee5998b62462258232f36847856a51398cfaff749e2b785361c7"
+    },
+    {
+      "blob": "silver/weather/year=2026/month=9/eea6e982db354e289492d194934b875e-0.parquet",
+      "size_mb": 0.29,
+      "sha256": "d0b7e8281b2e740a10782812d85a59ab66dc759d07f77ed6bab270e62b873ae1"
+    },
+    {
+      "blob": "gold/manifest.json",
+      "size_mb": 0.001,
+      "sha256": "d76ffbf600d68ae671b45e22cda041314e5c74d9ff7085d2b8a6cb01b23cc7e0"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2023/month=1/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.098,
+      "sha256": "168dee93ceb937087108b0bb86332f5465ab50546bf490919d9743534cb83116"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2023/month=10/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.109,
+      "sha256": "2be1bf98a378d1f0f62046a2f1d9244f8e78ae639ec5a557dfe865ea6e0cf249"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2023/month=11/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.102,
+      "sha256": "4b217569a0228a0ed9e6ebcb2a65d4570dbfeec482d2a72ac54703605d8a9338"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2023/month=12/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.102,
+      "sha256": "cdb923e635038f56f270db72a50530f0b886e8930bbc00c876519fa3798757a9"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2023/month=2/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.092,
+      "sha256": "d5b775e2d584eb5f2d96d75dca8db9907e0a539ce8dfc27fb72a1632c32bf90d"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2023/month=3/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.1,
+      "sha256": "3a68d6aea59c9089e8d1f2c31ba9a9d31ba765e9485038d71439a20caf900e2f"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2023/month=4/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.098,
+      "sha256": "c1d70b2e7afe6dce4bdfb5b43c09ac42b4afd30a33a8ece7b717b39bb6b34f09"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2023/month=5/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.102,
+      "sha256": "8799cad15dc4f77cedd7a7f5902e51775376580c19d9c918b9d47f8c452eeeb4"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2023/month=6/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.1,
+      "sha256": "bb0e92626b61acf85eed91561d359810ede9d3e9a5d86e54383a68d984978550"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2023/month=7/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.103,
+      "sha256": "81f393dc0e6bbb9e638467e24db15e233dd47032268570da47aa4770ec5cea47"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2023/month=8/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.106,
+      "sha256": "cc8f220f1300d462d5335a424546ac9a8bacca493ec4c63ff3c6703727e08ab7"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2023/month=9/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.106,
+      "sha256": "331de99d1cd466c624453c727e81af9516c662dc68b4513b7ecb19a0ac6893c8"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2024/month=1/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.101,
+      "sha256": "aa5ca8ab13606d92b1f8666c6abfefb0b2b393b0cbac76213adecae378ea9fbf"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2024/month=10/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.104,
+      "sha256": "c76d36c3ae70e91c62c337b668015cedfb159f0e3de82f76cb0072a35bc632fa"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2024/month=11/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.1,
+      "sha256": "8314ac0962a4ae062af40d8da7e3087023779691ff32608dd365fa7647c34721"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2024/month=12/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.101,
+      "sha256": "dea77c863bf2815ebe2ad9ea4d7b87a474f24739939f8350e677735db68c9d5b"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2024/month=2/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.096,
+      "sha256": "502d253c822a46cb5273d6b6ab0132ae645e03721471d0bfb3c79163df02db31"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2024/month=3/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.101,
+      "sha256": "439efb6e86408a2d5ad6a9381a030d672ebc16c248240df42a5d468719f09605"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2024/month=4/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.098,
+      "sha256": "0b43c91ce1ac08ea239a1a1a41824a6482007595d18718b8bf65a27f9c89fd13"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2024/month=5/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.101,
+      "sha256": "15a4e3dd3fbedfa4016400b4783adc8b5dfdc6cf98b8af1b049f0e6f39569c5a"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2024/month=6/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.099,
+      "sha256": "30a15dbfc84e60ceb29d6e0c247fe01d2c97936b35707c353eee87da4338c019"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2024/month=7/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.104,
+      "sha256": "1843c5ccc083abf22087d110d81040423f803795eed979722c9109c062bd0944"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2024/month=8/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.104,
+      "sha256": "94a4340a802691702b72f7a518e088050edd62f15008218ebdf2e94265b54cd9"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2024/month=9/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.103,
+      "sha256": "fe3c61f1a595e800e4ee811037622a0814dd40ed8a211446a3e59ca3c5db72b2"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2025/month=1/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.1,
+      "sha256": "7079b3a0569d460083efccbc033fa7e5ecd5ea762d6106eada5a910d8431191b"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2025/month=10/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.104,
+      "sha256": "50a89058c30b1983b0da32987f0307dcf658d49c57d8144556cb691e5a59bcdc"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2025/month=11/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.099,
+      "sha256": "c4ea50965a3b5e3a61822db10e7ff033708d324382f6992d9ba2d3570b6dc852"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2025/month=12/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.1,
+      "sha256": "b626a4190476d1199945cc4872495e2622a218c73f4335175be7a70d32284b65"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2025/month=2/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.094,
+      "sha256": "2d1fb09c8d5c2d5d7038eb44b0166c34e842755b3952493524278ffadc3bbd3f"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2025/month=3/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.101,
+      "sha256": "f2edd7af1c70b979196b75f196a50afbde6c6159056ee97da357d304eb00e31b"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2025/month=4/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.097,
+      "sha256": "fba49bf9e154c25b726aee4beec4f6a85f91f5f845a0a99a15ac44b1c8660994"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2025/month=5/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.101,
+      "sha256": "3d1ae159396d7e3ce64db64d2c8f69c72caaaaa7e0ba27c45420e008bbe6fa62"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2025/month=6/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.099,
+      "sha256": "840307914052118529d9f30d074d9aa09265277d4a473e5a0b9c5563f31eef7d"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2025/month=7/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.104,
+      "sha256": "af199fe3f9074cbc55d8619c1352155df9dec3587e45094a6393a801c2e7b8d3"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2025/month=8/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.104,
+      "sha256": "b81512769a956cd3cbea35a63714093170f79edb5759c45e0d1d5dae3a190c4b"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2025/month=9/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.101,
+      "sha256": "bfacabaffc52e487be4162c0459e4890b97395102fede061b3098c6c85276c26"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2026/month=1/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.101,
+      "sha256": "542bc2355767fdc6f2b357c00e136440e5edbf283b0f7dd743bc2a5a18ac7f69"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2026/month=10/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.113,
+      "sha256": "4d3a343f02b9e61b4c6bd28dbcd7ba2cb16d43b7976a1648aee711a2354787ab"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2026/month=11/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.103,
+      "sha256": "23dfd9c7813e51a2cef5a2b7afd371efb33816ed3ed880650e2d9505ba3b331d"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2026/month=2/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.095,
+      "sha256": "6f1533935b28213fbd6adf82f72ea23d4fccff42e0d9bbd1608064cfe1b097e7"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2026/month=3/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.103,
+      "sha256": "aa1150ed3ffd030c99eddf2848f24fea100f3991f491d5dbd7b9e67b487bd924"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2026/month=4/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.099,
+      "sha256": "b2ebca83e1ffc1c235d9ac4727b37545c0dbd713e266f7e75c8d418cdd6c4050"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2026/month=5/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.102,
+      "sha256": "12daa2629117e84107dd2e69d5b36aa91379c56603469a3ebb953db4b7b4a317"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2026/month=6/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.1,
+      "sha256": "991ecd2d26e8b08b8b4735b3abc6cd41abee946913a08c368b1fe44e35bbfa00"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2026/month=7/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.106,
+      "sha256": "fe51d576a5c6f9c6ab26c3784111d36dd4a8092737bb2d167e134e4adaea6cb0"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2026/month=8/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.111,
+      "sha256": "dcfc5a7dddb27692d7d58fd81c799b35d2c80e34cca54072f9243ba4942abf6d"
+    },
+    {
+      "blob": "gold/ml_georisk_features/year=2026/month=9/3de1b8c404264740a0301ab8db744240-0.parquet",
+      "size_mb": 0.112,
+      "sha256": "237a88d176dc30704848d6d0921c237414ea51a3d848ab7c28314e1a4f12ba07"
+    }
+  ],
+  "totals": {
+    "files": 235,
+    "size_mb": 389.82,
+    "uploaded": 234,
+    "skipped": 1,
+    "failed": [],
+    "uploaded_mb": 231.34
+  }
+}

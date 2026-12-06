@@ -1,97 +1,73 @@
-import React, { useState, useEffect } from 'react';
-import { Flame, Bell, BarChart3, Download, Settings, Wind } from 'lucide-react';
-import { CONFIG } from '../config/constants';
+import React, { useState } from 'react';
+import { NavLink, useLocation } from 'react-router-dom';
+import { Menu, X, LockKeyhole } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 
-export default function Navbar({
-  alertCount,
-  criticalCount,
-  onOpenAlerts,
-  onOpenAnalytics,
-  onOpenExport,
-  onOpenSettings
-}) {
-  const [currentTime, setCurrentTime] = useState('');
+const links = [
+  { to: '/', label: 'Beranda', end: true },
+  { to: '/peta', label: 'Peta' },
+  { to: '/risiko', label: 'Prediksi' },
+  { to: '/dashboard', label: 'Dashboard', restricted: true },
+  { to: '/admin', label: 'Admin', adminOnly: true }
+];
 
-  useEffect(() => {
-    const updateClock = () => {
-      const now = new Date();
-      setCurrentTime(
-        now.toLocaleDateString('id-ID', {
-          weekday: 'short',
-          day: 'numeric',
-          month: 'short',
-          year: 'numeric',
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit'
-        }) + ' WIB'
-      );
-    };
-    updateClock();
-    const timer = setInterval(updateClock, 1000);
-    return () => clearInterval(timer);
-  }, []);
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  const { isAuthenticated, hasRole } = useAuth();
+  const overHero = pathname === '/';
+  const canDashboard = isAuthenticated && hasRole(['pemerintah', 'admin']);
+  const canAdmin = isAuthenticated && hasRole('admin');
+  const visibleLinks = links.filter(link => !link.adminOnly || canAdmin);
 
   return (
-    <header className="top-navbar">
-      <div className="brand-section">
-        <div className="brand-logo">
-          <Flame size={22} color="#ffffff" />
-        </div>
-        <div>
-          <div className="brand-title">
-            {CONFIG.APP_NAME}
-            <span className="badge-country">INDONESIA</span>
-          </div>
-          <div className="brand-subtitle">{CONFIG.APP_TITLE}</div>
+    <header className={`fs-nav fs-nav--pills ${overHero ? 'fs-nav--hero' : 'fs-nav--solid'}`}>
+      <div className="fs-nav__inner">
+        <nav className="fs-nav__links" aria-label="Navigasi utama">
+          {visibleLinks.map(link => (
+            <NavLink
+              key={link.to}
+              to={link.to}
+              end={link.end}
+              className={({ isActive }) => `fs-nav__link ${isActive ? 'is-active' : ''}`}
+            >
+              {link.label}
+              {link.restricted && !canDashboard && (
+                <LockKeyhole size={11} aria-label="Perlu login" />
+              )}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="fs-nav__actions">
+          <button
+            className="fs-nav__toggle"
+            aria-label={open ? 'Tutup menu' : 'Buka menu'}
+            onClick={() => setOpen(value => !value)}
+          >
+            {open ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
       </div>
 
-      <div className="nav-actions">
-        <div className="live-time-indicator" title="Sistem tersinkronisasi near real-time">
-          <div className="pulse-dot-green"></div>
-          <span>{currentTime}</span>
+      {open && (
+        <div className="fs-nav__mobile">
+          {visibleLinks.map(link => (
+            <NavLink
+              key={link.to}
+              to={link.to}
+              end={link.end}
+              className={({ isActive }) => `fs-nav__mobile-link ${isActive ? 'is-active' : ''}`}
+              onClick={() => setOpen(false)}
+            >
+              {link.label}
+              {link.restricted && !canDashboard && (
+                <LockKeyhole size={12} aria-label="Perlu login" />
+              )}
+            </NavLink>
+          ))}
         </div>
-
-        <button
-          className="btn-nav"
-          onClick={onOpenAlerts}
-          title="Peringatan Dini Bencana"
-        >
-          <Bell size={15} />
-          <span>Peringatan</span>
-          <span className={`badge-pill ${criticalCount > 0 ? 'alert-critical' : 'alert-warning'}`}>
-            {alertCount}
-          </span>
-        </button>
-
-        <button
-          className="btn-nav"
-          onClick={onOpenAnalytics}
-          title="Buka Visualisasi & Analitik Grafik"
-        >
-          <BarChart3 size={15} />
-          <span>Analitik</span>
-        </button>
-
-        <button
-          className="btn-nav"
-          onClick={onOpenExport}
-          title="Ekspor Data CSV / JSON (FR-05)"
-        >
-          <Download size={15} />
-          <span>Ekspor</span>
-        </button>
-
-        <button
-          className="btn-nav"
-          onClick={onOpenSettings}
-          title="Pengaturan NASA FIRMS API Key"
-        >
-          <Settings size={15} />
-          <span>API Key</span>
-        </button>
-      </div>
+      )}
     </header>
   );
 }

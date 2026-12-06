@@ -1,0 +1,4 @@
+$schema: https://azuremlschemas.azureedge.net/latest/managedOnlineEndpoint.schema.json
+name: georisk-endpoint
+description: Endpoint prediksi risiko hotspot besok per provinsi
+auth_mode: key

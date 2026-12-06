@@ -1,0 +1,104 @@
+# Konfigurasi training Gold v2.
+# Target: y_d3 = burned area MCD64A1 pada H+1..H+3 >= 1 piksel (±21,47 ha).
+# Dataset: data/processed/gold/ml_georisk_features_v2.
+
+dataset:
+  table: "ml_georisk_features_v2"
+  time_column: "date"
+  entity_column: "location"
+  target: "target_fire_risk_next_day"
+  target_definition: "y_d3: burned area MCD64A1 H+1..H+3 >= 1 piksel"
+  secondary_target: "target_burn_area_d3"
+  # Target lama (hotspot) tetap ada sebagai old_target_hotspot untuk pembanding.
+
+features:
+  numeric:
+    - temp_mean
+    - temp_max
+    - humidity_mean
+    - humidity_min
+    - precip_sum
+    - wind_speed_mean
+    - wind_speed_max
+    - wind_direction_mean
+    - pressure_mean
+    - pm2_5_mean
+    - pm2_5_max
+    - pm10_mean
+    - co_mean
+    - us_aqi_max
+    - is_dry_day
+    - hotspot_count_50km
+    - frp_sum_50km
+    - brightness_max_50km
+    - hotspot_lag_1d
+    - hotspot_lag_3d
+    - frp_lag_1d
+    - dry_days_3d
+    - pm2_5_3d_avg
+    - has_hotspot_today
+    - day_of_year
+    - burn_area_prev_year
+    - burn_area_lag_60d
+    - burn_area_roll_60_90d
+    - days_since_burn
+  categorical:
+    - province
+  excluded:
+    - date
+    - location
+    - latitude
+    - longitude
+    - mcd_latest_tile_date
+    - target_hotspot_count_next_day
+    - target_fire_risk_next_day
+    - target_burn_area_d3
+    - old_target_hotspot
+    - old_target_hotspot_count
+    - burn_area_d1
+    - burn_area_d3
+    - y_d1
+    - y_d3
+    - y_d3_2px
+    - coverage_ok_d1
+    - coverage_ok_d3
+
+split:
+  # H+3, jadi purge 4 hari di akhir train/valid.
+  # 2025 tidak dipakai untuk validasi karena MCD64A1 bolong di Mei & Agu-Okt
+  # (puncak musim). Validasi memakai 2024 H2 yang lengkap.
+  train: { start: "2023-01-01", end: "2024-06-30" }
+  valid: { start: "2024-07-01", end: "2024-12-31" }
+  test:  { start: "2026-01-01", end: "2026-09-27" }
+  purge_days: 4
+
+model:
+  type: "lightgbm"
+  params:
+    objective: "binary"
+    metric: "average_precision"
+    learning_rate: 0.03
+    n_estimators: 2000
+    num_leaves: 31
+    min_child_samples: 20
+    feature_fraction: 0.8
+    bagging_fraction: 0.8
+    bagging_freq: 1
+    lambda_l2: 1.0
+    scale_pos_weight: 1
+    random_state: 42
+    deterministic: true
+    force_col_wise: true
+    n_jobs: 4
+    verbose: -1
+  early_stopping_rounds: 50
+  tuning:
+    num_leaves: [15, 31, 63]
+    min_child_samples: [20, 50]
+    feature_fraction: [0.6, 0.8, 1.0]
+
+evaluation:
+  primary_metric: "pr_auc"
+  threshold_metric: "f1"
+  top_k: 100
+  report_by: ["province", "month"]

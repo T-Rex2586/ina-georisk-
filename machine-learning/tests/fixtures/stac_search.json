@@ -1,0 +1,42 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "id": "MCD64A1.A2026244.h27v08.061.2026314124227",
+      "collection": "modis-64A1-061",
+      "bbox": [90.0, 0.0, 101.542661, 10.0],
+      "properties": {
+        "platform": "aqua,terra",
+        "start_datetime": "2026-09-01T00:00:00.000000Z",
+        "end_datetime": "2026-09-30T23:59:59.000000Z",
+        "created": null,
+        "modis_tile": "h27v08"
+      },
+      "assets": {
+        "Burn Date": {"href": "https://example.test/MCD64A1.h27v08_Burn_Date.tif"},
+        "Burn Date Uncertainty": {"href": "https://example.test/MCD64A1.h27v08_Burn_Date_Uncertainty.tif"},
+        "QA": {"href": "https://example.test/MCD64A1.h27v08_QA.tif"},
+        "First Day": {"href": "https://example.test/MCD64A1.h27v08_First_Day.tif"},
+        "Last Day": {"href": "https://example.test/MCD64A1.h27v08_Last_Day.tif"},
+        "HDF": {"href": "https://example.test/MCD64A1.h27v08.hdf"}
+      }
+    },
+    {
+      "id": "MCD64A1.A2026244.h28v09.061.2026314124228",
+      "collection": "modis-64A1-061",
+      "bbox": [101.0, -10.0, 112.0, 0.0],
+      "properties": {
+        "platform": "aqua,terra",
+        "start_datetime": "2026-09-01T00:00:00.000000Z",
+        "end_datetime": "2026-09-30T23:59:59.000000Z",
+        "created": null,
+        "modis_tile": "h28v09"
+      },
+      "assets": {
+        "Burn Date": {"href": "https://example.test/MCD64A1.h28v09_Burn_Date.tif"},
+        "HDF": {"href": "https://example.test/MCD64A1.h28v09.hdf"}
+      }
+    }
+  ],
+  "links": []
+}

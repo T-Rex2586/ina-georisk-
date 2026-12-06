@@ -1,0 +1,539 @@
+2026-12-01 07:22:04 | INFO    | backfill | FIRMS sensor: None (coverage 0.0%)
+2026-12-01 07:22:04 | INFO    | backfill | Open-Meteo probe: 24 baris
+2026-12-01 07:22:04 | INFO    | backfill | Laporan: E:\machine-learning-georisk\artifacts\backfill\preflight.json
+2026-12-01 07:24:00 | INFO    | backfill | FIRMS segmen: VIIRS_NOAA21_NRT 2026-01-01 .. 2026-11-30
+2026-12-01 07:24:00 | INFO    | backfill | Open-Meteo probe: 24 baris
+2026-12-01 07:24:00 | INFO    | backfill | Laporan: E:\machine-learning-georisk\artifacts\backfill\preflight.json
+2026-12-01 07:25:36 | INFO    | backfill | Mengambil air_quality: 2026-01-02 .. 2026-01-05
+2026-12-01 07:25:37 | INFO    | backfill | air_quality: 960 baris
+2026-12-01 07:25:37 | INFO    | backfill | Mengambil weather: 2026-01-02 .. 2026-01-05
+2026-12-01 07:25:39 | INFO    | backfill | weather: 960 baris
+2026-12-01 07:25:39 | INFO    | backfill | Slot: E:\machine-learning-georisk\data\backfill\gate\aq-weather
+2026-12-01 07:25:39 | INFO    | backfill |   air_quality           960 baris  air_quality/latest_air_quality.csv
+2026-12-01 07:25:39 | INFO    | backfill |   weather               960 baris  weather/latest_weather.csv
+2026-12-01 07:25:39 | INFO    | backfill | Total baris: 1920
+2026-12-01 07:25:48 | INFO    | backfill | Mengambil firms: 2026-01-01 .. 2026-01-05
+2026-12-01 07:25:52 | INFO    | backfill | FIRMS segmen: MODIS_SP 2026-01-01 .. 2026-01-05 (5 hari)
+2026-12-01 07:25:53 | INFO    | backfill | firms: 18 baris
+2026-12-01 07:25:53 | INFO    | backfill | Slot: E:\machine-learning-georisk\data\backfill\gate\firms
+2026-12-01 07:25:53 | INFO    | backfill |   firms                  18 baris  firms/latest_hotspots.csv
+2026-12-01 07:25:53 | INFO    | backfill | Total baris: 18
+2026-12-01 07:26:34 | INFO    | backfill | Mengambil firms: 2026-01-01 .. 2026-01-05
+2026-12-01 07:26:38 | INFO    | backfill | FIRMS segmen: VIIRS_NOAA21_NRT 2026-01-01 .. 2026-01-05 (5 hari)
+2026-12-01 07:26:40 | INFO    | backfill | firms: 178 baris
+2026-12-01 07:26:40 | INFO    | backfill | Slot: E:\machine-learning-georisk\data\backfill\gate\firms
+2026-12-01 07:26:40 | INFO    | backfill |   firms                 178 baris  firms/latest_hotspots.csv
+2026-12-01 07:26:40 | INFO    | backfill | Total baris: 178
+2026-12-01 07:26:49 | INFO    | backfill | Mengambil mcd_burned_scar: 2026-09-01 .. 2026-09-30
+2026-12-01 07:26:51 | INFO    | backfill | mcd_burned_scar: 17 baris
+2026-12-01 07:26:51 | INFO    | backfill | Slot: E:\machine-learning-georisk\data\backfill\gate\scar
+2026-12-01 07:26:51 | INFO    | backfill |   mcd_burned_scar        17 baris  mcd_burned_scar/latest_burned_scar.csv
+2026-12-01 07:26:51 | INFO    | backfill | Total baris: 17
+2026-12-01 07:43:17 | INFO    | backfill | Mengambil air_quality: 2026-01-01 .. 2026-11-30
+2026-12-01 07:43:28 | INFO    | backfill | air_quality: 80160 baris
+2026-12-01 07:43:28 | INFO    | backfill | Mengambil weather: 2026-01-01 .. 2026-11-30
+2026-12-01 07:44:16 | ERROR   | backfill | Gagal mengambil weather
+Traceback (most recent call last):
+  File "E:\machine-learning-georisk\.venv\Lib\site-packages\requests\models.py", line 1116, in json
+    return complexjson.loads(self.text, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\AppData\Local\Programs\Python\Python312\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\AppData\Local\Programs\Python\Python312\Lib\json\decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Asus\AppData\Local\Programs\Python\Python312\Lib\json\decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\machine-learning-georisk\scripts\backfill_bronze.py", line 189, in run_dry_run
+    datasets[name] = _fetch_weather(config, stamp)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\machine-learning-georisk\scripts\backfill_bronze.py", line 101, in _fetch_weather
+    openmeteo.fetch_weather_archive(
+  File "E:\machine-learning-georisk\src\data\backfill\openmeteo.py", line 213, in fetch_weather_archive
+    return fetch_range(url, variables, cities, start, end, ingested_at, session=session)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\machine-learning-georisk\src\data\backfill\openmeteo.py", line 161, in fetch_range
+    frames.append(_request_range(session, url, variables, cities, day, day, stamp))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\machine-learning-georisk\src\data\backfill\openmeteo.py", line 115, in _request_range
+    payload = _payload_list(response.json())
+                            ^^^^^^^^^^^^^^^
+  File "E:\machine-learning-georisk\.venv\Lib\site-packages\requests\models.py", line 1120, in json
+    raise RequestsJSONDecodeError(e.msg, e.doc, e.pos)
+requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+2026-12-01 07:44:16 | INFO    | backfill | Mengambil firms: 2026-01-01 .. 2026-11-30
+2026-12-01 07:44:20 | INFO    | backfill | FIRMS segmen: VIIRS_NOAA21_NRT 2026-01-01 .. 2026-11-30 (334 hari)
+2026-12-01 07:47:02 | INFO    | backfill | firms: 697249 baris
+2026-12-01 07:47:02 | INFO    | backfill | Mengambil mcd_burned_scar: 2026-01-01 .. 2026-11-30
+2026-12-01 07:47:07 | INFO    | backfill | mcd_burned_scar: 153 baris
+2026-12-01 07:47:36 | INFO    | backfill | Slot: E:\machine-learning-georisk\data\backfill\2026\01\01\0000
+2026-12-01 07:47:36 | INFO    | backfill |   air_quality         80160 baris  air_quality/latest_air_quality.csv
+2026-12-01 07:47:36 | INFO    | backfill |   firms              697249 baris  firms/latest_hotspots.csv
+2026-12-01 07:47:36 | INFO    | backfill |   mcd_burned_scar       153 baris  mcd_burned_scar/latest_burned_scar.csv
+2026-12-01 07:47:36 | ERROR   | backfill |   weather          GAGAL  JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+2026-12-01 07:47:36 | INFO    | backfill | Total baris: 777562
+2026-12-01 07:50:03 | INFO    | backfill | Mengambil weather: 2026-01-01 .. 2026-11-30
+2026-12-01 07:50:18 | INFO    | backfill | Cuaca hari terakhir via forecast: 2026-11-12 .. 2026-11-30
+2026-12-01 07:50:19 | INFO    | backfill | weather: 80160 baris
+2026-12-01 07:50:24 | INFO    | backfill | Slot: E:\machine-learning-georisk\data\backfill\2026\01\01\0000
+2026-12-01 07:50:24 | INFO    | backfill |   air_quality         80160 baris  air_quality/latest_air_quality.csv
+2026-12-01 07:50:24 | INFO    | backfill |   firms              697249 baris  firms/latest_hotspots.csv
+2026-12-01 07:50:24 | INFO    | backfill |   mcd_burned_scar       153 baris  mcd_burned_scar/latest_burned_scar.csv
+2026-12-01 07:50:24 | INFO    | backfill |   weather             80160 baris  weather/latest_weather.csv
+2026-12-01 07:50:24 | INFO    | backfill | Total baris: 857722
+2026-12-01 08:58:46 | INFO    | backfill | FIRMS segmen: MODIS_SP 2026-01-01 .. 2026-08-31
+2026-12-01 08:58:46 | INFO    | backfill | FIRMS segmen: MODIS_NRT 2026-09-01 .. 2026-11-30
+2026-12-01 08:58:46 | INFO    | backfill | Open-Meteo probe: 912 baris
+2026-12-01 08:58:46 | INFO    | backfill | Laporan: E:\machine-learning-georisk\artifacts\backfill\preflight.json
+2026-12-01 08:58:57 | INFO    | backfill | Mengambil air_quality: 2026-01-01 .. 2026-01-03
+2026-12-01 08:58:59 | INFO    | backfill | air_quality: 2736 baris
+2026-12-01 08:58:59 | INFO    | backfill | Mengambil weather: 2026-01-01 .. 2026-01-03
+2026-12-01 08:59:10 | INFO    | backfill | weather: 2736 baris
+2026-12-01 08:59:10 | INFO    | backfill | Mengambil firms: 2026-01-01 .. 2026-01-03
+2026-12-01 08:59:13 | INFO    | backfill | FIRMS segmen: MODIS_SP 2026-01-01 .. 2026-01-03 (3 hari)
+2026-12-01 08:59:15 | INFO    | backfill | firms: 18 baris
+2026-12-01 08:59:15 | INFO    | backfill | Mengambil mcd_burned_scar: 2026-01-01 .. 2026-01-03
+2026-12-01 08:59:17 | INFO    | backfill | mcd_burned_scar: 17 baris
+2026-12-01 08:59:18 | INFO    | backfill | Slot: E:\machine-learning-georisk\data\backfill\uji\tahap1
+2026-12-01 08:59:18 | INFO    | backfill |   air_quality          2736 baris  air_quality/latest_air_quality.csv
+2026-12-01 08:59:18 | INFO    | backfill |   weather              2736 baris  weather/latest_weather.csv
+2026-12-01 08:59:18 | INFO    | backfill |   firms                  18 baris  firms/latest_hotspots.csv
+2026-12-01 08:59:18 | INFO    | backfill |   mcd_burned_scar        17 baris  mcd_burned_scar/latest_burned_scar.csv
+2026-12-01 08:59:18 | INFO    | backfill | Total baris: 5507
+2026-12-01 08:59:31 | INFO    | backfill | Mengambil air_quality: 2026-01-01 .. 2026-11-30
+2026-12-01 08:59:54 | INFO    | backfill | air_quality: 304608 baris
+2026-12-01 08:59:54 | INFO    | backfill | Mengambil weather: 2026-01-01 .. 2026-11-30
+2026-12-01 09:03:16 | INFO    | backfill | Cuaca hari terakhir via forecast: 2026-11-12 .. 2026-11-30
+2026-12-01 09:03:19 | INFO    | backfill | weather: 304608 baris
+2026-12-01 09:03:19 | INFO    | backfill | Mengambil firms: 2026-01-01 .. 2026-11-30
+2026-12-01 09:03:21 | INFO    | backfill | FIRMS segmen: MODIS_SP 2026-01-01 .. 2026-08-31 (243 hari)
+2026-12-01 09:03:21 | INFO    | backfill | FIRMS segmen: MODIS_NRT 2026-09-01 .. 2026-11-30 (91 hari)
+2026-12-01 09:05:28 | INFO    | backfill | firms: 149484 baris
+2026-12-01 09:05:28 | INFO    | backfill | Mengambil mcd_burned_scar: 2026-01-01 .. 2026-11-30
+2026-12-01 09:05:33 | INFO    | backfill | mcd_burned_scar: 153 baris
+2026-12-01 09:06:00 | INFO    | backfill | Slot: E:\machine-learning-georisk\data\backfill\2026\01\01\0000
+2026-12-01 09:06:00 | INFO    | backfill |   air_quality        304608 baris  air_quality/latest_air_quality.csv
+2026-12-01 09:06:00 | INFO    | backfill |   weather            304608 baris  weather/latest_weather.csv
+2026-12-01 09:06:00 | INFO    | backfill |   firms              149484 baris  firms/latest_hotspots.csv
+2026-12-01 09:06:00 | INFO    | backfill |   mcd_burned_scar       153 baris  mcd_burned_scar/latest_burned_scar.csv
+2026-12-01 09:06:00 | INFO    | backfill | Total baris: 758853
+2026-12-01 09:24:16 | INFO    | backfill | FIRMS segmen: MODIS_SP 2023-01-01 .. 2025-12-31
+2026-12-01 09:24:16 | INFO    | backfill | Open-Meteo probe: 912 baris
+2026-12-01 09:24:16 | INFO    | backfill | Laporan: E:\machine-learning-georisk\artifacts\backfill\preflight.json
+2026-12-01 09:24:27 | INFO    | backfill | Mengambil air_quality: 2023-01-01 .. 2023-12-31
+2026-12-01 09:24:57 | ERROR   | backfill | Gagal mengambil air_quality
+Traceback (most recent call last):
+  File "E:\machine-learning-georisk\src\data\backfill\openmeteo.py", line 159, in fetch_range
+    _request_range(session, url, variables, cities, chunk_start, chunk_end, stamp)
+  File "E:\machine-learning-georisk\src\data\backfill\openmeteo.py", line 114, in _request_range
+    response = get_with_retry(session, url, params=params, timeout=timeout)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\machine-learning-georisk\src\shared\http.py", line 45, in get_with_retry
+    raise RuntimeError(f"Permintaan gagal setelah {retries} percobaan: {last_error}")
+RuntimeError: Permintaan gagal setelah 4 percobaan: HTTP 429
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\machine-learning-georisk\scripts\backfill_bronze.py", line 211, in run_dry_run
+    datasets[name] = _fetch_air_quality(config, stamp)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\machine-learning-georisk\scripts\backfill_bronze.py", line 100, in _fetch_air_quality
+    return openmeteo.fetch_air_quality(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\machine-learning-georisk\src\data\backfill\openmeteo.py", line 205, in fetch_air_quality
+    return fetch_range(url, variables, cities, start, end, ingested_at, session=session)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\machine-learning-georisk\src\data\backfill\openmeteo.py", line 166, in fetch_range
+    frames.append(_request_range(session, url, variables, cities, day, day, stamp))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\machine-learning-georisk\src\data\backfill\openmeteo.py", line 114, in _request_range
+    response = get_with_retry(session, url, params=params, timeout=timeout)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\machine-learning-georisk\src\shared\http.py", line 45, in get_with_retry
+    raise RuntimeError(f"Permintaan gagal setelah {retries} percobaan: {last_error}")
+RuntimeError: Permintaan gagal setelah 4 percobaan: HTTP 429
+2026-12-01 09:24:57 | INFO    | backfill | Mengambil weather: 2023-01-01 .. 2023-12-31
+2026-12-01 09:27:34 | INFO    | backfill | weather: 332880 baris
+2026-12-01 09:27:34 | INFO    | backfill | Mengambil firms: 2023-01-01 .. 2023-12-31
+2026-12-01 09:27:36 | INFO    | backfill | FIRMS segmen: MODIS_SP 2023-01-01 .. 2023-12-31 (365 hari)
+2026-12-01 09:29:40 | INFO    | backfill | firms: 57000 baris
+2026-12-01 09:29:40 | INFO    | backfill | Mengambil mcd_burned_scar: 2023-01-01 .. 2023-12-31
+2026-12-01 09:29:46 | INFO    | backfill | mcd_burned_scar: 187 baris
+2026-12-01 09:30:10 | INFO    | backfill | Slot: E:\machine-learning-georisk\data\backfill\2023\01\01\0000
+2026-12-01 09:30:10 | INFO    | backfill |   weather            332880 baris  weather/latest_weather.csv
+2026-12-01 09:30:10 | INFO    | backfill |   firms               57000 baris  firms/latest_hotspots.csv
+2026-12-01 09:30:10 | INFO    | backfill |   mcd_burned_scar       187 baris  mcd_burned_scar/latest_burned_scar.csv
+2026-12-01 09:30:10 | ERROR   | backfill |   air_quality      GAGAL  RuntimeError: Permintaan gagal setelah 4 percobaan: HTTP 429
+2026-12-01 09:30:10 | INFO    | backfill | Total baris: 390067
+2026-12-01 09:30:46 | INFO    | backfill | Mengambil air_quality: 2023-01-01 .. 2023-12-31
+2026-12-01 09:31:12 | INFO    | backfill | air_quality: 332880 baris
+2026-12-01 09:31:29 | INFO    | backfill | Slot: E:\machine-learning-georisk\data\backfill\2023\01\01\0000
+2026-12-01 09:31:29 | INFO    | backfill |   weather            332880 baris  weather/latest_weather.csv
+2026-12-01 09:31:29 | INFO    | backfill |   firms               57000 baris  firms/latest_hotspots.csv
+2026-12-01 09:31:29 | INFO    | backfill |   mcd_burned_scar       187 baris  mcd_burned_scar/latest_burned_scar.csv
+2026-12-01 09:31:29 | INFO    | backfill |   air_quality        332880 baris  air_quality/latest_air_quality.csv
+2026-12-01 09:31:29 | INFO    | backfill | Total baris: 722947
+2026-12-01 09:32:38 | INFO    | backfill | Mengambil air_quality: 2024-01-01 .. 2024-12-31
+2026-12-01 09:33:06 | INFO    | backfill | air_quality: 333792 baris
+2026-12-01 09:33:06 | INFO    | backfill | Mengambil weather: 2024-01-01 .. 2024-12-31
+2026-12-01 09:35:58 | INFO    | backfill | weather: 333792 baris
+2026-12-01 09:35:58 | INFO    | backfill | Mengambil firms: 2024-01-01 .. 2024-12-31
+2026-12-01 09:36:01 | INFO    | backfill | FIRMS segmen: MODIS_SP 2024-01-01 .. 2024-12-31 (366 hari)
+2026-12-01 09:38:12 | INFO    | backfill | firms: 27156 baris
+2026-12-01 09:38:12 | INFO    | backfill | Mengambil mcd_burned_scar: 2024-01-01 .. 2024-12-31
+2026-12-01 09:38:19 | INFO    | backfill | mcd_burned_scar: 198 baris
+2026-12-01 09:39:00 | INFO    | backfill | Slot: E:\machine-learning-georisk\data\backfill\2024\01\01\0000
+2026-12-01 09:39:00 | INFO    | backfill |   air_quality        333792 baris  air_quality/latest_air_quality.csv
+2026-12-01 09:39:00 | INFO    | backfill |   weather            333792 baris  weather/latest_weather.csv
+2026-12-01 09:39:00 | INFO    | backfill |   firms               27156 baris  firms/latest_hotspots.csv
+2026-12-01 09:39:00 | INFO    | backfill |   mcd_burned_scar       198 baris  mcd_burned_scar/latest_burned_scar.csv
+2026-12-01 09:39:00 | INFO    | backfill | Total baris: 694938
+2026-12-01 09:39:35 | INFO    | backfill | Mengambil air_quality: 2025-01-01 .. 2025-12-31
+2026-12-01 09:40:22 | ERROR   | backfill | Gagal mengambil air_quality
+Traceback (most recent call last):
+  File "E:\machine-learning-georisk\src\data\backfill\openmeteo.py", line 159, in fetch_range
+    _request_range(session, url, variables, cities, chunk_start, chunk_end, stamp)
+  File "E:\machine-learning-georisk\src\data\backfill\openmeteo.py", line 114, in _request_range
+    response = get_with_retry(session, url, params=params, timeout=timeout)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\machine-learning-georisk\src\shared\http.py", line 45, in get_with_retry
+    raise RuntimeError(f"Permintaan gagal setelah {retries} percobaan: {last_error}")
+RuntimeError: Permintaan gagal setelah 4 percobaan: HTTP 429
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\machine-learning-georisk\scripts\backfill_bronze.py", line 211, in run_dry_run
+    datasets[name] = _fetch_air_quality(config, stamp)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\machine-learning-georisk\scripts\backfill_bronze.py", line 100, in _fetch_air_quality
+    return openmeteo.fetch_air_quality(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\machine-learning-georisk\src\data\backfill\openmeteo.py", line 205, in fetch_air_quality
+    return fetch_range(url, variables, cities, start, end, ingested_at, session=session)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\machine-learning-georisk\src\data\backfill\openmeteo.py", line 166, in fetch_range
+    frames.append(_request_range(session, url, variables, cities, day, day, stamp))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\machine-learning-georisk\src\data\backfill\openmeteo.py", line 114, in _request_range
+    response = get_with_retry(session, url, params=params, timeout=timeout)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\machine-learning-georisk\src\shared\http.py", line 45, in get_with_retry
+    raise RuntimeError(f"Permintaan gagal setelah {retries} percobaan: {last_error}")
+RuntimeError: Permintaan gagal setelah 4 percobaan: HTTP 429
+2026-12-01 09:40:22 | INFO    | backfill | Mengambil weather: 2025-01-01 .. 2025-12-31
+2026-12-01 09:42:37 | INFO    | backfill | weather: 332880 baris
+2026-12-01 09:42:37 | INFO    | backfill | Mengambil firms: 2025-01-01 .. 2025-12-31
+2026-12-01 09:42:39 | INFO    | backfill | FIRMS segmen: MODIS_SP 2025-01-01 .. 2025-12-31 (365 hari)
+2026-12-01 09:44:36 | INFO    | backfill | firms: 20027 baris
+2026-12-01 09:44:36 | INFO    | backfill | Mengambil mcd_burned_scar: 2025-01-01 .. 2025-12-31
+2026-12-01 09:44:41 | INFO    | backfill | mcd_burned_scar: 131 baris
+2026-12-01 09:45:09 | INFO    | backfill | Slot: E:\machine-learning-georisk\data\backfill\2025\01\01\0000
+2026-12-01 09:45:09 | INFO    | backfill |   weather            332880 baris  weather/latest_weather.csv
+2026-12-01 09:45:09 | INFO    | backfill |   firms               20027 baris  firms/latest_hotspots.csv
+2026-12-01 09:45:09 | INFO    | backfill |   mcd_burned_scar       131 baris  mcd_burned_scar/latest_burned_scar.csv
+2026-12-01 09:45:09 | ERROR   | backfill |   air_quality      GAGAL  RuntimeError: Permintaan gagal setelah 4 percobaan: HTTP 429
+2026-12-01 09:45:09 | INFO    | backfill | Total baris: 353038
+2026-12-01 09:45:52 | INFO    | backfill | Mengambil air_quality: 2025-01-01 .. 2025-12-31
+2026-12-01 09:46:18 | INFO    | backfill | air_quality: 332880 baris
+2026-12-01 09:46:39 | INFO    | backfill | Slot: E:\machine-learning-georisk\data\backfill\2025\01\01\0000
+2026-12-01 09:46:39 | INFO    | backfill |   weather            332880 baris  weather/latest_weather.csv
+2026-12-01 09:46:39 | INFO    | backfill |   firms               20027 baris  firms/latest_hotspots.csv
+2026-12-01 09:46:39 | INFO    | backfill |   mcd_burned_scar       131 baris  mcd_burned_scar/latest_burned_scar.csv
+2026-12-01 09:46:39 | INFO    | backfill |   air_quality        332880 baris  air_quality/latest_air_quality.csv
+2026-12-01 09:46:39 | INFO    | backfill | Total baris: 685918
+2026-12-01 10:12:59 | INFO    | merge | air_quality: 3 baris (duplikat dibuang: 1)
+2026-12-01 10:12:59 | INFO    | merge | firms: 2 baris (duplikat dibuang: 0)
+2026-12-01 10:13:42 | INFO    | merge | air_quality: 3 baris (duplikat dibuang: 1)
+2026-12-01 10:13:42 | INFO    | merge | firms: 2 baris (duplikat dibuang: 0)
+2026-12-01 10:20:01 | INFO    | merge | air_quality: 3 baris (duplikat dibuang: 1)
+2026-12-01 10:20:01 | INFO    | merge | firms: 2 baris (duplikat dibuang: 0)
+2026-12-01 10:58:07 | INFO    | merge | air_quality: 3 baris (duplikat dibuang: 1)
+2026-12-01 10:58:07 | INFO    | merge | firms: 2 baris (duplikat dibuang: 0)
+2026-12-01 10:58:09 | INFO    | silver | air_quality: 2 baris (0 duplikat), 1 partisi
+2026-12-01 10:58:09 | INFO    | silver | weather: 2 baris (0 duplikat), 1 partisi
+2026-12-01 10:58:09 | INFO    | silver | firms: 1 baris (0 duplikat), 1 partisi
+2026-12-01 10:58:09 | INFO    | silver | mcd_burned_scar: 1 baris (0 duplikat), 1 partisi
+2026-12-01 10:58:46 | INFO    | merge | air_quality: 3 baris (duplikat dibuang: 1)
+2026-12-01 10:58:46 | INFO    | merge | firms: 2 baris (duplikat dibuang: 0)
+2026-12-01 10:58:47 | INFO    | silver | air_quality: 2 baris (0 duplikat), 1 partisi
+2026-12-01 10:58:47 | INFO    | silver | weather: 2 baris (0 duplikat), 1 partisi
+2026-12-01 10:58:47 | INFO    | silver | firms: 1 baris (0 duplikat), 1 partisi
+2026-12-01 10:58:47 | INFO    | silver | mcd_burned_scar: 1 baris (0 duplikat), 1 partisi
+2026-12-01 11:00:21 | INFO    | merge | air_quality: 3 baris (duplikat dibuang: 1)
+2026-12-01 11:00:21 | INFO    | merge | firms: 2 baris (duplikat dibuang: 0)
+2026-12-01 11:00:21 | INFO    | silver | air_quality: 2 baris (0 duplikat), 1 partisi
+2026-12-01 11:00:21 | INFO    | silver | weather: 2 baris (0 duplikat), 1 partisi
+2026-12-01 11:00:21 | INFO    | silver | firms: 1 baris (0 duplikat), 1 partisi
+2026-12-01 11:00:22 | INFO    | silver | mcd_burned_scar: 1 baris (0 duplikat), 1 partisi
+2026-12-01 11:02:30 | INFO    | merge | air_quality: 3 baris (duplikat dibuang: 1)
+2026-12-01 11:02:31 | INFO    | merge | firms: 2 baris (duplikat dibuang: 0)
+2026-12-01 11:02:31 | INFO    | silver | air_quality: 2 baris (0 duplikat), 1 partisi
+2026-12-01 11:02:31 | INFO    | silver | weather: 2 baris (0 duplikat), 1 partisi
+2026-12-01 11:02:31 | INFO    | silver | firms: 1 baris (0 duplikat), 1 partisi
+2026-12-01 11:02:31 | INFO    | silver | mcd_burned_scar: 1 baris (0 duplikat), 1 partisi
+2026-12-01 11:02:49 | INFO    | merge | air_quality: 3 baris (duplikat dibuang: 1)
+2026-12-01 11:02:49 | INFO    | merge | firms: 2 baris (duplikat dibuang: 0)
+2026-12-01 11:02:49 | INFO    | silver | air_quality: 2 baris (0 duplikat), 1 partisi
+2026-12-01 11:02:49 | INFO    | silver | weather: 2 baris (0 duplikat), 1 partisi
+2026-12-01 11:02:49 | INFO    | silver | firms: 1 baris (0 duplikat), 1 partisi
+2026-12-01 11:02:49 | INFO    | silver | mcd_burned_scar: 1 baris (0 duplikat), 1 partisi
+2026-12-01 11:20:23 | INFO    | merge | air_quality: 3 baris (duplikat dibuang: 1)
+2026-12-01 11:20:23 | INFO    | merge | firms: 2 baris (duplikat dibuang: 0)
+2026-12-01 11:20:23 | INFO    | silver | air_quality: 2 baris (0 duplikat), 1 partisi
+2026-12-01 11:20:23 | INFO    | silver | weather: 2 baris (0 duplikat), 1 partisi
+2026-12-01 11:20:23 | INFO    | silver | firms: 1 baris (0 duplikat), 1 partisi
+2026-12-01 11:20:23 | INFO    | silver | mcd_burned_scar: 1 baris (0 duplikat), 1 partisi
+2026-12-01 12:01:18 | INFO    | merge | air_quality: 3 baris (duplikat dibuang: 1)
+2026-12-01 12:01:18 | INFO    | merge | firms: 2 baris (duplikat dibuang: 0)
+2026-12-01 12:01:20 | INFO    | silver | air_quality: 2 baris (0 duplikat), 1 partisi
+2026-12-01 12:01:20 | INFO    | silver | weather: 2 baris (0 duplikat), 1 partisi
+2026-12-01 12:01:20 | INFO    | silver | firms: 1 baris (0 duplikat), 1 partisi
+2026-12-01 12:01:20 | INFO    | silver | mcd_burned_scar: 1 baris (0 duplikat), 1 partisi
+2026-12-01 12:01:20 | INFO    | train | Split: {"train": {"rows": 116, "start": "2023-01-01", "end": "2023-02-27", "positives": 58}, "valid": {"rows": 60, "start": "2023-03-01", "end": "2023-03-30", "positives": 30}, "test": {"rows": 60, "start": "2023-04-01", "end": "2023-04-30", "positives": 30}}
+2026-12-01 12:01:20 | INFO    | train | Menjalankan baseline...
+2026-12-01 12:01:21 | INFO    | train | Tuning {} -> PR-AUC 0.5052 Brier 0.2500
+2026-12-01 12:01:27 | WARNING | train | MLflow dilewati: The filesystem tracking backend (e.g., './mlruns') is in maintenance mode and will not receive further updates. Please migrate to a database backend (e.g., 'sqlite:///mlflow.db') to access the latest MLflow features. The `mlflow migrate-filestore` tool migrates your existing data losslessly. See https://mlflow.org/docs/latest/self-hosting/migrate-from-file-store for migration guidance. If the filesystem backend is required for your workflow, set `MLFLOW_ALLOW_FILE_STORE=true` to opt out of this exception.
+2026-12-01 12:01:27 | INFO    | train | Run: 20261201T050121Z
+2026-12-01 12:01:27 | INFO    | train | Valid PR-AUC 0.5052 | Test PR-AUC 0.4824 | ROC-AUC 0.4694
+2026-12-01 12:01:27 | INFO    | train | Baseline hotspot-only test PR-AUC 0.4882
+2026-12-01 12:09:36 | INFO    | merge | air_quality: 3 baris (duplikat dibuang: 1)
+2026-12-01 12:09:36 | INFO    | merge | firms: 2 baris (duplikat dibuang: 0)
+2026-12-01 12:09:38 | INFO    | silver | air_quality: 2 baris (0 duplikat), 1 partisi
+2026-12-01 12:09:38 | INFO    | silver | weather: 2 baris (0 duplikat), 1 partisi
+2026-12-01 12:09:38 | INFO    | silver | firms: 1 baris (0 duplikat), 1 partisi
+2026-12-01 12:09:38 | INFO    | silver | mcd_burned_scar: 1 baris (0 duplikat), 1 partisi
+2026-12-01 12:09:38 | INFO    | train | Split: {"train": {"rows": 116, "start": "2023-01-01", "end": "2023-02-27", "positives": 58}, "valid": {"rows": 60, "start": "2023-03-01", "end": "2023-03-30", "positives": 30}, "test": {"rows": 60, "start": "2023-04-01", "end": "2023-04-30", "positives": 30}}
+2026-12-01 12:09:38 | INFO    | train | Menjalankan baseline...
+2026-12-01 12:09:39 | INFO    | train | Tuning {} -> PR-AUC 0.5052 Brier 0.2500
+2026-12-01 12:09:46 | INFO    | train | Run: 20261201T050939Z
+2026-12-01 12:09:46 | INFO    | train | Valid PR-AUC 0.5052 | Test PR-AUC 0.4824 | ROC-AUC 0.4694
+2026-12-01 12:09:46 | INFO    | train | Baseline hotspot-only test PR-AUC 0.4882
+2026-12-01 12:26:58 | INFO    | merge | air_quality: 3 baris (duplikat dibuang: 1)
+2026-12-01 12:26:58 | INFO    | merge | firms: 2 baris (duplikat dibuang: 0)
+2026-12-01 12:26:58 | INFO    | silver | air_quality: 2 baris (0 duplikat), 1 partisi
+2026-12-01 12:26:58 | INFO    | silver | weather: 2 baris (0 duplikat), 1 partisi
+2026-12-01 12:26:58 | INFO    | silver | firms: 1 baris (0 duplikat), 1 partisi
+2026-12-01 12:26:58 | INFO    | silver | mcd_burned_scar: 1 baris (0 duplikat), 1 partisi
+2026-12-01 12:26:59 | INFO    | train | Split: {"train": {"rows": 116, "start": "2023-01-01", "end": "2023-02-27", "positives": 58}, "valid": {"rows": 60, "start": "2023-03-01", "end": "2023-03-30", "positives": 30}, "test": {"rows": 60, "start": "2023-04-01", "end": "2023-04-30", "positives": 30}}
+2026-12-01 12:26:59 | INFO    | train | Menjalankan baseline...
+2026-12-01 12:26:59 | INFO    | train | Tuning {} -> PR-AUC 0.5052 Brier 0.2500
+2026-12-01 12:27:05 | INFO    | train | Run: 20261201T052659Z
+2026-12-01 12:27:05 | INFO    | train | Valid PR-AUC 0.5052 | Test PR-AUC 0.4824 | ROC-AUC 0.4694
+2026-12-01 12:27:05 | INFO    | train | Baseline hotspot-only test PR-AUC 0.4882
+2026-12-01 12:27:36 | INFO    | merge | air_quality: 3 baris (duplikat dibuang: 1)
+2026-12-01 12:27:36 | INFO    | merge | firms: 2 baris (duplikat dibuang: 0)
+2026-12-01 12:27:37 | INFO    | silver | air_quality: 2 baris (0 duplikat), 1 partisi
+2026-12-01 12:27:37 | INFO    | silver | weather: 2 baris (0 duplikat), 1 partisi
+2026-12-01 12:27:37 | INFO    | silver | firms: 1 baris (0 duplikat), 1 partisi
+2026-12-01 12:27:37 | INFO    | silver | mcd_burned_scar: 1 baris (0 duplikat), 1 partisi
+2026-12-01 12:27:37 | INFO    | train | Split: {"train": {"rows": 116, "start": "2023-01-01", "end": "2023-02-27", "positives": 58}, "valid": {"rows": 60, "start": "2023-03-01", "end": "2023-03-30", "positives": 30}, "test": {"rows": 60, "start": "2023-04-01", "end": "2023-04-30", "positives": 30}}
+2026-12-01 12:27:37 | INFO    | train | Menjalankan baseline...
+2026-12-01 12:27:37 | INFO    | train | Tuning {} -> PR-AUC 0.5052 Brier 0.2500
+2026-12-01 12:27:42 | INFO    | train | Run: 20261201T052737Z
+2026-12-01 12:27:42 | INFO    | train | Valid PR-AUC 0.5052 | Test PR-AUC 0.4824 | ROC-AUC 0.4694
+2026-12-01 12:27:42 | INFO    | train | Baseline hotspot-only test PR-AUC 0.4882
+2026-12-01 12:31:04 | INFO    | merge | air_quality: 3 baris (duplikat dibuang: 1)
+2026-12-01 12:31:04 | INFO    | merge | firms: 2 baris (duplikat dibuang: 0)
+2026-12-01 12:31:06 | INFO    | silver | air_quality: 2 baris (0 duplikat), 1 partisi
+2026-12-01 12:31:06 | INFO    | silver | weather: 2 baris (0 duplikat), 1 partisi
+2026-12-01 12:31:06 | INFO    | silver | firms: 1 baris (0 duplikat), 1 partisi
+2026-12-01 12:31:06 | INFO    | silver | mcd_burned_scar: 1 baris (0 duplikat), 1 partisi
+2026-12-01 12:31:06 | INFO    | train | Split: {"train": {"rows": 116, "start": "2023-01-01", "end": "2023-02-27", "positives": 58}, "valid": {"rows": 60, "start": "2023-03-01", "end": "2023-03-30", "positives": 30}, "test": {"rows": 60, "start": "2023-04-01", "end": "2023-04-30", "positives": 30}}
+2026-12-01 12:31:06 | INFO    | train | Menjalankan baseline...
+2026-12-01 12:31:07 | INFO    | train | Tuning {} -> PR-AUC 0.5052 Brier 0.2500
+2026-12-01 12:31:12 | INFO    | train | Run: 20261201T053107Z
+2026-12-01 12:31:12 | INFO    | train | Valid PR-AUC 0.5052 | Test PR-AUC 0.4824 | ROC-AUC 0.4694
+2026-12-01 12:31:12 | INFO    | train | Baseline hotspot-only test PR-AUC 0.4882
+2026-12-01 12:31:32 | INFO    | merge | air_quality: 3 baris (duplikat dibuang: 1)
+2026-12-01 12:31:32 | INFO    | merge | firms: 2 baris (duplikat dibuang: 0)
+2026-12-01 12:31:33 | INFO    | silver | air_quality: 2 baris (0 duplikat), 1 partisi
+2026-12-01 12:31:33 | INFO    | silver | weather: 2 baris (0 duplikat), 1 partisi
+2026-12-01 12:31:33 | INFO    | silver | firms: 1 baris (0 duplikat), 1 partisi
+2026-12-01 12:31:33 | INFO    | silver | mcd_burned_scar: 1 baris (0 duplikat), 1 partisi
+2026-12-01 12:31:33 | INFO    | train | Split: {"train": {"rows": 116, "start": "2023-01-01", "end": "2023-02-27", "positives": 58}, "valid": {"rows": 60, "start": "2023-03-01", "end": "2023-03-30", "positives": 30}, "test": {"rows": 60, "start": "2023-04-01", "end": "2023-04-30", "positives": 30}}
+2026-12-01 12:31:33 | INFO    | train | Menjalankan baseline...
+2026-12-01 12:31:33 | INFO    | train | Tuning {} -> PR-AUC 0.5052 Brier 0.2500
+2026-12-01 12:31:39 | INFO    | train | Run: 20261201T053133Z
+2026-12-01 12:31:39 | INFO    | train | Valid PR-AUC 0.5052 | Test PR-AUC 0.4824 | ROC-AUC 0.4694
+2026-12-01 12:31:39 | INFO    | train | Baseline hotspot-only test PR-AUC 0.4882
+2026-12-01 12:32:01 | INFO    | merge | air_quality: 3 baris (duplikat dibuang: 1)
+2026-12-01 12:32:02 | INFO    | merge | firms: 2 baris (duplikat dibuang: 0)
+2026-12-01 12:32:02 | INFO    | silver | air_quality: 2 baris (0 duplikat), 1 partisi
+2026-12-01 12:32:02 | INFO    | silver | weather: 2 baris (0 duplikat), 1 partisi
+2026-12-01 12:32:02 | INFO    | silver | firms: 1 baris (0 duplikat), 1 partisi
+2026-12-01 12:32:03 | INFO    | silver | mcd_burned_scar: 1 baris (0 duplikat), 1 partisi
+2026-12-01 12:32:03 | INFO    | train | Split: {"train": {"rows": 116, "start": "2023-01-01", "end": "2023-02-27", "positives": 58}, "valid": {"rows": 60, "start": "2023-03-01", "end": "2023-03-30", "positives": 30}, "test": {"rows": 60, "start": "2023-04-01", "end": "2023-04-30", "positives": 30}}
+2026-12-01 12:32:03 | INFO    | train | Menjalankan baseline...
+2026-12-01 12:32:03 | INFO    | train | Tuning {} -> PR-AUC 0.5052 Brier 0.2500
+2026-12-01 12:32:09 | INFO    | train | Run: 20261201T053203Z
+2026-12-01 12:32:09 | INFO    | train | Valid PR-AUC 0.5052 | Test PR-AUC 0.4824 | ROC-AUC 0.4694
+2026-12-01 12:32:09 | INFO    | train | Baseline hotspot-only test PR-AUC 0.4882
+2026-12-01 12:32:41 | INFO    | merge | air_quality: 3 baris (duplikat dibuang: 1)
+2026-12-01 12:32:41 | INFO    | merge | firms: 2 baris (duplikat dibuang: 0)
+2026-12-01 12:32:41 | INFO    | silver | air_quality: 2 baris (0 duplikat), 1 partisi
+2026-12-01 12:32:41 | INFO    | silver | weather: 2 baris (0 duplikat), 1 partisi
+2026-12-01 12:32:41 | INFO    | silver | firms: 1 baris (0 duplikat), 1 partisi
+2026-12-01 12:32:41 | INFO    | silver | mcd_burned_scar: 1 baris (0 duplikat), 1 partisi
+2026-12-01 12:32:42 | INFO    | train | Split: {"train": {"rows": 116, "start": "2023-01-01", "end": "2023-02-27", "positives": 58}, "valid": {"rows": 60, "start": "2023-03-01", "end": "2023-03-30", "positives": 30}, "test": {"rows": 60, "start": "2023-04-01", "end": "2023-04-30", "positives": 30}}
+2026-12-01 12:32:42 | INFO    | train | Menjalankan baseline...
+2026-12-01 12:32:42 | INFO    | train | Tuning {} -> PR-AUC 0.5052 Brier 0.2500
+2026-12-01 12:32:47 | INFO    | train | Run: 20261201T053242Z
+2026-12-01 12:32:47 | INFO    | train | Valid PR-AUC 0.5052 | Test PR-AUC 0.4824 | ROC-AUC 0.4694
+2026-12-01 12:32:47 | INFO    | train | Baseline hotspot-only test PR-AUC 0.4882
+2026-12-01 12:49:18 | INFO    | merge | air_quality: 3 baris (duplikat dibuang: 1)
+2026-12-01 12:49:18 | INFO    | merge | firms: 2 baris (duplikat dibuang: 0)
+2026-12-01 12:49:19 | INFO    | silver | air_quality: 2 baris (0 duplikat), 1 partisi
+2026-12-01 12:49:19 | INFO    | silver | weather: 2 baris (0 duplikat), 1 partisi
+2026-12-01 12:49:19 | INFO    | silver | firms: 1 baris (0 duplikat), 1 partisi
+2026-12-01 12:49:19 | INFO    | silver | mcd_burned_scar: 1 baris (0 duplikat), 1 partisi
+2026-12-01 12:49:19 | INFO    | train | Split: {"train": {"rows": 116, "start": "2023-01-01", "end": "2023-02-27", "positives": 58}, "valid": {"rows": 60, "start": "2023-03-01", "end": "2023-03-30", "positives": 30}, "test": {"rows": 60, "start": "2023-04-01", "end": "2023-04-30", "positives": 30}}
+2026-12-01 12:49:19 | INFO    | train | Menjalankan baseline...
+2026-12-01 12:49:19 | INFO    | train | Tuning {} -> PR-AUC 0.5052 Brier 0.2500
+2026-12-01 12:49:27 | INFO    | train | Run: 20261201T054919Z
+2026-12-01 12:49:27 | INFO    | train | Valid PR-AUC 0.5052 | Test PR-AUC 0.4824 | ROC-AUC 0.4694
+2026-12-01 12:49:27 | INFO    | train | Baseline hotspot-only test PR-AUC 0.4882
+2026-12-03 20:34:56 | INFO    | merge | air_quality: 3 baris (duplikat dibuang: 1)
+2026-12-03 20:34:56 | INFO    | merge | firms: 2 baris (duplikat dibuang: 0)
+2026-12-03 20:34:58 | INFO    | silver | air_quality: 2 baris (0 duplikat), 1 partisi
+2026-12-03 20:34:58 | INFO    | silver | weather: 2 baris (0 duplikat), 1 partisi
+2026-12-03 20:34:58 | INFO    | silver | firms: 1 baris (0 duplikat), 1 partisi
+2026-12-03 20:34:58 | INFO    | silver | mcd_burned_scar: 1 baris (0 duplikat), 1 partisi
+2026-12-03 20:34:58 | INFO    | train | Split: {"train": {"rows": 116, "start": "2023-01-01", "end": "2023-02-27", "positives": 58}, "valid": {"rows": 60, "start": "2023-03-01", "end": "2023-03-30", "positives": 30}, "test": {"rows": 60, "start": "2023-04-01", "end": "2023-04-30", "positives": 30}}
+2026-12-03 20:34:58 | INFO    | train | Menjalankan baseline...
+2026-12-03 20:34:58 | INFO    | train | Tuning {} -> PR-AUC 0.5052 Brier 0.2500
+2026-12-03 20:35:04 | INFO    | train | Run: 20261203T133458Z
+2026-12-03 20:35:04 | INFO    | train | Valid PR-AUC 0.5052 | Test PR-AUC 0.4824 | ROC-AUC 0.4694
+2026-12-03 20:35:04 | INFO    | train | Baseline hotspot-only test PR-AUC 0.4882
+2026-12-03 21:00:09 | INFO    | merge | air_quality: 3 baris (duplikat dibuang: 1)
+2026-12-03 21:00:09 | INFO    | merge | firms: 2 baris (duplikat dibuang: 0)
+2026-12-03 21:00:10 | INFO    | silver | air_quality: 2 baris (0 duplikat), 1 partisi
+2026-12-03 21:00:10 | INFO    | silver | weather: 2 baris (0 duplikat), 1 partisi
+2026-12-03 21:00:10 | INFO    | silver | firms: 1 baris (0 duplikat), 1 partisi
+2026-12-03 21:00:10 | INFO    | silver | mcd_burned_scar: 1 baris (0 duplikat), 1 partisi
+2026-12-03 21:00:10 | INFO    | train | Split: {"train": {"rows": 116, "start": "2023-01-01", "end": "2023-02-27", "positives": 58}, "valid": {"rows": 60, "start": "2023-03-01", "end": "2023-03-30", "positives": 30}, "test": {"rows": 60, "start": "2023-04-01", "end": "2023-04-30", "positives": 30}}
+2026-12-03 21:00:10 | INFO    | train | Menjalankan baseline...
+2026-12-03 21:00:10 | INFO    | train | Tuning {} -> PR-AUC 0.5052 Brier 0.2500
+2026-12-03 21:00:18 | INFO    | train | Run: 20261203T140011Z
+2026-12-03 21:00:18 | INFO    | train | Valid PR-AUC 0.5052 | Test PR-AUC 0.4824 | ROC-AUC 0.4694
+2026-12-03 21:00:18 | INFO    | train | Baseline hotspot-only test PR-AUC 0.4882
+2026-12-04 00:52:08 | INFO    | labels | Label: 10 baris; y_d1=0.222, y_d3=0.714
+2026-12-04 00:52:08 | INFO    | labels | Label: 6 baris; y_d3=0.667
+2026-12-04 00:52:08 | INFO    | merge | air_quality: 3 baris (duplikat dibuang: 1)
+2026-12-04 00:52:08 | INFO    | merge | firms: 2 baris (duplikat dibuang: 0)
+2026-12-04 00:52:09 | INFO    | silver | air_quality: 2 baris (0 duplikat), 1 partisi
+2026-12-04 00:52:09 | INFO    | silver | weather: 2 baris (0 duplikat), 1 partisi
+2026-12-04 00:52:09 | INFO    | silver | firms: 1 baris (0 duplikat), 1 partisi
+2026-12-04 00:52:09 | INFO    | silver | mcd_burned_scar: 1 baris (0 duplikat), 1 partisi
+2026-12-04 00:52:09 | INFO    | train | Split: {"train": {"rows": 116, "start": "2023-01-01", "end": "2023-02-27", "positives": 58}, "valid": {"rows": 60, "start": "2023-03-01", "end": "2023-03-30", "positives": 30}, "test": {"rows": 60, "start": "2023-04-01", "end": "2023-04-30", "positives": 30}}
+2026-12-04 00:52:09 | INFO    | train | Menjalankan baseline...
+2026-12-04 00:52:10 | INFO    | train | Tuning {} -> PR-AUC 0.5052 Brier 0.2500
+2026-12-04 00:52:18 | INFO    | train | Run: 20261203T175210Z
+2026-12-04 00:52:18 | INFO    | train | Valid PR-AUC 0.5052 | Test PR-AUC 0.4824 | ROC-AUC 0.4694
+2026-12-04 00:52:18 | INFO    | train | Baseline hotspot-only test PR-AUC 0.4882
+2026-12-04 06:41:01 | INFO    | labels | Label: 10 baris; y_d1=0.222, y_d3=0.714
+2026-12-04 06:41:01 | INFO    | labels | Label: 6 baris; y_d3=0.667
+2026-12-04 06:41:01 | INFO    | merge | air_quality: 3 baris (duplikat dibuang: 1)
+2026-12-04 06:41:01 | INFO    | merge | firms: 2 baris (duplikat dibuang: 0)
+2026-12-04 06:41:01 | INFO    | silver | air_quality: 2 baris (0 duplikat), 1 partisi
+2026-12-04 06:41:02 | INFO    | silver | weather: 2 baris (0 duplikat), 1 partisi
+2026-12-04 06:41:02 | INFO    | silver | firms: 1 baris (0 duplikat), 1 partisi
+2026-12-04 06:41:02 | INFO    | silver | mcd_burned_scar: 1 baris (0 duplikat), 1 partisi
+2026-12-04 06:41:02 | INFO    | train | Split: {"train": {"rows": 116, "start": "2023-01-01", "end": "2023-02-27", "positives": 58}, "valid": {"rows": 60, "start": "2023-03-01", "end": "2023-03-30", "positives": 30}, "test": {"rows": 60, "start": "2023-04-01", "end": "2023-04-30", "positives": 30}}
+2026-12-04 06:41:02 | INFO    | train | Menjalankan baseline...
+2026-12-04 06:41:02 | INFO    | train | Tuning {} -> PR-AUC 0.5052 Brier 0.2500
+2026-12-04 06:41:08 | INFO    | train | Run: 20261203T234102Z
+2026-12-04 06:41:08 | INFO    | train | Valid PR-AUC 0.5052 | Test PR-AUC 0.4824 | ROC-AUC 0.4694
+2026-12-04 06:41:08 | INFO    | train | Baseline hotspot-only test PR-AUC 0.4882
+2026-12-04 06:57:06 | INFO    | labels | Label: 10 baris; y_d1=0.222, y_d3=0.714
+2026-12-04 06:57:06 | INFO    | labels | Label: 6 baris; y_d3=0.667
+2026-12-04 06:57:06 | INFO    | merge | air_quality: 3 baris (duplikat dibuang: 1)
+2026-12-04 06:57:06 | INFO    | merge | firms: 2 baris (duplikat dibuang: 0)
+2026-12-04 06:57:07 | INFO    | silver | air_quality: 2 baris (0 duplikat), 1 partisi
+2026-12-04 06:57:07 | INFO    | silver | weather: 2 baris (0 duplikat), 1 partisi
+2026-12-04 06:57:07 | INFO    | silver | firms: 1 baris (0 duplikat), 1 partisi
+2026-12-04 06:57:07 | INFO    | silver | mcd_burned_scar: 1 baris (0 duplikat), 1 partisi
+2026-12-04 06:57:07 | INFO    | firms_silver | FIRMS bersih: 3 baris, 1 unassigned, 1 nearest
+2026-12-04 06:57:07 | INFO    | openmeteo_daily | Weather daily: 1 baris, 1 provinsi, complete 100.0%
+2026-12-04 06:57:07 | INFO    | openmeteo_daily | AQ daily: 1 baris, 1 provinsi, complete 100.0%
+2026-12-04 06:57:08 | INFO    | train | Split: {"train": {"rows": 116, "start": "2023-01-01", "end": "2023-02-27", "positives": 58}, "valid": {"rows": 60, "start": "2023-03-01", "end": "2023-03-30", "positives": 30}, "test": {"rows": 60, "start": "2023-04-01", "end": "2023-04-30", "positives": 30}}
+2026-12-04 06:57:08 | INFO    | train | Menjalankan baseline...
+2026-12-04 06:57:08 | INFO    | train | Tuning {} -> PR-AUC 0.5052 Brier 0.2500
+2026-12-04 06:57:14 | INFO    | train | Run: 20261203T235708Z
+2026-12-04 06:57:14 | INFO    | train | Valid PR-AUC 0.5052 | Test PR-AUC 0.4824 | ROC-AUC 0.4694
+2026-12-04 06:57:14 | INFO    | train | Baseline hotspot-only test PR-AUC 0.4882
+2026-12-04 07:13:59 | INFO    | labels | Label: 10 baris; y_d1=0.222, y_d3=0.714
+2026-12-04 07:13:59 | INFO    | labels | Label: 6 baris; y_d3=0.667
+2026-12-04 07:13:59 | INFO    | merge | air_quality: 3 baris (duplikat dibuang: 1)
+2026-12-04 07:13:59 | INFO    | merge | firms: 2 baris (duplikat dibuang: 0)
+2026-12-04 07:13:59 | INFO    | silver | air_quality: 2 baris (0 duplikat), 1 partisi
+2026-12-04 07:13:59 | INFO    | silver | weather: 2 baris (0 duplikat), 1 partisi
+2026-12-04 07:13:59 | INFO    | silver | firms: 1 baris (0 duplikat), 1 partisi
+2026-12-04 07:13:59 | INFO    | silver | mcd_burned_scar: 1 baris (0 duplikat), 1 partisi
+2026-12-04 07:13:59 | INFO    | firms_silver | FIRMS bersih: 3 baris, 1 unassigned, 1 nearest
+2026-12-04 07:13:59 | INFO    | openmeteo_daily | Weather daily: 1 baris, 1 provinsi, complete 100.0%
+2026-12-04 07:14:00 | INFO    | openmeteo_daily | AQ daily: 1 baris, 1 provinsi, complete 100.0%
+2026-12-04 07:14:00 | INFO    | train | Split: {"train": {"rows": 116, "start": "2023-01-01", "end": "2023-02-27", "positives": 58}, "valid": {"rows": 60, "start": "2023-03-01", "end": "2023-03-30", "positives": 30}, "test": {"rows": 60, "start": "2023-04-01", "end": "2023-04-30", "positives": 30}}
+2026-12-04 07:14:00 | INFO    | train | Menjalankan baseline...
+2026-12-04 07:14:00 | INFO    | train | Tuning {} -> PR-AUC 0.5052 Brier 0.2500
+2026-12-04 07:14:06 | INFO    | train | Run: 20261204T001400Z
+2026-12-04 07:14:06 | INFO    | train | Valid PR-AUC 0.5052 | Test PR-AUC 0.4824 | ROC-AUC 0.4694
+2026-12-04 07:14:06 | INFO    | train | Baseline hotspot-only test PR-AUC 0.4882
+2026-12-04 07:40:57 | INFO    | labels | Label: 10 baris; y_d1=0.222, y_d3=0.714
+2026-12-04 07:40:57 | INFO    | labels | Label: 6 baris; y_d3=0.667
+2026-12-04 07:40:57 | INFO    | merge | air_quality: 3 baris (duplikat dibuang: 1)
+2026-12-04 07:40:57 | INFO    | merge | firms: 2 baris (duplikat dibuang: 0)
+2026-12-04 07:40:57 | INFO    | silver | air_quality: 2 baris (0 duplikat), 1 partisi
+2026-12-04 07:40:57 | INFO    | silver | weather: 2 baris (0 duplikat), 1 partisi
+2026-12-04 07:40:57 | INFO    | silver | firms: 1 baris (0 duplikat), 1 partisi
+2026-12-04 07:40:57 | INFO    | silver | mcd_burned_scar: 1 baris (0 duplikat), 1 partisi
+2026-12-04 07:40:58 | INFO    | firms_silver | FIRMS bersih: 3 baris, 1 unassigned, 1 nearest
+2026-12-04 07:40:58 | INFO    | openmeteo_daily | Weather daily: 1 baris, 1 provinsi, complete 100.0%
+2026-12-04 07:40:58 | INFO    | openmeteo_daily | AQ daily: 1 baris, 1 provinsi, complete 100.0%
+2026-12-04 07:40:58 | INFO    | train | Split: {"train": {"rows": 116, "start": "2023-01-01", "end": "2023-02-27", "positives": 58}, "valid": {"rows": 60, "start": "2023-03-01", "end": "2023-03-30", "positives": 30}, "test": {"rows": 60, "start": "2023-04-01", "end": "2023-04-30", "positives": 30}}
+2026-12-04 07:40:58 | INFO    | train | Menjalankan baseline...
+2026-12-04 07:40:58 | INFO    | train | Tuning {} -> PR-AUC 0.5052 Brier 0.2500
+2026-12-04 07:41:06 | INFO    | train | Run: 20261204T004058Z
+2026-12-04 07:41:06 | INFO    | train | Valid PR-AUC 0.5052 | Test PR-AUC 0.4824 | ROC-AUC 0.4694
+2026-12-04 07:41:06 | INFO    | train | Baseline hotspot-only test PR-AUC 0.4882
+2026-12-04 08:56:27 | INFO    | labels | Label: 10 baris; y_d1=0.222, y_d3=0.714
+2026-12-04 08:56:27 | INFO    | labels | Label: 6 baris; y_d3=0.667
+2026-12-04 08:56:27 | INFO    | merge | air_quality: 3 baris (duplikat dibuang: 1)
+2026-12-04 08:56:27 | INFO    | merge | firms: 2 baris (duplikat dibuang: 0)
+2026-12-04 08:56:28 | INFO    | silver | air_quality: 2 baris (0 duplikat), 1 partisi
+2026-12-04 08:56:28 | INFO    | silver | weather: 2 baris (0 duplikat), 1 partisi
+2026-12-04 08:56:28 | INFO    | silver | firms: 1 baris (0 duplikat), 1 partisi
+2026-12-04 08:56:28 | INFO    | silver | mcd_burned_scar: 1 baris (0 duplikat), 1 partisi
+2026-12-04 08:56:28 | INFO    | firms_silver | FIRMS bersih: 3 baris, 1 unassigned, 1 nearest
+2026-12-04 08:56:28 | INFO    | openmeteo_daily | Weather daily: 1 baris, 1 provinsi, complete 100.0%
+2026-12-04 08:56:28 | INFO    | openmeteo_daily | AQ daily: 1 baris, 1 provinsi, complete 100.0%
+2026-12-04 08:56:29 | INFO    | train | Split: {"train": {"rows": 116, "start": "2023-01-01", "end": "2023-02-27", "positives": 58}, "valid": {"rows": 60, "start": "2023-03-01", "end": "2023-03-30", "positives": 30}, "test": {"rows": 60, "start": "2023-04-01", "end": "2023-04-30", "positives": 30}}
+2026-12-04 08:56:29 | INFO    | train | Menjalankan baseline...
+2026-12-04 08:56:29 | INFO    | train | Tuning {} -> PR-AUC 0.5052 Brier 0.2500
+2026-12-04 08:56:37 | INFO    | train | Run: 20261204T015629Z
+2026-12-04 08:56:37 | INFO    | train | Valid PR-AUC 0.5052 | Test PR-AUC 0.4824 | ROC-AUC 0.4694
+2026-12-04 08:56:37 | INFO    | train | Baseline hotspot-only test PR-AUC 0.4882
+2026-12-04 10:48:34 | INFO    | labels | Label: 10 baris; y_d1=0.222, y_d3=0.714
+2026-12-04 10:48:34 | INFO    | labels | Label: 6 baris; y_d3=0.667
+2026-12-04 10:48:34 | INFO    | merge | air_quality: 3 baris (duplikat dibuang: 1)
+2026-12-04 10:48:34 | INFO    | merge | firms: 2 baris (duplikat dibuang: 0)
+2026-12-04 10:48:34 | INFO    | silver | air_quality: 2 baris (0 duplikat), 1 partisi
+2026-12-04 10:48:35 | INFO    | silver | weather: 2 baris (0 duplikat), 1 partisi
+2026-12-04 10:48:35 | INFO    | silver | firms: 1 baris (0 duplikat), 1 partisi
+2026-12-04 10:48:35 | INFO    | silver | mcd_burned_scar: 1 baris (0 duplikat), 1 partisi
+2026-12-04 10:48:35 | INFO    | firms_silver | FIRMS bersih: 3 baris, 1 unassigned, 1 nearest
+2026-12-04 10:48:35 | INFO    | openmeteo_daily | Weather daily: 1 baris, 1 provinsi, complete 100.0%
+2026-12-04 10:48:35 | INFO    | openmeteo_daily | AQ daily: 1 baris, 1 provinsi, complete 100.0%
+2026-12-04 10:48:36 | INFO    | train | Split: {"train": {"rows": 116, "start": "2023-01-01", "end": "2023-02-27", "positives": 58}, "valid": {"rows": 60, "start": "2023-03-01", "end": "2023-03-30", "positives": 30}, "test": {"rows": 60, "start": "2023-04-01", "end": "2023-04-30", "positives": 30}}
+2026-12-04 10:48:36 | INFO    | train | Menjalankan baseline...
+2026-12-04 10:48:36 | INFO    | train | Tuning {} -> PR-AUC 0.5052 Brier 0.2500
+2026-12-04 10:48:44 | INFO    | train | Run: 20261204T034836Z
+2026-12-04 10:48:44 | INFO    | train | Valid PR-AUC 0.5052 | Test PR-AUC 0.4824 | ROC-AUC 0.4694
+2026-12-04 10:48:44 | INFO    | train | Baseline hotspot-only test PR-AUC 0.4882
