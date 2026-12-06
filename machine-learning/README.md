@@ -187,7 +187,12 @@ Alur produksi ada di `.github/workflows/ml-pipeline.yml`:
    serving tetap diperbarui.
 5. Jadwal retrain bulanan lama (`georisk-retrain-monthly`) dinonaktifkan agar tidak
    mempromosikan model redundant sebelum label baru. Jalur produksi adalah workflow
-   harian bergate di atas; aktif setelah perubahan di-push ke `dev`.
+   harian bergate di atas; aktif setelah perubahan di-push ke `dev`/`main`.
+6. Label MCD64A1 **tidak** ikut diperbarui job fitur harian (snapshot scar di-seed).
+   Saat label baru tersedia: rebuild snapshot scar dari metadata Bronze terbaru
+   (coverage → tiles → scar), lalu
+   `python -m scripts.seed_feature_snapshot --confirm --overwrite`.
+   Gate akan mendeteksi `latest_label_complete_date` baru dan mengizinkan retrain.
 
 Perintah lokal:
 

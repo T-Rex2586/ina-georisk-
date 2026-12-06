@@ -62,7 +62,10 @@ Fitur harian sekarang diperbarui tanpa menunggu training ulang:
 - Bila gate gagal: workflow memberi warning dan melewati retrain; fitur/serving tetap segar.
 - Jadwal retrain bulanan lama (`georisk-retrain-monthly`) dinonaktifkan agar tidak
   mempromosikan model redundant sebelum label baru; jalur produksi adalah workflow
-  harian bergate (aktif setelah push ke `dev`).
+  harian bergate (aktif setelah push ke `dev`/`main`).
+- Snapshot scar di-seed; label MCD64A1 baru harus di-rebuild (coverage → tiles → scar)
+  dari metadata Bronze terbaru lalu di-seed ulang dengan `seed_feature_snapshot.py`
+  agar gate melihat label baru.
 - Slot `2026-12-03/0600` yang sempat kosong sudah di-backfill.
 
 Status verifikasi 6B:
