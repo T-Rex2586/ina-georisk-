@@ -1,0 +1,31 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+type: command
+experiment_name: georisk-features
+display_name: georisk-daily-features
+description: Bangun Gold v2 dari Bronze terbaru dan publikasikan versi data baru
+code: ../../
+command: >-
+  python -m scripts.run_daily_features
+  --start 2023-01-01
+  --account $AZURE_STORAGE_ACCOUNT
+  --artifact-container $ARTIFACT_CONTAINER
+  --artifact-prefix $ARTIFACT_PREFIX
+  --daily-container $DAILY_CONTAINER
+  --base-container $BASE_CONTAINER
+  --base-prefix $BASE_PREFIX
+  --seed-prefix $SEED_PREFIX
+  --config experiments/lgbm-province-d0d2.yaml
+environment: azureml:georisk-feature-env@latest
+compute: azureml:georisk-cluster
+limits:
+  timeout: 7200
+environment_variables:
+  END: ""
+  VERSION: ""
+  AZURE_STORAGE_ACCOUNT: georisk
+  ARTIFACT_CONTAINER: georisk-ml
+  ARTIFACT_PREFIX: gold_v2
+  DAILY_CONTAINER: bronze
+  BASE_CONTAINER: georisk-ml
+  BASE_PREFIX: bronze/runs/2023/01/01/0000
+  SEED_PREFIX: feature_seed

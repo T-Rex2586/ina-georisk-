@@ -10,11 +10,20 @@ command: >-
   --config experiments/lgbm-province-d0d2.yaml
   --model-dir ${{outputs.model}}
   --artifact-dir ${{outputs.artifacts}}
-  --promote
+  --promote $PROMOTE_FLAG
   --account georisk
   --container georisk-ml
 environment: azureml:georisk-training-env@latest
 compute: azureml:georisk-cluster
+environment_variables:
+  PROMOTE_FLAG: ""
+  DATA_VERSION: ""
+  DATA_LATEST_DATE: ""
+  DATA_LABEL_COMPLETE_DATE: ""
+  DATA_ROW_COUNT: ""
+  DATA_SHA256: ""
+  DATA_CONFIG_SHA256: ""
+  DATA_FEATURE_COUNT: ""
 inputs:
   data:
     type: uri_file

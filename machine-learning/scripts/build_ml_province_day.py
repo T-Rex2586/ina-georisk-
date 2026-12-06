@@ -32,6 +32,10 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--config-dir", default="experiments")
     parser.add_argument("--train-end", default="2025-12-31")
+    parser.add_argument(
+        "--feature-config",
+        help="Kunci daftar fitur dari YAML ini (tanpa seleksi VIF ulang).",
+    )
     parser.add_argument("--log-level", default="INFO")
     args = parser.parse_args(argv)
 
@@ -41,6 +45,7 @@ def main(argv: list[str] | None = None) -> int:
         output_dir=_resolve(args.output),
         config_dir=_resolve(args.config_dir),
         train_end=args.train_end,
+        feature_config=_resolve(args.feature_config) if args.feature_config else None,
     )
     return 0
 

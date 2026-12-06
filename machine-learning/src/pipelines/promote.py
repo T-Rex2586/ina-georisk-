@@ -80,6 +80,15 @@ def promote_run_dir(
     candidate_metrics = json.loads((run_dir / "metrics.json").read_text(encoding="utf-8"))
     run_id = str(candidate_metrics.get("run_id") or run_dir.name)
     champion = read_json(container, f"{prefix}/champion.json")
+    candidate_data = candidate_metrics.get("data") or {}
+    champion_data = ((champion or {}).get("metrics") or {}).get("data") or {}
+    candidate_data_sha = candidate_data.get("sha256")
+    champion_data_sha = champion_data.get("sha256")
+    data_unchanged = bool(
+        candidate_data_sha
+        and champion_data_sha
+        and candidate_data_sha == champion_data_sha
+    )
 
     candidate_pr = float(candidate_metrics["test"]["pr_auc"])
     candidate_brier = float(candidate_metrics["test"]["brier"])
@@ -95,11 +104,15 @@ def promote_run_dir(
             candidate_pr >= champion_pr - 0.005
             and candidate_brier <= champion_brier + 0.005
             and candidate_pr >= 0.5
+            and not data_unchanged
         )
-        reason = (
-            f"PR-AUC {candidate_pr:.4f} vs {champion_pr:.4f}; "
-            f"Brier {candidate_brier:.4f} vs {champion_brier:.4f}"
-        )
+        if data_unchanged:
+            reason = "data belum berubah (sha256 sama); retrain tidak dipromosikan"
+        else:
+            reason = (
+                f"PR-AUC {candidate_pr:.4f} vs {champion_pr:.4f}; "
+                f"Brier {candidate_brier:.4f} vs {champion_brier:.4f}"
+            )
 
     now = datetime.now(UTC).isoformat()
     if not promote:
@@ -136,11 +149,26 @@ def promote_run_dir(
         "model_version": candidate_metrics.get("run_id"),
         "updated_at": now,
     }
+    state_payload = {
+        "run_id": run_id,
+        "data_version": candidate_data.get("version"),
+        "latest_date": candidate_data.get("latest_date"),
+        "latest_label_complete_date": candidate_data.get("latest_label_complete_date"),
+        "row_count": candidate_data.get("rows"),
+        "data_sha256": candidate_data.get("sha256"),
+        "config_sha256": candidate_data.get("config_sha256"),
+        "feature_count": candidate_data.get("feature_count"),
+        "metrics": {"test": candidate_metrics.get("test", {})},
+        "promoted_at": now,
+    }
     container.get_blob_client(f"{prefix}/champion.json").upload_blob(
         json.dumps(champion_payload, indent=2), overwrite=True
     )
     container.get_blob_client(f"{prefix}/current.json").upload_blob(
         json.dumps(current_payload, indent=2), overwrite=True
+    )
+    container.get_blob_client(f"{prefix}/state.json").upload_blob(
+        json.dumps(state_payload, indent=2), overwrite=True
     )
     LOGGER.info("Model dipromosikan: %s (%s)", run_id, reason)
     return {"decision": "promoted", "run_id": run_id, "reason": reason}
