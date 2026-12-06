@@ -2,7 +2,7 @@ name: Azure Static Web Apps CI/CD
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   pull_request:
     types: [opened, synchronize, reopened, closed]
     branches: [main]
@@ -29,6 +29,7 @@ jobs:
           app_location: "/"
           api_location: "api"
           output_location: "dist"
+          production_branch: "main"
 
   close_pull_request:
     if: github.event_name == 'pull_request' && github.event.action == 'closed'

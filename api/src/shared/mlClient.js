@@ -1,6 +1,7 @@
 const { withCache } = require('./cache');
 
-const BASE_URL = String(process.env.ML_API_BASE_URL || '').replace(/\/+$/, '');
+const DEFAULT_ML_BASE_URL = 'https://georisk-province-func.azurewebsites.net';
+const BASE_URL = String(process.env.ML_API_BASE_URL || DEFAULT_ML_BASE_URL).replace(/\/+$/, '');
 const FUNCTION_KEY = String(process.env.ML_FUNCTION_KEY || '');
 const TIMEOUT_MS = Math.max(5000, Number(process.env.ML_TIMEOUT_MS || 30000));
 
