@@ -2,23 +2,23 @@
   "routes": [
     {
       "route": "/admin",
-      "allowedRoles": ["admin"]
+      "allowedRoles": ["anonymous"]
     },
     {
       "route": "/admin/*",
-      "allowedRoles": ["admin"]
+      "allowedRoles": ["anonymous"]
     },
     {
       "route": "/dashboard",
-      "allowedRoles": ["pemerintah", "admin"]
+      "allowedRoles": ["anonymous"]
     },
     {
       "route": "/dashboard/*",
-      "allowedRoles": ["pemerintah", "admin"]
+      "allowedRoles": ["anonymous"]
     },
     {
       "route": "/api/dashboard",
-      "allowedRoles": ["pemerintah", "admin"]
+      "allowedRoles": ["anonymous"]
     },
     {
       "route": "/api/ml/predict",
