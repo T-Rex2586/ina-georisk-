@@ -23,6 +23,11 @@ data/interim/*
 !data/raw/.gitkeep
 !data/interim/.gitkeep
 
+# Slot harian diunggah ke Blob; output versi fitur dibuat job Azure.
+# Keduanya artefak runtime, bukan dataset sumber yang perlu di-commit.
+data/backfill/20*/
+data/processed/gold_v2/runs/
+
 # ===== Model & experiment artifacts =====
 # models/, artifacts/, logs/, mlruns/, dan build/ ikut di-commit.
 # File besar dideklarasikan di .gitattributes (Git LFS).

@@ -1,11 +1,13 @@
 # georisk-ml
 
 Hybrid machine learning pipeline untuk prediksi risiko kebakaran lahan (karhutla) di Indonesia.
-Model pertama dilatih **di lokal**, lalu didaftarkan dan di-deploy ke **Microsoft Azure**.
-Retraining berikutnya berjalan otomatis di Azure.
+Model pertama dilatih **di lokal**, lalu artefak dan serving dijalankan di **Microsoft Azure**.
+Refresh fitur harian dan retraining otomatis berjalan di Azure ML, dengan **gate kesegaran**:
+fitur tetap diperbarui setiap hari, tetapi retrain hanya dijalankan bila ada label MCD64A1
+baru dan data lolos validasi.
 
 > Prinsip biaya: training awal tidak memakai compute Azure. Azure dipakai untuk deployment,
-> penyimpanan artefak, dan retraining otomatis.
+> penyimpanan artefak, refresh fitur, dan retraining otomatis (compute cluster min 0).
 
 ## Arsitektur
 
@@ -13,7 +15,7 @@ Retraining berikutnya berjalan otomatis di Azure.
 |---|---|---|
 | A | Lokal | unduh dataset, validasi, EDA, preprocessing, training, evaluasi, pilih model |
 | B | Azure | registrasi model, inference environment, scoring script, managed online endpoint |
-| C | Azure | retraining otomatis model: Azure ML Pipeline -> Compute Cluster -> Blob pointer -> Function App (rebuild data belum otomatis) |
+| C | Azure | refresh fitur harian + gate kesegaran + retraining otomatis: GitHub Actions -> Azure ML command job -> `gold_v2` -> data asset -> retrain -> champion |
 
 Data platform (bronze -> silver -> gold) sudah berjalan di Azure Synapse dan **tidak diubah**
 oleh repo ini. Notebook dan pipeline-nya tetap menjadi tanggung jawab platform data.
@@ -24,9 +26,10 @@ oleh repo ini. Notebook dan pipeline-nya tetap menjadi tanggung jawab platform d
 |---|---|---|
 | Bronze | `bronze/runs/2023/01/01/0000/` | 4 CSV mentah 2023–2026 (343,9 MB) |
 | Silver | `silver/` | Parquet per jam, 38 provinsi (41,1 MB) |
-| Gold | `gold/ml_georisk_features/` | 54.340 baris × 34 kolom |
-| Serving | `gold/_serving/` | `latest.parquet`, `history.parquet` untuk API |
-| Model | `models/lgbm/<run_id>/` | artifact LightGBM + manifest |
+| Gold (lama) | `gold/ml_georisk_features/` | 54.340 baris × 34 kolom |
+| Gold v2 | `gold_v2/runs/<version>/` | `ml_province_day.parquet` 54.568 baris s.d. 2026-12-06, 35 fitur |
+| Serving | `gold_v2/_serving/` | `latest.parquet`, `history.parquet`, `manifest.json` untuk API |
+| Model | `models/province-d0d2/<run_id>/` | artifact LightGBM + manifest + `state.json` |
 
 Dataset ML: `ml_georisk_features`, grain `(location, date)`, 38 provinsi, 2023–2026.
 Container `bronze`/`silver`/`gold` utama dan Synapse milik pemilik akun tidak diubah.
@@ -115,26 +118,30 @@ Rencana bertahap (lihat dokumentasi di `docs/`):
 |---|---|---|
 | 0 | Konfigurasi 38 provinsi, 4 batch tahunan, sensor MODIS, config training | **selesai** |
 | 1 | Backfill pilot 2026 (334 hari) + validasi + sinyal target | **selesai** |
-| 2 | Upload + rebuild 2026 (Azure, berbayar) | belum |
-| 3–5 | Tambah 2025, 2024, 2023 | **selesai (unduh lokal)** |
-| 6 | Unduh gold + validasi + cek leakage | selesai (gold dibentuk lokal) |
+| 2 | Upload + rebuild 2026 (Azure, berbayar) | **selesai** (Bronze + Gold v2 harian) |
+| 3–5 | Tambah 2025, 2024, 2023 | **selesai** |
+| 6 | Unduh gold + validasi + cek leakage | selesai (Gold v2 + validasi 15 cek) |
 | 7 | EDA + split temporal | selesai (split + ringkasan per bulan) |
 | 8 | Baseline | selesai |
-| 9 | LightGBM | selesai (test PR-AUC 0,635 · ROC-AUC 0,870) |
+| 9 | LightGBM | selesai (test PR-AUC 0,9079 · ROC-AUC 0,9474) |
 | 10 | Evaluasi + artifact + laporan | selesai |
+| 11 | Serving Function App | selesai (6 endpoint) |
+| 12 | Refresh fitur + gate + retrain otomatis | selesai (6B; retrain menunggu label baru) |
 
-Model terbaik: `models/lgbm/20261201T050749Z/` (LightGBM, 27 fitur, ambang 0,2362).
-Baseline test PR-AUC: Dummy 0,160 · hotspot-only 0,419 · Logistic 0,588 · **LGBM 0,635**.
-
-Ablation tanpa `province`: PR-AUC 0,6135 (−0,022) — sebagian memorisasi provinsi.
-Model dibackup ke `georisk-ml/models/lgbm/20261201T050749Z/`.
+Model aktif: `models/province-d0d2/20261206T054620Z/` (LightGBM, 34 fitur dilatih,
+35 kolom data; `hotspot_count` dan `province` dikecualikan dari model).
+Metrik test: PR-AUC **0,9079**, ROC-AUC **0,9474**, Brier **0,0847**, lift **2,55×**.
+Prevalensi test 35,5%, jadi gunakan lift/top-k untuk operasional, bukan PR-AUC mentah.
+Metrik validasi: PR-AUC 0,6545. Baseline test lama: Dummy 0,160 · hotspot-only 0,419 ·
+Logistic 0,588. Ablation tanpa `province` tetap dipertahankan sebagai catatan.
 MAGMA tidak dipakai di ML (tidak ada histori + parser live rusak).
 
-Persiapan deployment: `src/deployment/score.py` + `azure/deployment/{env,endpoint,deployment}.yml`.
-Scoring lokal sudah diuji (probabilitas 0–1, flag sesuai ambang). Belum ada resource Azure dibuat.
+Deployment: `src/deployment/score.py` + `azure/deployment/{env,endpoint,deployment}.yml`;
+Function App `georisk-province-func` sudah live. Azure ML Workspace `georisk-ml-ws`,
+compute cluster `georisk-cluster`, environment training/feature, dan job retraining sudah dibuat.
 
-Konfigurasi aktif: 38 provinsi, 2023-01-01 .. 2026-11-30, target
-`target_fire_risk_next_day`, sensor FIRMS dikunci ke MODIS.
+Konfigurasi aktif: 38 provinsi, fitur 2023-01-01 .. 2026-12-06, target `label_d0_d2`,
+sensor FIRMS dikunci ke MODIS, label dari MCD64A1 (terakhir lengkap 2026-09-21).
 
 Hasil Tahap 1 (2026): 758.853 baris — AQ 304.608, weather 304.608, firms 149.484,
 scar 153. Validator 34 pass / 1 warn / 0 fail. Laju positif provinsi-hari
@@ -142,7 +149,8 @@ scar 153. Validator 34 pass / 1 warn / 0 fail. Laju positif provinsi-hari
 
 Hasil Tahap 3–5 (2023, 2024, 2025): total 1.430 hari, 1.304.160 baris per sumber,
 FIRMS 253.667, scar 669, ukuran 343,9 MB. Laju positif per tahun: 13,4% / 8,6% /
-5,9% / 15,8% (2026) — gabungan **10,8%**. Belum diunggah ke Azure.
+5,9% / 15,8% (2026) — gabungan **10,8%**. Bronze sudah diunggah ke Azure; slot harian
+baru masuk ke container `bronze` dan diolah ulang menjadi `gold_v2`.
 
 Slot gabungan siap upload: `data/backfill/_merged/2023/01/01/0000/`
 (2.862.586 baris, 343,9 MB, `run_slot` = `2023/01/01/0000`).
@@ -155,11 +163,46 @@ Olah lokal (silver & gold) selesai:
 | gold | `data/processed/gold/ml_georisk_features/` — 54.340 baris, 4,8 MB |
 | validasi gold | 11 pass, 1 warn, 0 fail |
 
-Langkah berikutnya: split temporal + baseline + training LightGBM.
+Status: split temporal, baseline, training LightGBM, evaluasi, dan serving sudah selesai.
 
 Upload ke Azure selesai: container **`georisk-ml`** (terpisah dari milik Rexy),
 berisi `bronze/`, `silver/`, `gold/` + `upload-manifest.json` — 235 file, 389,9 MB.
 Container dan tabel Rexy tidak diubah; Synapse tidak dijalankan.
+
+## Refresh fitur harian & gate retraining (6B)
+
+Alur produksi ada di `.github/workflows/ml-pipeline.yml`:
+
+1. Ingest slot harian ke Bronze.
+2. Job `georisk-features` (`azure/pipelines/features_job.yml`) mengunduh snapshot
+   Bronze dasar + slot baru dari Blob, membangun ulang Gold v2 dengan daftar fitur
+   **terkunci** dari `experiments/lgbm-province-d0d2.yaml`, memvalidasi, lalu
+   menerbitkan `gold_v2/runs/<version>/` dan `gold_v2/_serving/`.
+3. `scripts/check_freshness.py` menjalankan gate: validasi, kelengkapan label,
+   kesegaran weather/AQ/FIRMS, capai `requested_end`, stabilitas jumlah baris,
+   hash data, label baru, serta stabilitas skema/config.
+4. Bila gate lolos, workflow membuat data asset `ml-province-day-local:<version>`
+   dan menjalankan retrain dengan versi data eksplisit. Bila gate gagal (misalnya
+   belum ada label MCD64A1 baru), retrain **dilewati dengan warning**; fitur dan
+   serving tetap diperbarui.
+5. Jadwal retrain bulanan lama (`georisk-retrain-monthly`) dinonaktifkan agar tidak
+   mempromosikan model redundant sebelum label baru. Jalur produksi adalah workflow
+   harian bergate di atas; aktif setelah perubahan di-push ke `dev`.
+
+Perintah lokal:
+
+```powershell
+python -m scripts.run_daily_features --end 2026-12-06 --version <versi> `
+    --work-dir "$env:TEMP\georisk-features"
+python -m scripts.check_freshness --manifest <manifest.json> `
+    --state <state.json> --output <gate.json>
+```
+
+Seed referensi scar/provinsi ada di `feature_seed/` dan diunggah dengan
+`scripts/seed_feature_snapshot.py`. Job fitur memakai environment
+`georisk-feature-env` (Python 3.12 + geopandas). Untuk uji retrain tanpa mengubah
+champion, set `PROMOTE_FLAG=--no-promote`; promosi normal menolak kandidat dengan
+hash data yang sama dengan champion.
 
 ## Backfill
 

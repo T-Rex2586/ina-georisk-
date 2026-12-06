@@ -198,15 +198,17 @@ georisk-ml/gold/_serving/history.parquet   1,91 MB
 
 ---
 
-## 9. Yang belum
+## 9. Status terbaru (termasuk 6B)
 
 | Item | Catatan |
 |---|---|
 | Dashboard frontend | dikerjakan Dhea & Aulia |
 | Halaman `/api/docs` | opsional |
-| Registrasi model ke `georisk-ml-ws` | workspace sudah ada, belum dipakai |
-| FASE C: retraining otomatis | pipeline + Function App trigger + promotion/rollback |
-| Monitoring & rollback | belum |
+| Azure ML Workspace | sudah dipakai untuk job fitur `georisk-features` + retrain |
+| Refresh fitur harian Gold v2 | **selesai (6B)**, publish `gold_v2/_serving` |
+| Gate kesegaran | **selesai (6B)**, retrain dilewati bila belum ada label baru |
+| Retraining otomatis + promosi | **selesai (6B)**, menunggu label MCD64A1 Oktober 2026 |
+| Monitoring & rollback | champion/state sudah ada; alerting belum |
 
 ---
 
@@ -221,4 +223,6 @@ georisk-ml/gold/_serving/history.parquet   1,91 MB
 | `models/lgbm/20261201T050749Z/` | artifact model |
 | `azure/functions/function_app.py` | kode Function App |
 
-Tes proyek: **123 passed**, `ruff` bersih.
+Tes proyek: seluruh suite lulus; `ruff`, compile, dan YAML valid.
+Pembaruan 6B (refresh fitur + gate + retrain) dijelaskan di
+`docs/project-summary.md` bagian 2A dan `docs/laporan-proyek.md` bagian 2A.

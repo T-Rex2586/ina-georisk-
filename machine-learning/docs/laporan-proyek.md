@@ -2,7 +2,7 @@
 
 **Proyek:** Prediksi risiko hotspot kebakaran lahan per provinsi
 **Arsitektur:** Hybrid — data & training lokal, serving & penyimpanan di Azure
-**Tanggal laporan:** 2026-12-01
+**Tanggal laporan:** 2026-12-06 (pembaruan 6B)
 
 ---
 
@@ -13,18 +13,19 @@ berdasarkan kondisi hari ini: cuaca, kualitas udara, jumlah hotspot, dan lag 1�
 
 | Aspek | Hasil |
 |---|---|
-| Data | 2023-01-01 .. 2026-11-30, 38 provinsi, 2.862.586 baris |
-| Tabel training | 54.340 baris × 34 kolom |
-| Model | LightGBM, 27 fitur |
-| PR-AUC test | **0,6353** |
-| ROC-AUC test | **0,8703** |
-| Baseline terbaik | Logistic Regression 0,5878 |
-| Serving | Azure Function App, 6 endpoint HTTP |
-| Biaya compute training | **Rp0** (lokal) |
-| Biaya storage | ±$0,01/bulan |
+| Data fitur | 2023-01-01 .. 2026-12-06, 38 provinsi, 54.568 baris |
+| Label | MCD64A1, terakhir lengkap 2026-09-21 |
+| Model aktif | `20261206T054620Z`, LightGBM, 34 fitur dilatih (35 kolom data) |
+| PR-AUC test | **0,9079** (prevalensi 35,5%; lift 2,55×) |
+| ROC-AUC test | **0,9474** |
+| PR-AUC validasi | 0,6545 |
+| Baseline terbaik (snapshot awal) | Logistic Regression 0,5878 |
+| Serving | Azure Function App, 6 endpoint HTTP; data terbaru 2026-12-06 |
+| Biaya compute training awal | **Rp0** (lokal) |
+| Refresh + retraining | Azure ML, compute cluster min 0, digerakkan GitHub Actions |
 
 Prinsip biaya yang dipegang: model pertama dilatih **on-premises**; Azure dipakai untuk
-penyimpanan, serving, dan nanti retraining otomatis.
+penyimpanan, serving, refresh fitur harian, dan retraining otomatis dengan gate kesegaran.
 
 ---
 
@@ -52,10 +53,40 @@ FASE B — AZURE
         ▼
   Azure Function App → REST API → web dashboard FE
 
-FASE C — BELUM
-  Azure ML Pipeline + Compute Cluster + Function App trigger
-  → retraining otomatis, evaluasi, promosi/rollback
+FASE C — OTOMATIS (6B)
+  GitHub Actions harian
+        │
+        ├─► Azure ML georisk-features: Gold v2 dari Bronze + slot harian
+        │        └─► validasi + publish gold_v2/_serving
+        ├─► gate kesegaran (validasi, sumber, label baru, skema, hash)
+        └─► jika lolos: data asset → retrain → promosi/rollback
+              jika gagal: warning, retrain dilewati, serving tetap segar
 ```
+
+---
+
+## 2A. Pembaruan 6B — refresh fitur & gate retraining
+
+- **Refresh fitur harian:** job `georisk-features` membaca snapshot Bronze dasar +
+  slot harian dari Blob, membangun ulang Gold v2 dengan daftar fitur terkunci,
+  memvalidasi, lalu menerbitkan `gold_v2/runs/<version>/` dan `gold_v2/_serving/`.
+- **Gate kesegaran:** validasi, `label_complete_rate`, kesegaran weather/AQ/FIRMS,
+  capai `requested_end`, jumlah baris, hash data, label baru, stabilitas skema/config.
+- **Kebijakan retrain:** gate gagal → warning + retrain dilewati (bukan gagal merah);
+  fitur/serving tetap diperbarui. Gate lolos → data asset versi eksplisit → retrain.
+- **Promosi:** kandidat dengan hash data sama atau metrik inferior tidak dipromosikan.
+- **Jadwal bulanan lama:** `georisk-retrain-monthly` dinonaktifkan agar tidak
+  mempromosikan model redundant sebelum label baru; jalur produksi adalah workflow
+  harian bergate (aktif setelah push ke `dev`).
+- **Verifikasi 2026-12-06:** job fitur `20261206T0820Z-6b-manual` menghasilkan
+  54.568 baris, 35 fitur, validasi 15/15, data terakhir 2026-12-06, label terakhir
+  2026-09-21. Gate hanya gagal di `new_labels` (belum ada label MCD64A1 baru).
+  Smoke retrain `--no-promote` mencatat metadata data dan tidak mengubah champion.
+- **Model aktif:** `20261206T054620Z` — PR-AUC test 0,9079, ROC-AUC 0,9474,
+  Brier 0,0847, lift 2,55×; PR-AUC validasi 0,6545. Prevalensi test 35,5%,
+  sehingga lift/top-k yang dipakai untuk operasional.
+- Angka pada bagian 4–5 adalah snapshot model awal 2026-12-01; model aktif dan
+  status operasional ada di bagian ini.
 
 ---
 
@@ -256,9 +287,11 @@ Latensi: request dingin 4–7 detik, hangat < 0,5 detik.
 
 ### 5.5 Azure ML Workspace
 
-`georisk-ml-ws` sudah dibuat (oleh pemilik akun), tetapi **belum dipakai** untuk
-registrasi model atau endpoint. Serving saat ini memakai Function App karena lebih
-murah dan tidak perlu instance yang selalu menyala.
+`georisk-ml-ws` sudah dibuat dan **dipakai** untuk job fitur (`georisk-features`),
+retraining (`georisk-retrain-pipeline`), environment training/feature, dan compute
+cluster `georisk-cluster` (min 0). Serving tetap memakai Function App karena lebih
+murah dan tidak perlu instance yang selalu menyala. Champion model disimpan di
+Blob `models/province-d0d2/<run_id>/` beserta `state.json`.
 
 ---
 
@@ -350,7 +383,7 @@ python -m scripts.compare_ablation `
 python -m pytest tests/test_score.py -q
 ```
 
-Tes: `pytest` → **123 passed**, `ruff` bersih.
+Tes: seluruh suite `pytest` lulus; `ruff`, compile, dan YAML valid.
 
 ---
 
@@ -361,8 +394,8 @@ Tes: `pytest` → **123 passed**, `ruff` bersih.
 | Grain | 38 provinsi | konsisten, cukup data |
 | Rentang | 2023–2026 | mencakup El Niño & 4 musim |
 | Sensor | MODIS SP→NRT | satu keluarga produk |
-| Target | risiko besok (biner) | pertanyaan operasional ya/tidak |
-| Ambang | 0,2362 | maksimum F1 di validasi |
+| Target | `label_d0_d2` (biner) | pertanyaan operasional ya/tidak |
+| Keputusan | top-k Siaga/Waspada + probabilitas minimum | model lean provinsi |
 | MAGMA | dikeluarkan | tidak ada histori, parser rusak |
 | Serving | Function App | lebih murah dari AML endpoint |
 | Container | `georisk-ml` terpisah | tidak mengganggu Synapse Rexy |
@@ -378,7 +411,10 @@ Tes: `pytest` → **123 passed**, `ruff` bersih.
 4. Scar MCD64A1 tidak tersedia untuk 2023-09 dan 2025-05/08/09/10.
 5. Provinsi dengan kebakaran langka (Sumbar, Bali, Sumut) sulit diprediksi.
 6. Cold start Function App 4–7 detik.
-7. Retraining otomatis (FASE C) belum dibuat.
+7. Label MCD64A1 memiliki latensi; retrain otomatis baru efektif setelah label
+   Oktober 2026 tersedia.
+8. Jika cuaca/AQ terbaru tidak lengkap untuk semua provinsi, job fitur memotong
+   tanggal ke hari lengkap terakhir; publikasi yang membuat tanggal mundur ditolak.
 
 ---
 
@@ -388,10 +424,10 @@ Tes: `pytest` → **123 passed**, `ruff` bersih.
 |---|---|
 | 1 | Frontend dashboard (Dhea & Aulia) memakai endpoint yang sudah ada |
 | 2 | Halaman `/api/docs` + endpoint ranking/KPI (opsional) |
-| 3 | Registrasi model ke `georisk-ml-ws` (jika diperlukan untuk laporan) |
-| 4 | FASE C: Azure ML Pipeline retraining + Compute Cluster min 0 |
-| 5 | Function App trigger untuk retraining |
-| 6 | Promotion model berdasarkan metrik + rollback |
+| 3 | Registrasi model ke `georisk-ml-ws` (opsional untuk laporan) |
+| 4 | Pantau label MCD64A1 Oktober 2026; retrain otomatis aktif setelah gate lolos |
+| 5 | Review champion pasca-retrain + rollback bila metrik turun |
+| 6 | Dokumentasi operasional 6B dan monitoring kegagalan job |
 
 ---
 
@@ -403,8 +439,8 @@ Tes: `pytest` → **123 passed**, `ruff` bersih.
 | `bf47957` | pipeline ML hybrid + backfill 2023–2026 |
 | `f872136` | ablation, backup model, scoring script |
 
-Catatan: `azure/functions/*` (Function App + perbaikan `sys.path`) dan dokumen ini
-mungkin belum di-commit saat laporan dibuat.
+Catatan: perubahan 6B (refresh fitur, gate, workflow harian, dan dokumen ini)
+ada di branch `dev` dan belum di-commit saat pembaruan ini ditulis.
 
 ---
 
@@ -422,5 +458,7 @@ mungkin belum di-commit saat laporan dibuat.
 - [x] CORS untuk React lokal
 - [x] Dokumentasi handoff frontend
 - [ ] Frontend dashboard
-- [ ] Registrasi model AML
-- [ ] Retraining otomatis (FASE C)
+- [x] Azure ML Workspace + compute cluster + environment
+- [x] Refresh fitur harian Gold v2 + gate kesegaran
+- [x] Retraining otomatis + promosi/rollback (6B; menunggu label baru)
+- [x] Dokumentasi 6B

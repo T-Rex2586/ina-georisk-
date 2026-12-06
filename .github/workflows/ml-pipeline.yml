@@ -24,6 +24,7 @@ jobs:
       RESOURCE_GROUP: rg-georisk
       WORKSPACE: georisk-ml-ws
       SYNAPSE_WORKSPACE: synapse-georisk
+      STORAGE_ACCOUNT: georisk
       FUNCTION_URL: https://georisk-province-func.azurewebsites.net
     steps:
       - name: Checkout
@@ -97,24 +98,119 @@ jobs:
           done
           exit 1
 
-      - name: Publish feature data asset
+      - name: Build fresh features (Azure ML)
         shell: bash
         run: |
           set -euo pipefail
-          # MVP: versi baru dari snapshot v2 yang tersedia di repo.
-          # TODO: ganti dengan output features_job dari Synapse/Silver saat port v2 selesai.
-          VERSION="$(date -u +%Y%m%dT%H%MZ)-${GITHUB_RUN_ID}"
-          echo "data_version=$VERSION"
+          FEATURE_VERSION="$(date -u +%Y%m%dT%H%MZ)-${GITHUB_RUN_ID}"
+          echo "FEATURE_VERSION=$FEATURE_VERSION" >> "$GITHUB_ENV"
+          JOB=$(az ml job create \
+            -f azure/pipelines/features_job.yml \
+            -g "$RESOURCE_GROUP" -w "$WORKSPACE" \
+            --set display_name="georisk-features-$DATE" \
+                  environment_variables.END="$DATE" \
+                  environment_variables.VERSION="$FEATURE_VERSION" \
+            --query name -o tsv)
+          echo "features_job=$JOB"
+          for attempt in $(seq 1 240); do
+            STATUS=$(az ml job show -n "$JOB" -g "$RESOURCE_GROUP" -w "$WORKSPACE" --query status -o tsv)
+            echo "features status=$STATUS"
+            case "$STATUS" in
+              Completed) exit 0 ;;
+              Failed|Canceled) exit 1 ;;
+            esac
+            sleep 20
+          done
+          exit 1
+
+      - name: Load feature manifest and model state
+        shell: bash
+        run: |
+          set -euo pipefail
+          az storage blob download \
+            --account-name "$STORAGE_ACCOUNT" --container-name georisk-ml \
+            --name "gold_v2/latest.json" --file /tmp/gold_v2_latest.json \
+            --auth-mode login --overwrite -o none
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          latest = json.loads(Path("/tmp/gold_v2_latest.json").read_text(encoding="utf-8"))
+          expected = os.environ["FEATURE_VERSION"]
+          if latest.get("version") != expected:
+              raise SystemExit(f"Versi fitur tidak cocok: {latest.get('version')} != {expected}")
+          values = {
+              "DATA_VERSION": latest["version"],
+              "FEATURE_LATEST_DATE": latest["latest_date"],
+              "FEATURE_LABEL_DATE": latest.get("latest_label_complete_date") or "",
+              "FEATURE_ROWS": str(latest["rows"]),
+              "FEATURE_SHA256": latest["sha256"],
+              "FEATURE_CONFIG_SHA256": latest.get("config_sha256") or "",
+              "FEATURE_FEATURE_COUNT": str(latest.get("feature_count") or ""),
+          }
+          with Path(os.environ["GITHUB_ENV"]).open("a", encoding="utf-8") as handle:
+              for key, value in values.items():
+                  handle.write(f"{key}={value}\n")
+          print(json.dumps(values, indent=2))
+          PY
+          az storage blob download \
+            --account-name "$STORAGE_ACCOUNT" --container-name georisk-ml \
+            --name "gold_v2/runs/$FEATURE_VERSION/manifest.json" \
+            --file /tmp/feature_manifest.json \
+            --auth-mode login --overwrite -o none
+          if az storage blob download \
+            --account-name "$STORAGE_ACCOUNT" --container-name georisk-ml \
+            --name "models/province-d0d2/state.json" --file /tmp/model_state.json \
+            --auth-mode login --overwrite -o none; then
+            echo "state.json ditemukan"
+          else
+            echo "state.json belum ada; gate berjalan tanpa state"
+          fi
+
+      - name: Freshness gate
+        id: gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          STATE_ARGS=()
+          if [ -f /tmp/model_state.json ]; then
+            STATE_ARGS=(--state /tmp/model_state.json)
+          fi
+          python3 -m scripts.check_freshness \
+            --manifest /tmp/feature_manifest.json \
+            "${STATE_ARGS[@]}" \
+            --output /tmp/freshness_gate.json \
+            --github-output "$GITHUB_OUTPUT"
+          {
+            echo "### Freshness gate: ${{ steps.gate.outputs.passed }}"
+            echo '```json'
+            cat /tmp/freshness_gate.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish feature data asset
+        if: steps.gate.outputs.passed == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          TARGET="data/processed/gold_v2/runs/$DATA_VERSION"
+          mkdir -p "$TARGET"
+          az storage blob download \
+            --account-name "$STORAGE_ACCOUNT" --container-name georisk-ml \
+            --name "gold_v2/runs/$DATA_VERSION/ml_province_day.parquet" \
+            --file "$TARGET/ml_province_day.parquet" \
+            --auth-mode login --overwrite -o none
           az ml data create \
             -n ml-province-day-local \
-            -v "$VERSION" \
+            -v "$DATA_VERSION" \
             --type uri_file \
-            --path data/processed/gold_v2/ml_province_day/ml_province_day.parquet \
+            --path "$TARGET/ml_province_day.parquet" \
             -g "$RESOURCE_GROUP" -w "$WORKSPACE" \
             --query "{name:name,version:version}" -o json
-          echo "DATA_VERSION=$VERSION" >> "$GITHUB_ENV"
 
       - name: Retrain with explicit data version
+        if: steps.gate.outputs.passed == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -123,9 +219,16 @@ jobs:
             -g "$RESOURCE_GROUP" -w "$WORKSPACE" \
             --set display_name="georisk-daily-retrain-$DATE" \
                   inputs.data.path="azureml:ml-province-day-local:$DATA_VERSION" \
+                  environment_variables.DATA_VERSION="$DATA_VERSION" \
+                  environment_variables.DATA_LATEST_DATE="$FEATURE_LATEST_DATE" \
+                  environment_variables.DATA_LABEL_COMPLETE_DATE="$FEATURE_LABEL_DATE" \
+                  environment_variables.DATA_ROW_COUNT="$FEATURE_ROWS" \
+                  environment_variables.DATA_SHA256="$FEATURE_SHA256" \
+                  environment_variables.DATA_CONFIG_SHA256="$FEATURE_CONFIG_SHA256" \
+                  environment_variables.DATA_FEATURE_COUNT="$FEATURE_FEATURE_COUNT" \
             --query name -o tsv)
           echo "retrain_job=$JOB"
-          for attempt in $(seq 1 90); do
+          for attempt in $(seq 1 120); do
             STATUS=$(az ml job show -n "$JOB" -g "$RESOURCE_GROUP" -w "$WORKSPACE" --query status -o tsv)
             echo "retrain status=$STATUS"
             case "$STATUS" in
@@ -135,6 +238,17 @@ jobs:
             sleep 20
           done
           exit 1
+
+      - name: Skip retrain (gate failed)
+        if: steps.gate.outputs.passed != 'true'
+        shell: bash
+        run: |
+          echo "::warning::Gate kesegaran gagal: ${{ steps.gate.outputs.reasons }}. Retrain dilewati."
+          {
+            echo "### Retrain dilewati"
+            echo "Alasan: \`${{ steps.gate.outputs.reasons }}\`"
+            echo "Data fitur tetap diperbarui untuk serving; tidak ada model baru."
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Verify serving endpoint
         shell: bash

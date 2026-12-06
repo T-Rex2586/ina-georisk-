@@ -2,7 +2,7 @@ $schema: https://azuremlschemas.azureedge.net/latest/pipelineJob.schema.json
 type: pipeline
 experiment_name: georisk-retrain
 display_name: georisk-retrain-pipeline
-description: Retraining model lean D-D+2 + promosi champion (satu step, artefak ke Blob)
+description: Retraining model lean D-D+2 untuk monitoring (tanpa promosi default; promosi lewat workflow harian bergate)
 settings:
   default_compute: azureml:georisk-cluster
 jobs:
@@ -16,10 +16,19 @@ jobs:
       --config experiments/lgbm-province-d0d2.yaml
       --model-dir /tmp/georisk-model
       --artifact-dir /tmp/georisk-artifacts
-      --promote
+      --promote $PROMOTE_FLAG
       --account georisk
       --container georisk-ml
     environment: azureml:georisk-training-env@latest
+    environment_variables:
+      PROMOTE_FLAG: "--no-promote"
+      DATA_VERSION: ""
+      DATA_LATEST_DATE: ""
+      DATA_LABEL_COMPLETE_DATE: ""
+      DATA_ROW_COUNT: ""
+      DATA_SHA256: ""
+      DATA_CONFIG_SHA256: ""
+      DATA_FEATURE_COUNT: ""
     inputs:
       data:
         type: uri_file

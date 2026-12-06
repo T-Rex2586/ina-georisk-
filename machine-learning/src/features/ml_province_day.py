@@ -83,7 +83,11 @@ def _add_history(frame: pd.DataFrame) -> pd.DataFrame:
     data["dry_days_7d"] = grouped["is_dry_day"].transform(
         lambda values: values.rolling(7, min_periods=1).sum()
     )
-    data["weather_complete"] = data["weather_complete"].astype(int)
+    # Hari terakhir bisa belum punya cuaca/AQ lengkap. Jangan crash; tandai
+    # tidak lengkap dan buang dari dataset ML (lihat build_ml_province_day).
+    for column in ("weather_complete", "aq_complete"):
+        if column in data.columns:
+            data[column] = data[column].astype("boolean").fillna(False).astype(bool)
     return data
 
 
@@ -130,17 +134,52 @@ def build_ml_province_day(
     output_dir: Path,
     config_dir: Path,
     train_end: str = "2025-12-31",
+    feature_config: Path | None = None,
 ) -> dict[str, Any]:
     data = _add_history(province_daily)
+    completeness = pd.Series(True, index=data.index)
+    for column in ("weather_complete", "aq_complete"):
+        if column in data.columns:
+            completeness &= data[column].astype(bool)
+    dropped_incomplete = int((~completeness).sum())
+    if dropped_incomplete:
+        LOGGER.warning(
+            "Membuang %d baris tanpa cuaca/AQ lengkap dari dataset ML",
+            dropped_incomplete,
+        )
+    data = data[completeness].copy()
     candidates = [feature for feature in CANDIDATE_FEATURES if feature in data.columns]
     train = data[data["date"] <= pd.Timestamp(train_end)].copy()
-    imputed = train[candidates].apply(lambda column: column.fillna(column.median()))
-    non_constant = [column for column in candidates if imputed[column].std() > 0]
-    selected, dropped = select_vif(
-        imputed[non_constant], non_constant, threshold=10.0, target_count=29
-    )
-    if "hotspot_count" not in selected and "hotspot_count" in imputed.columns:
-        selected.insert(0, "hotspot_count")
+
+    if feature_config is not None:
+        # Mode terkunci: daftar fitur tidak boleh berubah tanpa ablasi.
+        # Dipakai pipeline harian agar data baru tidak diam-diam mengubah skema.
+        locked = yaml.safe_load(Path(feature_config).read_text(encoding="utf-8")) or {}
+        locked_features = list(locked.get("features") or [])
+        missing = sorted(set(locked_features) - set(data.columns))
+        if missing:
+            LOGGER.warning("Fitur terkunci tidak ada di data: %s", missing)
+        selected = [feature for feature in locked_features if feature in data.columns]
+        if "hotspot_count" in data.columns and "hotspot_count" not in selected:
+            selected.insert(0, "hotspot_count")
+        if not selected:
+            raise ValueError(f"Tidak ada fitur valid dari config terkunci {feature_config}")
+        dropped = []
+        reference = train if not train.empty else data
+        imputed = reference[selected].apply(lambda column: column.fillna(column.median()))
+        imputed = imputed.fillna(data[selected].median())
+        config_source = str(feature_config)
+        selection = "locked"
+    else:
+        imputed = train[candidates].apply(lambda column: column.fillna(column.median()))
+        non_constant = [column for column in candidates if imputed[column].std() > 0]
+        selected, dropped = select_vif(
+            imputed[non_constant], non_constant, threshold=10.0, target_count=29
+        )
+        if "hotspot_count" not in selected and "hotspot_count" in imputed.columns:
+            selected.insert(0, "hotspot_count")
+        config_source = None
+        selection = "vif"
 
     keep = [
         "province",
@@ -169,6 +208,8 @@ def build_ml_province_day(
         "feature_count": len(selected),
         "categorical": ["province"],
         "dropped_by_vif": dropped,
+        "selection": selection,
+        "locked_from": config_source,
         "vif_threshold": 10.0,
         "target_count": 29,
         "stop_reason": "max_vif_below_10" if len(selected) > 29 else "target_reached",
@@ -180,11 +221,22 @@ def build_ml_province_day(
         yaml.safe_dump(config, sort_keys=False, allow_unicode=True), encoding="utf-8"
     )
 
+    if output.empty:
+        raise ValueError("Tidak ada baris ML dengan cuaca/AQ lengkap")
+    output_dates = pd.to_datetime(output["date"])
+    labeled = output_dates[output["label_d0_d2"].notna()]
     manifest = {
         "generated_at": utc_now_iso(),
         "rows": int(len(output)),
+        "latest_date": output_dates.max().date().isoformat(),
+        "latest_label_complete_date": (
+            labeled.max().date().isoformat() if not labeled.empty else None
+        ),
+        "dropped_incomplete_rows": dropped_incomplete,
         "features": selected,
         "feature_count": len(selected),
+        "selection": selection,
+        "locked_from": config_source,
         "dropped_by_vif": dropped,
         "label_positive_rate_d0_d2": round(float(output["label_d0_d2"].mean()), 4),
         "train_rows_vif": int(len(train)),

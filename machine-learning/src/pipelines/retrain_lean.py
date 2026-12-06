@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import argparse
 import logging
+import os
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -51,6 +53,31 @@ PARAMS = {
 }
 
 
+def _data_metadata() -> dict[str, Any]:
+    """Metadata versi data dari environment (diisi workflow harian)."""
+    text_fields = {
+        "version": "DATA_VERSION",
+        "latest_date": "DATA_LATEST_DATE",
+        "latest_label_complete_date": "DATA_LABEL_COMPLETE_DATE",
+        "sha256": "DATA_SHA256",
+        "config_sha256": "DATA_CONFIG_SHA256",
+    }
+    metadata: dict[str, Any] = {
+        key: os.environ.get(env_name) or None
+        for key, env_name in text_fields.items()
+    }
+    for key, env_name in (
+        ("rows", "DATA_ROW_COUNT"),
+        ("feature_count", "DATA_FEATURE_COUNT"),
+    ):
+        raw = os.environ.get(env_name)
+        try:
+            metadata[key] = int(raw) if raw not in (None, "") else None
+        except ValueError:
+            metadata[key] = None
+    return {key: value for key, value in metadata.items() if value is not None}
+
+
 def _topk(frame: pd.DataFrame, probability: np.ndarray, k: int) -> dict:
     work = frame.reset_index(drop=True).copy()
     work["proba"] = probability
@@ -87,6 +114,11 @@ def main() -> None:
     parser.add_argument("--model-dir", required=True)
     parser.add_argument("--artifact-dir", required=True)
     parser.add_argument("--promote", action="store_true")
+    parser.add_argument(
+        "--no-promote",
+        action="store_true",
+        help="Latih dan hitung metrik tanpa mengubah champion (uji/integrasi).",
+    )
     parser.add_argument("--account", default="georisk")
     parser.add_argument("--container", default="georisk-ml")
     parser.add_argument("--model-prefix", default="models/province-d0d2")
@@ -121,6 +153,7 @@ def main() -> None:
     p_test = _apply_calibration(calibration, p_test)
 
     run_id = pd.Timestamp.now(tz="UTC").strftime("%Y%m%dT%H%M%SZ")
+    data_meta = _data_metadata()
     model_root = ensure_dir(Path(args.model_dir) / run_id)
     artifact_root = ensure_dir(Path(args.artifact_dir) / run_id)
     import joblib
@@ -154,6 +187,7 @@ def main() -> None:
                 "test_start": args.test_start,
                 "test_end": args.test_end,
             },
+            "data": data_meta,
         },
     )
     predictions = test[["province", "date", "label_d0_d2"]].copy()
@@ -180,6 +214,7 @@ def main() -> None:
         ),
         "bootstrap": _bootstrap_pr_auc(test, y_test, p_test),
         "calibration": calibration["method"],
+        "data": data_meta,
     }
     write_json(model_root / "metrics.json", metrics)
     write_json(artifact_root / "metrics.json", metrics)
@@ -190,7 +225,7 @@ def main() -> None:
         metrics["lift_test"],
     )
 
-    if args.promote:
+    if args.promote and not args.no_promote:
         from src.pipelines.promote import blob_container, promote_run_dir
 
         result = promote_run_dir(
