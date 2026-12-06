@@ -36,10 +36,8 @@ jobs:
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
-      - name: Install Azure CLI extensions
-        run: |
-          az extension add --name ml --yes
-          az extension add --name synapse --yes
+      - name: Install Azure ML CLI extension
+        run: az extension add --name ml --yes
 
       - name: Resolve slot and date (WIB)
         run: |
@@ -77,16 +75,19 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          RUN=$(az synapse pipeline create-run \
-            --workspace-name "$SYNAPSE_WORKSPACE" \
-            --name pl_bronze_to_silver_to_gold \
-            --parameters "{\"run_slot\":\"$SLOT\"}" \
+          BASE="https://$SYNAPSE_WORKSPACE.dev.azuresynapse.net"
+          RUN=$(az rest \
+            --resource https://dev.azuresynapse.net \
+            --method post \
+            --url "$BASE/pipelines/pl_bronze_to_silver_to_gold/createRun?api-version=2020-12-01" \
+            --body "{\"run_slot\":\"$SLOT\"}" \
             --query runId -o tsv)
           echo "synapse_run=$RUN"
           for attempt in $(seq 1 120); do
-            STATUS=$(az synapse pipeline-run show \
-              --workspace-name "$SYNAPSE_WORKSPACE" \
-              --run-id "$RUN" --query status -o tsv)
+            STATUS=$(az rest \
+              --resource https://dev.azuresynapse.net \
+              --url "$BASE/pipelineruns/$RUN?api-version=2020-12-01" \
+              --query status -o tsv)
             echo "synapse status=$STATUS"
             case "$STATUS" in
               Succeeded) exit 0 ;;
