@@ -57,7 +57,6 @@ export default function DashboardDataPage() {
       </div>
 
       <DataExplorer
-        riskRows={data.provinceRiskHeatmap}
         riskLatest={data.provinceRiskLatest}
         airRows={data.airDetail || data.pollutantsDaily}
         airLatest={data.pollutants}

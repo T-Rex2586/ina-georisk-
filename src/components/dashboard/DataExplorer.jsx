@@ -6,7 +6,6 @@ import {
   Flame,
   Mountain,
   Search,
-  ShieldAlert,
   Table2,
   Wind
 } from 'lucide-react';
@@ -15,31 +14,18 @@ import KpiCard from './KpiCard';
 const PAGE_SIZE = 10;
 
 const SUB_TABS = [
-  { id: 'risk', label: 'Skor Risiko Provinsi', icon: ShieldAlert },
   { id: 'air', label: 'Kualitas Udara & Cuaca', icon: Wind },
   { id: 'hotspot', label: 'Titik Panas', icon: Flame },
   { id: 'volcano', label: 'Status Gunung Api', icon: Mountain }
 ];
 
 const DEFAULT_SORT = {
-  risk: { key: 'date', dir: 'desc' },
   air: { key: 'date', dir: 'desc' },
   hotspot: { key: 'ingestedAtUtc', dir: 'desc' },
   volcano: { key: 'levelRank', dir: 'desc' }
 };
 
 const NUMERIC_KEYS = {
-  risk: new Set([
-    'riskLevel',
-    'compositeRiskScore',
-    'fireRiskScore',
-    'airQualityRiskScore',
-    'pm25Max',
-    'usAqiMax',
-    'hotspotCount50km',
-    'frpSum50km',
-    'mcdBurnedScarTilesCount'
-  ]),
   air: new Set([
     'aqiCategory',
     'pm25',
@@ -96,10 +82,6 @@ function formatDateTime(value) {
   }).format(date);
 }
 
-function riskClass(level) {
-  return `fs-gold-risk fs-gold-risk--${String(level || '').toLowerCase()}`;
-}
-
 function volcanoLevelClass(levelRank) {
   return `fs-gold-volcano-level fs-gold-volcano-level--${levelRank || 0}`;
 }
@@ -141,23 +123,21 @@ function downloadCsv(filename, headers, rows) {
 }
 
 export default function DataExplorer({
-  riskRows = [],
   riskLatest = [],
   airRows = [],
   airLatest = [],
   volcanoItems = [],
   hotspots = []
 }) {
-  const [tab, setTab] = useState('risk');
+  const [tab, setTab] = useState('air');
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('all');
   const [page, setPage] = useState(0);
-  const [sort, setSort] = useState(DEFAULT_SORT.risk);
+  const [sort, setSort] = useState(DEFAULT_SORT.air);
 
   const unhealthyCount = airLatest.filter((row) =>
     ['Tidak Sehat', 'Tidak Sehat (Sensitif)'].includes(row.aqiCategory)
   ).length;
-  const highRiskCount = riskLatest.filter((row) => row.riskLevel === 'Tinggi').length;
   const highVolcanoCount = volcanoItems.filter((item) => item.isHighAlert).length;
   const hotspotHighCount = hotspots.filter(
     (item) => item.fireIntensityClass === 'Tinggi'
@@ -165,7 +145,6 @@ export default function DataExplorer({
   const hotspotFrp50Count = hotspots.filter((item) => Number(item.frp) >= 50).length;
 
   const filterOptions = useMemo(() => {
-    if (tab === 'risk') return ['all', 'Rendah', 'Sedang', 'Tinggi'];
     if (tab === 'air') {
       return [
         'all',
@@ -182,15 +161,7 @@ export default function DataExplorer({
     const q = query.trim().toLowerCase();
     let filtered;
 
-    if (tab === 'risk') {
-      filtered = riskRows.filter((row) => {
-        if (filter !== 'all' && row.riskLevel !== filter) return false;
-        if (!q) return true;
-        return [row.province, row.date, row.riskLevel]
-          .filter(Boolean)
-          .some((value) => String(value).toLowerCase().includes(q));
-      });
-    } else if (tab === 'air') {
+    if (tab === 'air') {
       filtered = airRows.filter((row) => {
         if (filter !== 'all' && row.aqiCategory !== filter) return false;
         if (!q) return true;
@@ -228,14 +199,6 @@ export default function DataExplorer({
     }
 
     const sortValue = (row) => {
-      if (tab === 'risk') {
-        if (sort.key === 'date') return row.date || '';
-        if (sort.key === 'province') return row.province || '';
-        if (sort.key === 'riskLevel') {
-          return { Rendah: 1, Sedang: 2, Tinggi: 3 }[row.riskLevel] || 0;
-        }
-        return Number(row[sort.key]) || 0;
-      }
       if (tab === 'air') {
         if (sort.key === 'date') return row.date || '';
         if (sort.key === 'province') return row.province || '';
@@ -283,9 +246,6 @@ export default function DataExplorer({
     return filtered.sort((a, b) => {
       const primary = compare(a, b);
       if (primary !== 0) return primary;
-      if (tab === 'risk') {
-        return (Number(b.compositeRiskScore) || 0) - (Number(a.compositeRiskScore) || 0);
-      }
       if (tab === 'air') {
         return (Number(b.usAqi) || 0) - (Number(a.usAqi) || 0);
       }
@@ -294,7 +254,7 @@ export default function DataExplorer({
       }
       return String(a.volcanoName || '').localeCompare(String(b.volcanoName || ''));
     });
-  }, [tab, riskRows, airRows, volcanoItems, hotspots, query, filter, sort]);
+  }, [tab, airRows, volcanoItems, hotspots, query, filter, sort]);
 
   const pageCount = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
   const currentPage = Math.min(page, pageCount - 1);
@@ -334,39 +294,6 @@ export default function DataExplorer({
   };
 
   const handleExport = () => {
-    if (tab === 'risk') {
-      downloadCsv(
-        'georisk-risiko-provinsi.csv',
-        [
-          'provinsi',
-          'tanggal',
-          'tingkat_risiko',
-          'skor_komposit',
-          'risiko_kebakaran',
-          'risiko_kualitas_udara',
-          'pm25_maks',
-          'aqi_maks',
-          'titik_panas_50km',
-          'frp_50km',
-          'burned_scar_tile'
-        ],
-        rows.map((row) => [
-          row.province,
-          row.date,
-          row.riskLevel,
-          row.compositeRiskScore,
-          row.fireRiskScore,
-          row.airQualityRiskScore,
-          row.pm25Max,
-          row.usAqiMax,
-          row.hotspotCount50km,
-          row.frpSum50km,
-          row.mcdBurnedScarTilesCount
-        ])
-      );
-      return;
-    }
-
     if (tab === 'air') {
       downloadCsv(
         'georisk-kualitas-udara.csv',
@@ -464,13 +391,6 @@ export default function DataExplorer({
       <div className="fs-gold-kpis fs-gold-kpis--data">
         <KpiCard icon={Table2} label="Provinsi Terpantau" value={riskLatest.length} hint="Data pada tanggal acuan" />
         <KpiCard
-          icon={ShieldAlert}
-          label="Provinsi Risiko Tinggi"
-          value={highRiskCount}
-          hint="Skor komposit > 50"
-          tone="danger"
-        />
-        <KpiCard
           icon={Wind}
           label="Provinsi AQI Tidak Sehat"
           value={unhealthyCount}
@@ -497,13 +417,11 @@ export default function DataExplorer({
         {SUB_TABS.map((item) => {
           const Icon = item.icon;
           const count =
-            item.id === 'risk'
-              ? riskRows.length
-              : item.id === 'air'
-                ? airRows.length
-                : item.id === 'hotspot'
-                  ? hotspots.length
-                  : volcanoItems.length;
+            item.id === 'air'
+              ? airRows.length
+              : item.id === 'hotspot'
+                ? hotspots.length
+                : volcanoItems.length;
           return (
             <button
               key={item.id}
@@ -528,11 +446,9 @@ export default function DataExplorer({
             type="search"
             value={query}
             placeholder={
-              tab === 'risk'
-                ? 'Cari provinsi, tanggal, atau level…'
-                : tab === 'air'
-                  ? 'Cari provinsi, tanggal, atau kategori…'
-                  : 'Cari gunung, provinsi, atau level…'
+              tab === 'air'
+                ? 'Cari provinsi, tanggal, atau kategori…'
+                : 'Cari gunung, provinsi, atau level…'
             }
             onChange={(event) => changeQuery(event.target.value)}
           />
@@ -562,41 +478,6 @@ export default function DataExplorer({
       <div className="fs-gold-table-scroll">
         {pageRows.length === 0 ? (
           <p className="fs-gold-empty">Tidak ada data yang cocok.</p>
-        ) : tab === 'risk' ? (
-          <table className="fs-gold-table fs-gold-table--data">
-            <thead>
-              <tr>
-                <SortHeader label="Provinsi" sortKey="province" sort={sort} onSort={handleSort} />
-                <SortHeader label="Tanggal" sortKey="date" sort={sort} onSort={handleSort} />
-                <SortHeader label="Tingkat Risiko" sortKey="riskLevel" sort={sort} onSort={handleSort} />
-                <SortHeader label="Skor Komposit" sortKey="compositeRiskScore" sort={sort} onSort={handleSort} />
-                <SortHeader label="Risiko Kebakaran" sortKey="fireRiskScore" sort={sort} onSort={handleSort} />
-                <SortHeader label="Risiko Udara" sortKey="airQualityRiskScore" sort={sort} onSort={handleSort} />
-                <SortHeader label="PM2.5 Maks (µg/m³)" sortKey="pm25Max" sort={sort} onSort={handleSort} />
-                <SortHeader label="AQI Maks" sortKey="usAqiMax" sort={sort} onSort={handleSort} />
-                <SortHeader label="Titik Panas (50 km)" sortKey="hotspotCount50km" sort={sort} onSort={handleSort} />
-                <SortHeader label="FRP (MW)" sortKey="frpSum50km" sort={sort} onSort={handleSort} />
-                <SortHeader label="Burned Scar (tile)" sortKey="mcdBurnedScarTilesCount" sort={sort} onSort={handleSort} />
-              </tr>
-            </thead>
-            <tbody>
-              {pageRows.map((row) => (
-                <tr key={`${row.province}-${row.date}`}>
-                  <td>{row.province}</td>
-                  <td>{formatDate(row.date)}</td>
-                  <td><span className={riskClass(row.riskLevel)}>{row.riskLevel || '—'}</span></td>
-                  <td>{formatNumber(row.compositeRiskScore)}</td>
-                  <td>{formatNumber(row.fireRiskScore)}</td>
-                  <td>{formatNumber(row.airQualityRiskScore)}</td>
-                  <td>{formatNumber(row.pm25Max)}</td>
-                  <td>{formatNumber(row.usAqiMax, 0)}</td>
-                  <td>{formatNumber(row.hotspotCount50km, 0)}</td>
-                  <td>{formatNumber(row.frpSum50km)}</td>
-                  <td>{formatNumber(row.mcdBurnedScarTilesCount, 0)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
         ) : tab === 'air' ? (
           <table className="fs-gold-table fs-gold-table--data">
             <thead>
