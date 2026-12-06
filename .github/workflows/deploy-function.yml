@@ -3,7 +3,7 @@ name: Deploy Province Function App
 on:
   workflow_dispatch:
   push:
-    branches: [main, feat/merge-all]
+    branches: [main, dev, feat/merge-all]
     paths:
       - "machine-learning/azure/functions/**"
       - "machine-learning/src/deployment/**"
