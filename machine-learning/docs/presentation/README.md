@@ -19,7 +19,9 @@ Folder ini berisi bahan siap pakai untuk demo dan laporan. Sumber angka tetap
 | Slide 3× retraining | ✅ | `slide-3x-retraining.md` |
 | Slide arsitektur + gate | ✅ | `slide-arsitektur-gate.md` |
 | Mode demo diputuskan | ✅ | manual dispatch (`mode-demo.md`) |
-| Jadwal 12:00 WIB terbukti | ⬜ | dicek 7 Des 12:00 WIB |
+| Pemicu cadangan | ✅ | Logic App `georisk-fallback` (12:10 WIB, guard + dispatch teruji) |
+| Warm-up endpoint | ✅ | Logic App `georisk-warmup` (tiap 10 menit) |
+| Cron 12:00 WIB terbukti | ⬜ | tidak muncul 7 Des; fallback menutup celah |
 
 ## Angka kunci yang sering ditanya
 
