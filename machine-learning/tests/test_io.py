@@ -7,6 +7,7 @@ from src.shared.io import (
     file_size_mb,
     read_json,
     sha256_bytes,
+    sha256_config,
     sha256_file,
     utc_now_iso,
     write_json,
@@ -20,6 +21,16 @@ def test_checksum_matches_bytes(tmp_path) -> None:
 
     assert sha256_file(target) == sha256_bytes(payload)
     assert len(sha256_file(target)) == 64
+
+
+def test_sha256_config_ignores_line_endings(tmp_path) -> None:
+    lf = tmp_path / "config-lf.yaml"
+    crlf = tmp_path / "config-crlf.yaml"
+    lf.write_bytes(b"features:\n  - rain_3d\n")
+    crlf.write_bytes(b"features:\r\n  - rain_3d\r\n")
+
+    assert sha256_config(lf) == sha256_config(crlf)
+    assert sha256_file(lf) != sha256_file(crlf)
 
 
 def test_ensure_dir_is_idempotent(tmp_path) -> None:
