@@ -360,3 +360,29 @@ Windows) dan LF (runner Linux) menghasilkan hash berbeda. Perbaikan: helper
 `feature_refresh.py` dan `bootstrap_model_state.py`. Setelah perbaikan, gate
 hanya gagal di `new_labels` — sesuai rancangan.
 
+---
+
+## 15. Pemicu cadangan & warm-up (7 Des 2026)
+
+Cron GitHub terbukti tidak tepat waktu: jadwal 12:00 WIB tidak muncul, dan
+jadwal sebelumnya terlambat sekitar 5 jam. Dua Logic App Consumption
+ditambahkan di `rg-georisk` (Indonesia Central):
+
+| Komponen | Jadwal | Fungsi |
+|---|---|---|
+| `georisk-fallback` | 12:10 WIB | dispatch `ml-pipeline.yml` bila belum ada run pada hari itu |
+| `georisk-warmup` | tiap 10 menit | GET `/api/risk/latest` agar Function App tidak cold start |
+
+Uji 7 Des:
+
+- Guard: run #7 sudah ada → `Dispatch_pipeline` **Skipped**, cabang "lewati"
+  Succeeded.
+- Dispatch: tanggal uji diarahkan ke 2026-12-01 → `Dispatch_pipeline`
+  Succeeded (HTTP 204) → run #8 muncul.
+- Warm-up: `Ping_endpoint` Succeeded (HTTP 200).
+
+Keterbatasan: bila cron datang setelah fallback, bisa ada dua run;
+`concurrency` membuatnya berurutan, bukan bersamaan. Token GitHub disimpan
+sebagai parameter `SecureString` di `georisk-fallback`; rotasi setelah
+presentasi.
+
