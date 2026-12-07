@@ -343,3 +343,20 @@ Rencana penutup blocker:
 - `azure/pipelines/`
 - `scripts/backfill_bronze.py`
 - Synapse `pl_bronze_to_silver_to_gold`
+
+---
+
+## 14. Temuan operasional 7 Des 2026
+
+| Temuan | Dampak | Tindakan |
+|---|---|---|
+| FIRMS NRT tanggal berjalan baru terbit ~10:00 WIB | ingest gagal pada jadwal 05:30 WIB | jadwal dipindah ke 12:00 WIB (`0 5 * * *`) |
+| Assertion OIDC berlaku ~5 menit | langkah setelah job fitur gagal `AADSTS700024` | `azure/login` di-refresh sebelum manifest dan retrain |
+| `config_sha256` berbeda antara runner Linux dan laptop Windows | gate `feature_config_stable` gagal walau config sama | `sha256_config()` menormalkan CRLF → LF; state di-*patch* dengan `bootstrap_model_state --config-only` |
+
+Catatan hash: `sha256_file()` menghitung byte mentah, sehingga CRLF (checkout
+Windows) dan LF (runner Linux) menghasilkan hash berbeda. Perbaikan: helper
+`sha256_config()` yang menormalkan `\r\n` → `\n`, dipakai di
+`feature_refresh.py` dan `bootstrap_model_state.py`. Setelah perbaikan, gate
+hanya gagal di `new_labels` — sesuai rancangan.
+

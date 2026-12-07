@@ -33,7 +33,7 @@ from src.features.openmeteo_daily import build_air_quality_daily, build_weather_
 from src.features.province_daily import build_province_daily
 from src.features.scar_province_daily import build_scar_province_daily
 from src.shared.config import REPO_ROOT
-from src.shared.io import ensure_dir, sha256_file, utc_now_iso, write_json
+from src.shared.io import ensure_dir, sha256_config, sha256_file, utc_now_iso, write_json
 
 LOGGER = logging.getLogger("feature-refresh")
 
@@ -532,7 +532,7 @@ def _manifest(
         "features": list(config_yaml.get("features") or []),
         "feature_count": int(config_yaml.get("feature_count") or 0),
         "sha256": sha256_file(outputs["ml"]),
-        "config_sha256": sha256_file(config.config_path),
+        "config_sha256": sha256_config(config.config_path),
         "generated_config_sha256": sha256_file(outputs["config"]),
         "source_latest": {
             key: value.isoformat() for key, value in source_latest.items()

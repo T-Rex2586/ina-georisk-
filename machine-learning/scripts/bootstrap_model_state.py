@@ -19,7 +19,7 @@ from azure.identity import DefaultAzureCredential
 from azure.storage.blob import BlobServiceClient
 
 from src.shared.config import REPO_ROOT
-from src.shared.io import sha256_bytes, sha256_file
+from src.shared.io import sha256_config, sha256_file
 from src.shared.logging import configure_logging
 
 LOGGER = logging.getLogger("bootstrap-state")
@@ -50,6 +50,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--prefix", default="models/province-d0d2")
     parser.add_argument("--confirm", action="store_true")
     parser.add_argument("--overwrite", action="store_true")
+    parser.add_argument(
+        "--config-only",
+        action="store_true",
+        help="Hanya perbarui config_sha256 pada state.json yang sudah ada.",
+    )
     parser.add_argument("--log-level", default="INFO")
     args = parser.parse_args(argv)
 
@@ -63,8 +68,34 @@ def main(argv: list[str] | None = None) -> int:
 
     dataset = _resolve(args.dataset)
     config_path = _resolve(args.config)
-    if not dataset.is_file() or not config_path.is_file():
-        LOGGER.error("Dataset/config tidak ditemukan: %s / %s", dataset, config_path)
+    if not config_path.is_file():
+        LOGGER.error("Config tidak ditemukan: %s", config_path)
+        return 2
+
+    config_hash = sha256_config(config_path)
+
+    service = BlobServiceClient(
+        account_url=f"https://{args.account}.blob.core.windows.net",
+        credential=DefaultAzureCredential(),
+    )
+    container = service.get_container_client(args.container)
+    existing = _read_json(container, f"{args.prefix}/state.json")
+
+    if args.config_only:
+        if existing is None:
+            LOGGER.error("state.json belum ada; jalankan bootstrap penuh dulu")
+            return 1
+        previous = existing.get("config_sha256")
+        existing["config_sha256"] = config_hash
+        existing["config_updated_at"] = datetime.now(UTC).isoformat()
+        container.get_blob_client(f"{args.prefix}/state.json").upload_blob(
+            json.dumps(existing, indent=2), overwrite=True
+        )
+        LOGGER.info("config_sha256 state.json: %s -> %s", previous, config_hash)
+        return 0
+
+    if not dataset.is_file():
+        LOGGER.error("Dataset tidak ditemukan: %s", dataset)
         return 2
 
     frame = pd.read_parquet(dataset, columns=["date", "label_d0_d2"])
@@ -73,14 +104,7 @@ def main(argv: list[str] | None = None) -> int:
     labeled = dates[frame["label_d0_d2"].notna()]
     latest_label = labeled.max().date() if not labeled.empty else None
     config = yaml.safe_load(config_path.read_text(encoding="utf-8")) or {}
-    config_hash = sha256_bytes(config_path.read_bytes())
 
-    service = BlobServiceClient(
-        account_url=f"https://{args.account}.blob.core.windows.net",
-        credential=DefaultAzureCredential(),
-    )
-    container = service.get_container_client(args.container)
-    existing = _read_json(container, f"{args.prefix}/state.json")
     if existing is not None and not args.overwrite:
         LOGGER.error(
             "state.json sudah ada (run_id=%s); pakai --overwrite bila memang mau mengganti",

@@ -38,6 +38,17 @@ def sha256_bytes(payload: bytes) -> str:
     return hashlib.sha256(payload).hexdigest()
 
 
+def sha256_config(path: Path | str) -> str:
+    """Hash konfigurasi dengan line ending dinormalkan ke LF.
+
+    Checkout Windows (CRLF) dan runner Linux (LF) harus menghasilkan hash yang
+    sama; kalau tidak, gate ``feature_config_stable`` gagal tanpa ada perubahan
+    konfigurasi yang nyata.
+    """
+    payload = Path(path).read_bytes().replace(b"\r\n", b"\n")
+    return sha256_bytes(payload)
+
+
 def read_json(path: Path | str) -> Any:
     with Path(path).open(encoding="utf-8") as handle:
         return json.load(handle)

@@ -13,13 +13,13 @@ Folder ini berisi bahan siap pakai untuk demo dan laporan. Sumber angka tetap
 
 | Item | Status | Bukti |
 |---|---|---|
-| Pipeline 6B diuji di `main` | lihat run #3 | GitHub Actions `GeoRisk Daily Pipeline` |
-| Serving stabil | ✅ | 38 provinsi, `20261206T054620Z`, latensi 0,13–0,18 s (warm) |
+| Pipeline 6B diuji di `main` | ✅ | run #6 hijau 7 Des; gate gagal `new_labels`, retrain dilewati |
+| Serving stabil | ✅ | `valid_date` 2026-12-07, 38 provinsi, `20261206T054620Z`, 0,75 s |
 | Backup model + `_serving` | ✅ | `artifacts/backup-20261207/` |
 | Slide 3× retraining | ✅ | `slide-3x-retraining.md` |
 | Slide arsitektur + gate | ✅ | `slide-arsitektur-gate.md` |
 | Mode demo diputuskan | ✅ | manual dispatch (`mode-demo.md`) |
-| Jadwal 05:30 terbukti | ⬜ | dicek 8 Des pagi |
+| Jadwal 12:00 WIB terbukti | ⬜ | dicek 7 Des 12:00 WIB |
 
 ## Angka kunci yang sering ditanya
 

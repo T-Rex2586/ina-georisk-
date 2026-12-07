@@ -47,6 +47,14 @@ Panggilan pertama bisa 1–2 detik (cold start). Lakukan 3× sebelum audiens mas
 > pemicu terjadwal masih perlu diverifikasi dan, bila perlu, ditambah pemicu
 > cadangan di luar GitHub Actions.
 
+## Insiden 7 Des 2026 (catatan untuk laporan)
+
+| Run | Gejala | Penyebab | Perbaikan |
+|---|---|---|---|
+| #3 manual 10:10 | gagal di `Ingest external data to Bronze` | FIRMS NRT untuk tanggal berjalan belum terbit pukul 10:13 WIB | jadwal dipindah ke 12:00 WIB |
+| #4 manual 10:26 | gagal di `Load feature manifest` | assertion OIDC kedaluwarsa (AADSTS700024) setelah job fitur ~12 menit | login Azure di-refresh sebelum manifest dan retrain |
+| #5 schedule | terpicu 10:40 WIB, bukan 05:30 | penjadwal GitHub terlambat ~5 jam | dipantau; jangan bergantung pada schedule saat demo |
+
 ## Aturan selama presentasi
 
 - Tidak retrain di data yang sama.
