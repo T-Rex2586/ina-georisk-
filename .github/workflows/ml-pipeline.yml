@@ -2,8 +2,10 @@ name: GeoRisk Daily Pipeline
 
 on:
   schedule:
-    # 05:30 WIB = 22:30 UTC (previous day)
-    - cron: "30 22 * * *"
+    # 12:00 WIB = 05:00 UTC. FIRMS NRT untuk tanggal berjalan baru tersedia
+    # sekitar 10:00 WIB; jadwal 05:30 WIB gagal di ingest
+    # ("Tidak ada sensor FIRMS yang dapat dipakai", run #3 7 Des 2026).
+    - cron: "0 5 * * *"
   workflow_dispatch:
 
 permissions:
@@ -123,6 +125,15 @@ jobs:
           done
           exit 1
 
+      - name: Refresh Azure login (OIDC)
+        # Assertion OIDC hanya berlaku ~5 menit; job features berjalan lebih lama
+        # sehingga langkah berikutnya gagal dengan AADSTS700024 tanpa login ulang.
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
       - name: Load feature manifest and model state
         shell: bash
         run: |
@@ -208,6 +219,14 @@ jobs:
             --path "$TARGET/ml_province_day.parquet" \
             -g "$RESOURCE_GROUP" -w "$WORKSPACE" \
             --query "{name:name,version:version}" -o json
+
+      - name: Refresh Azure login before retrain (OIDC)
+        if: steps.gate.outputs.passed == 'true'
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
       - name: Retrain with explicit data version
         if: steps.gate.outputs.passed == 'true'

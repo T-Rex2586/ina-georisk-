@@ -30,6 +30,9 @@ ehthumbs.db
 [Dd]esktop.ini
 $RECYCLE.BIN/
 
+# Local demo backups (binaries, not source)
+machine-learning/artifacts/backup-*/
+
 # Environment Variables & Secrets
 .env
 .env.development.local

@@ -212,7 +212,8 @@ az functionapp deployment source config-zip `
 
 - File: `.github/workflows/ml-pipeline.yml`
 - Trigger: `schedule` + `workflow_dispatch`
-- Cron: `30 22 * * *` UTC = **05.30 WIB**
+- Cron: `0 5 * * *` UTC = **12.00 WIB** (revisi 7 Des 2026; jadwal lama
+  `30 22 * * *` = 05.30 WIB gagal di ingest karena FIRMS NRT belum tersedia)
 - `concurrency` agar tidak ada dua run bersamaan
 - Job: ingest → transform → features → retrain → verify
 - Gagal di tahap mana pun: hentikan rantai dan kirim alert

@@ -363,7 +363,9 @@ python -m pytest tests/test_score.py -q
 
 ## 11. Operasional harian (6B)
 
-Workflow `.github/workflows/ml-pipeline.yml` berjalan setiap hari pukul 05:30 WIB:
+Workflow `.github/workflows/ml-pipeline.yml` berjalan setiap hari pukul 12:00 WIB
+(05:00 UTC). Jadwal awal 05:30 WIB dipindah karena data FIRMS NRT untuk tanggal
+berjalan baru tersedia sekitar pukul 10:00 WIB, sehingga ingest gagal:
 
 1. Ingest slot 06:00 WIB ke Bronze.
 2. Transform Bronze → Silver → Gold (Synapse) untuk kompatibilitas dashboard.
