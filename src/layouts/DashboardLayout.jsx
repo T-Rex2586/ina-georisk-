@@ -3,6 +3,7 @@ import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   Flame,
   LayoutDashboard,
+  Map,
   Table2,
   LogOut
 } from 'lucide-react';
@@ -10,6 +11,7 @@ import { useAuth } from '../context/AuthContext';
 
 const links = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, end: true },
+  { to: '/dashboard/peta', label: 'Peta', icon: Map },
   { to: '/dashboard/data', label: 'Data', icon: Table2 }
 ];
 
@@ -28,7 +30,11 @@ export default function DashboardLayout() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
 
-  const title = pathname.endsWith('/data') ? 'Data' : 'Ringkasan';
+  const title = pathname.endsWith('/peta')
+    ? 'Peta pemantauan'
+    : pathname.endsWith('/data')
+      ? 'Data'
+      : 'Ringkasan';
   const userName = user?.name || 'Akses Pemerintah';
 
   const handleLogout = () => {

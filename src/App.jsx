@@ -49,7 +49,7 @@ export default function App() {
             }
           >
             <Route index element={<DashboardHomePage />} />
-            <Route path="peta" element={<Navigate to="/dashboard" replace />} />
+            <Route path="peta" element={<MapPage embedded />} />
             <Route path="data" element={<DashboardDataPage />} />
           </Route>
 
