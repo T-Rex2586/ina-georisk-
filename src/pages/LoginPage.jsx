@@ -180,34 +180,36 @@ export default function LoginPage() {
             </button>
           </form>
 
-          <div className="fs-auth__demo">
-            <div className="fs-auth__demo-head">
-              <span>Akun demo</span>
-              <div className="fs-auth__demo-actions">
-                <button type="button" onClick={fillDemo}>Pemerintah</button>
-                <button type="button" onClick={fillAdmin}>Admin</button>
+          {import.meta.env.DEV && (
+            <div className="fs-auth__demo">
+              <div className="fs-auth__demo-head">
+                <span>Akun demo</span>
+                <div className="fs-auth__demo-actions">
+                  <button type="button" onClick={fillDemo}>Pemerintah</button>
+                  <button type="button" onClick={fillAdmin}>Admin</button>
+                </div>
               </div>
+              <div className="fs-auth__demo-row">
+                <span>Akun pemerintah</span>
+                <code>{demoUser}</code>
+              </div>
+              <div className="fs-auth__demo-row">
+                <span>Password</span>
+                <code>{demoPassword}</code>
+              </div>
+              <div className="fs-auth__demo-row">
+                <span>Akun admin</span>
+                <code>{demoAdminUser}</code>
+              </div>
+              <div className="fs-auth__demo-row">
+                <span>Password admin</span>
+                <code>{demoAdminPassword}</code>
+              </div>
+              <p className="fs-auth__demo-note">
+                Akun pemerintah dan admin memakai password berbeda.
+              </p>
             </div>
-            <div className="fs-auth__demo-row">
-              <span>Akun pemerintah</span>
-              <code>{demoUser}</code>
-            </div>
-            <div className="fs-auth__demo-row">
-              <span>Password</span>
-              <code>{demoPassword}</code>
-            </div>
-            <div className="fs-auth__demo-row">
-              <span>Akun admin</span>
-              <code>{demoAdminUser}</code>
-            </div>
-            <div className="fs-auth__demo-row">
-              <span>Password admin</span>
-              <code>{demoAdminPassword}</code>
-            </div>
-            <p className="fs-auth__demo-note">
-              Akun pemerintah dan admin memakai password berbeda.
-            </p>
-          </div>
+          )}
 
           <Link to="/" className="fs-auth__back">
             <ArrowLeft size={13} /> Kembali ke beranda
