@@ -12,7 +12,7 @@ if (!process.env.GOLD_CONTAINER_SAS_URL) {
 // Uji isi pesan tanpa mengirim ke Telegram dan tanpa menyentuh state blob.
 process.env.TELEGRAM_DRY_RUN = process.env.TELEGRAM_DRY_RUN || 'true';
 process.env.ML_API_BASE_URL = process.env.ML_API_BASE_URL || 'https://georisk-province-func.azurewebsites.net';
-process.env.APP_BASE_URL = process.env.APP_BASE_URL || 'https://wonderful-coast-09ea17000.4.azurestaticapps.net';
+process.env.APP_BASE_URL = process.env.APP_BASE_URL || 'https://icy-sand-091000f00.8.azurestaticapps.net';
 
 const { runAlertJob } = require('../src/shared/alertJob');
 

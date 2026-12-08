@@ -172,6 +172,32 @@ const TYPE_ORDER = [
   { type: 'model', icon: '🤖', label: 'Risiko model' }
 ];
 
+const RECOMMENDATIONS = {
+  hotspot: {
+    critical: 'Jangan membakar lahan, jauhi area berasap, dan laporkan titik api ke BPBD/112.',
+    warning: 'Hindari pembakaran, pantau area sekitar, dan laporkan titik api baru.'
+  },
+  aqi: {
+    critical: 'Hindari aktivitas luar, gunakan masker N95/KN95, dan tutup ventilasi.',
+    warning: 'Kurangi aktivitas luar, gunakan masker, dan tutup ventilasi.'
+  },
+  volcano: {
+    critical: 'Patuhi radius bahaya, siapkan masker, dan ikuti arahan PVMBG/BPBD.',
+    warning: 'Siapkan masker, pantau informasi resmi, dan patuhi radius bahaya.'
+  },
+  model: {
+    critical: 'Tingkatkan kewaspadaan, pantau informasi resmi, dan siapkan rencana evakuasi.',
+    warning: 'Pantau kondisi lapangan dan ikuti informasi resmi.'
+  }
+};
+
+function recommendationFor(type, items) {
+  const level = items.some((item) => item.severity === 'critical')
+    ? 'critical'
+    : 'warning';
+  return RECOMMENDATIONS[type]?.[level] || '';
+}
+
 function buildMessage(alerts, { digest, latestDate, baseUrl }) {
   const lines = [];
   lines.push('<b>GeoRisk — Peringatan Dini</b>');
@@ -197,14 +223,19 @@ function buildMessage(alerts, { digest, latestDate, baseUrl }) {
         lines.push(`• <b>${escapeHtml(item.title)}</b> — ${escapeHtml(item.detail)}`);
       }
       if (items.length > 5) lines.push(`• … dan ${items.length - 5} lainnya`);
+
+      const recommendation = recommendationFor(group.type, items);
+      if (recommendation) {
+        lines.push(`<i>Tindakan: ${escapeHtml(recommendation)}</i>`);
+      }
       lines.push('');
     }
   }
 
   if (latestDate) lines.push(`<i>Data titik panas terakhir: ${escapeHtml(latestDate)}</i>`);
   const appUrl = String(baseUrl || '').trim();
-  if (appUrl) lines.push(`<a href="${escapeHtml(appUrl)}">Buka peta GeoRisk</a>`);
-  lines.push('<i>Bukan peringatan resmi BMKG/BPBD.</i>');
+  if (appUrl) lines.push(`Buka peta GeoRisk: ${escapeHtml(appUrl)}`);
+  lines.push('<i>Informasi pendukung, bukan peringatan resmi BMKG, PVMBG, atau BPBD.</i>');
 
   return lines.join('\n');
 }
