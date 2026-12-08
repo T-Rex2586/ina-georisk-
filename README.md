@@ -147,7 +147,7 @@ Ringkasnya: data publik ≤30 hari, data besar >30 hari wajib token 12 jam lewat
 
 Timer Telegram ada di `api/src/functions/telegramAlerts.js` dan hanya didaftarkan bila `ENABLE_TELEGRAM_TIMER=true`. Di Azure Static Web Apps, managed functions praktis hanya HTTP, jadi timer harus dijalankan di Function App terpisah (atau Function App yang sama dengan seluruh `api/`).
 
-Jadwal default: setiap 3 jam. Digest harian dikirim pukul 07.00 WIB. Notifikasi berisi hotspot, AQI, gunung api level III/IV, dan tier SIAGA/WASPADA dari model ML bila ada.
+Jadwal default: setiap 3 jam. Digest harian dikirim pukul 07.00 WIB. Notifikasi berisi hotspot, AQI, gunung api level III/IV, dan tier SIAGA/WASPADA dari model ML bila ada. Setiap kelompok peringatan menyertakan satu baris tindakan yang disarankan, diikuti tautan peta dan disclaimer bahwa GeoRisk bukan peringatan resmi BMKG, PVMBG, atau BPBD.
 
 Uji isi pesan tanpa mengirim:
 
@@ -165,7 +165,7 @@ TELEGRAM_CHAT_ID=<chat/grup/channel>
 TELEGRAM_DRY_RUN=false
 GOLD_CONTAINER_SAS_URL=<SAS read-only container gold>
 ML_API_BASE_URL=https://georisk-province-func.azurewebsites.net
-APP_BASE_URL=https://<domain-static-web-app>
+APP_BASE_URL=https://icy-sand-091000f00.8.azurestaticapps.net
 ALERT_COOLDOWN_HOURS=6
 ALERT_HOTSPOT_LOOKBACK_DAYS=30
 ALERT_HOTSPOT_MIN=20
