@@ -2,11 +2,18 @@
 
 Platform pemantauan lingkungan dan risiko kebakaran hutan dan lahan Indonesia.
 
+Dokumen arsitektur: [`docs/arsitektur-sistem.md`](docs/arsitektur-sistem.md) ·
+[`arsitektur-sistem.drawio`](docs/assets/bab4/arsitektur-sistem.drawio) ·
+[`arsitektur-sistem.png`](docs/assets/bab4/arsitektur-sistem.png) ·
+[`mlops-freshness-gate.png`](docs/assets/bab4/mlops-freshness-gate.png).
+
 ## Halaman publik
 
 - `/` — Beranda
 - `/peta` — Peta
-- `/data` — Data
+- `/risiko` — Prediksi
+- `/tentang` — Tentang
+- `/masuk` — Login demo
 
 ## Dashboard pemerintah dan RBAC
 

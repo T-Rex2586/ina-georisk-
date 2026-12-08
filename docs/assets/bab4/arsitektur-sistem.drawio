@@ -1,0 +1,324 @@
+<mxfile host="app.diagrams.net" agent="GeoRisk architecture builder" pages="3">
+  <diagram id="arch-main" name="Arsitektur Sistem">
+    <mxGraphModel dx="1800" dy="1580" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1580" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="g-sources" value="1  SUMBER DATA" style="rounded=1;whiteSpace=wrap;html=1;container=0;collapsible=0;fillColor=#F3F6FB;strokeColor=#5B6B84;verticalAlign=top;align=center;fontStyle=1;fontSize=13.0;fontColor=#1F2937;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="30.0" y="100.0" width="1740.0" height="160.0" as="geometry" />
+        </mxCell>
+        <mxCell id="g-orch" value="2  ORKESTRASI &amp;amp; OTOMASI" style="rounded=1;whiteSpace=wrap;html=1;container=0;collapsible=0;fillColor=#FFF4E5;strokeColor=#D97706;verticalAlign=top;align=center;fontStyle=1;fontSize=13.0;fontColor=#1F2937;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="30.0" y="280.0" width="1740.0" height="150.0" as="geometry" />
+        </mxCell>
+        <mxCell id="g-lake" value="3  INGESTI, LAKEHOUSE &amp;amp; TRANSFORMASI" style="rounded=1;whiteSpace=wrap;html=1;container=0;collapsible=0;fillColor=#E8F7F5;strokeColor=#0F766E;verticalAlign=top;align=center;fontStyle=1;fontSize=13.0;fontColor=#1F2937;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="30.0" y="450.0" width="1740.0" height="360.0" as="geometry" />
+        </mxCell>
+        <mxCell id="g-serving" value="4  SERVING &amp;amp; API" style="rounded=1;whiteSpace=wrap;html=1;container=0;collapsible=0;fillColor=#EAF2FB;strokeColor=#0078D4;verticalAlign=top;align=center;fontStyle=1;fontSize=13.0;fontColor=#1F2937;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="30.0" y="830.0" width="1740.0" height="200.0" as="geometry" />
+        </mxCell>
+        <mxCell id="g-app" value="5  APLIKASI &amp;amp; PENGGUNA" style="rounded=1;whiteSpace=wrap;html=1;container=0;collapsible=0;fillColor=#EAF7EA;strokeColor=#2E7D32;verticalAlign=top;align=center;fontStyle=1;fontSize=13.0;fontColor=#1F2937;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="30.0" y="1050.0" width="1100.0" height="180.0" as="geometry" />
+        </mxCell>
+        <mxCell id="g-alert" value="6  ALERTING &amp;amp; OPERASIONAL" style="rounded=1;whiteSpace=wrap;html=1;container=0;collapsible=0;fillColor=#FDECEC;strokeColor=#C62828;verticalAlign=top;align=center;fontStyle=1;fontSize=13.0;fontColor=#1F2937;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="1150.0" y="1050.0" width="620.0" height="180.0" as="geometry" />
+        </mxCell>
+        <mxCell id="g-mlops" value="7  MLOPS &amp;amp; PREDIKSI" style="rounded=1;whiteSpace=wrap;html=1;container=0;collapsible=0;fillColor=#F5F3FF;strokeColor=#6D28D9;verticalAlign=top;align=center;fontStyle=1;fontSize=13.0;fontColor=#1F2937;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="30.0" y="1250.0" width="1740.0" height="300.0" as="geometry" />
+        </mxCell>
+        <mxCell id="src-firms" value="&lt;b&gt;NASA FIRMS&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;MODIS_SP / MODIS_NRT&lt;br&gt;hotspot, FRP, brightness&lt;br&gt;REST API + CSV&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#F3F6FB;strokeColor=#5B6B84;fontSize=10.5;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="50.0" y="140.0" width="320.0" height="105.0" as="geometry" />
+        </mxCell>
+        <mxCell id="src-aq" value="&lt;b&gt;Open-Meteo Air Quality&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;PM2.5, PM10, CO, NO2,&lt;br&gt;SO2, O3, US AQI&lt;br&gt;REST API + JSON&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#F3F6FB;strokeColor=#5B6B84;fontSize=10.5;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="390.0" y="140.0" width="320.0" height="105.0" as="geometry" />
+        </mxCell>
+        <mxCell id="src-weather" value="&lt;b&gt;Open-Meteo Weather&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;suhu, kelembapan, hujan,&lt;br&gt;angin, tekanan&lt;br&gt;REST API + JSON&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#F3F6FB;strokeColor=#5B6B84;fontSize=10.5;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="730.0" y="140.0" width="320.0" height="105.0" as="geometry" />
+        </mxCell>
+        <mxCell id="src-scar" value="&lt;b&gt;MCD64A1 Burned Area&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;metadata STAC&lt;br&gt;label D0-D2 + fitur scar&lt;br&gt;REST API + JSON&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#F3F6FB;strokeColor=#5B6B84;fontSize=10.5;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1070.0" y="140.0" width="320.0" height="105.0" as="geometry" />
+        </mxCell>
+        <mxCell id="src-magma" value="&lt;b&gt;MAGMA / PVMBG&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;status gunung api&lt;br&gt;snapshot dashboard&lt;br&gt;bukan fitur ML&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#F3F6FB;strokeColor=#5B6B84;fontSize=10.5;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="1410.0" y="140.0" width="320.0" height="105.0" as="geometry" />
+        </mxCell>
+        <mxCell id="orch-gha" value="&lt;b&gt;GitHub Actions — ml-pipeline.yml&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;cron 0 5 * * * (12.00 WIB) + workflow_dispatch&lt;br&gt;ingest → transform → features → freshness gate → retrain → verify&lt;br&gt;CI/CD: azure-static-web-apps.yml · ml-ci.yml · deploy-function.yml&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFF4E5;strokeColor=#D97706;fontSize=10.5;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="50.0" y="320.0" width="900.0" height="95.0" as="geometry" />
+        </mxCell>
+        <mxCell id="orch-logic" value="&lt;b&gt;Logic Apps&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;georisk-fallback — 12.10 WIB&lt;br&gt;georisk-warmup — tiap 10 menit&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFF4E5;strokeColor=#D97706;fontSize=10.5;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="970.0" y="320.0" width="360.0" height="95.0" as="geometry" />
+        </mxCell>
+        <mxCell id="orch-oidc" value="&lt;b&gt;OIDC + keamanan&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;georisk-github-actions&lt;br&gt;tanpa secret statis di repo&lt;br&gt;SAS read-only · SQL db_datareader&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFF4E5;strokeColor=#D97706;fontSize=10.5;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1350.0" y="320.0" width="400.0" height="95.0" as="geometry" />
+        </mxCell>
+        <mxCell id="lake-ingest" value="&lt;b&gt;Azure ML ingest job&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;ingest_job.yml · scripts.run_daily_ingestion&lt;br&gt;compute georisk-cluster&lt;br&gt;4 sumber harian + snapshot MAGMA&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#F3E8FF;strokeColor=#7E22CE;fontSize=10.5;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="50.0" y="490.0" width="420.0" height="90.0" as="geometry" />
+        </mxCell>
+        <mxCell id="lake-synapse" value="&lt;b&gt;Synapse pipeline&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;pl_bronze_to_silver_to_gold&lt;br&gt;Spark pool sparkgeorisk&lt;br&gt;trigger trg_daily_bronze_to_gold&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#E8F7F5;strokeColor=#0F766E;fontSize=10.5;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="490.0" y="490.0" width="620.0" height="90.0" as="geometry" />
+        </mxCell>
+        <mxCell id="lake-artifacts" value="&lt;b&gt;Container georisk-ml&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;snapshot Bronze · feature_seed (MCD64A1)&lt;br&gt;gold_v2/runs + gold_v2/_serving&lt;br&gt;models/province-d0d2 · current.json&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#F5F3FF;strokeColor=#6D28D9;fontSize=10.5;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1130.0" y="490.0" width="620.0" height="90.0" as="geometry" />
+        </mxCell>
+        <mxCell id="lake-bronze" value="&lt;b&gt;BRONZE&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;CSV/JSON mentah per slot&lt;br&gt;bronze/runs/YYYY/MM/DD/0600/&lt;br&gt;manifest.json&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#E8F7F5;strokeColor=#0F766E;fontSize=10.5;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="50.0" y="610.0" width="380.0" height="110.0" as="geometry" />
+        </mxCell>
+        <mxCell id="lake-silver" value="&lt;b&gt;SILVER&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;Parquet bersih + dedup&lt;br&gt;unionByName + row_number&lt;br&gt;atomic staging swap&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#E8F7F5;strokeColor=#0F766E;fontSize=10.5;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="450.0" y="610.0" width="380.0" height="110.0" as="geometry" />
+        </mxCell>
+        <mxCell id="lake-gold" value="&lt;b&gt;GOLD&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;8 dataset siap pakai&lt;br&gt;dashboard · analytics · ML&lt;br&gt;Parquet terpartisi&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#E8F7F5;strokeColor=#0F766E;fontSize=10.5;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="850.0" y="610.0" width="420.0" height="110.0" as="geometry" />
+        </mxCell>
+        <mxCell id="lake-datasets" value="&lt;b&gt;Isi Gold&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:7.7px&quot;&gt;dashboard_fire_hotspots · dashboard_air_quality_weather&lt;br&gt;dashboard_volcano_status · analytics_daily_national_kpi&lt;br&gt;analytics_province_risk_scorecard · analytics_volcano_summary&lt;br&gt;analytics_spatial_hotspot_grid · ml_karhutla_features&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#E8F7F5;strokeColor=#0F766E;fontSize=10.0;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1290.0" y="610.0" width="460.0" height="110.0" as="geometry" />
+        </mxCell>
+        <mxCell id="srv-functions" value="&lt;b&gt;Azure Functions (Node 20) — API web&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;10 endpoint Gold Parquet + /api/dashboard · /api/meta · /api/health&lt;br&gt;SAS read-only · hyparquet · cache 600 detik&lt;br&gt;BFF /api/ml/* · API eksternal /api/ext/* (token 12 jam)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#EAF2FB;strokeColor=#0078D4;fontSize=10.5;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="50.0" y="870.0" width="650.0" height="140.0" as="geometry" />
+        </mxCell>
+        <mxCell id="srv-synapse" value="&lt;b&gt;Synapse serverless SQL&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;synapse-georisk-ondemand&lt;br&gt;database tcba_dashboard&lt;br&gt;OPENROWSET · /api/meta &amp;amp; /api/health&lt;br&gt;opsional DASHBOARD_SOURCE=synapse&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#EAF2FB;strokeColor=#0078D4;fontSize=10.5;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="720.0" y="870.0" width="420.0" height="140.0" as="geometry" />
+        </mxCell>
+        <mxCell id="srv-ml" value="&lt;b&gt;ML Function App — georisk-province-func&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;Python 3.12 · Linux Consumption · East Asia&lt;br&gt;8 route: health · provinces · risk · risk/latest&lt;br&gt;risk/history · series · model/meta · predict (function key)&lt;br&gt;model: current.json + gold_v2/_serving · CORS * (demo)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#EAF2FB;strokeColor=#0078D4;fontSize=10.5;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1160.0" y="870.0" width="590.0" height="140.0" as="geometry" />
+        </mxCell>
+        <mxCell id="app-swa" value="&lt;b&gt;Azure Static Web Apps (Free, East Asia)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;React 18 + Vite + Leaflet + Chart.js&lt;br&gt;publik: Beranda · Peta · Prediksi · Tentang&lt;br&gt;pemerintah: /dashboard · admin: /admin · login /masuk&lt;br&gt;kartu risiko: GET ML Function App&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#EAF7EA;strokeColor=#2E7D32;fontSize=10.5;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="50.0" y="1090.0" width="680.0" height="120.0" as="geometry" />
+        </mxCell>
+        <mxCell id="app-users" value="&lt;b&gt;Pengguna&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;masyarakat umum&lt;br&gt;pemerintah daerah&lt;br&gt;admin · klien eksternal&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#EAF7EA;strokeColor=#2E7D32;fontSize=10.5;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="750.0" y="1090.0" width="360.0" height="120.0" as="geometry" />
+        </mxCell>
+        <mxCell id="alert-telegram" value="&lt;b&gt;Telegram + operasional&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;timer Function App telegramAlerts — tiap 3 jam&lt;br&gt;digest harian 07.00 WIB · state notifier-state&lt;br&gt;sumber: Gold + ML API · Logic Apps fallback/warm-up&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FDECEC;strokeColor=#C62828;fontSize=10.5;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1170.0" y="1090.0" width="580.0" height="120.0" as="geometry" />
+        </mxCell>
+        <mxCell id="ml-features" value="&lt;b&gt;Feature job&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;georisk-features&lt;br&gt;run_daily_features&lt;br&gt;Gold v2 + ml_province_day&lt;br&gt;35 fitur kandidat (34 dilatih)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#F5F3FF;strokeColor=#6D28D9;fontSize=10.5;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="50.0" y="1295.0" width="320.0" height="100.0" as="geometry" />
+        </mxCell>
+        <mxCell id="ml-goldv2" value="&lt;b&gt;Gold v2&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;gold_v2/runs/&amp;lt;versi&amp;gt;/&lt;br&gt;ml_province_day.parquet&lt;br&gt;latest · history · manifest&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#F5F3FF;strokeColor=#6D28D9;fontSize=10.5;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="390.0" y="1295.0" width="320.0" height="100.0" as="geometry" />
+        </mxCell>
+        <mxCell id="ml-gate" value="&lt;b&gt;Freshness gate&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;check_freshness.py&lt;br&gt;15 pemeriksaan&lt;br&gt;lolos → retrain&lt;br&gt;gagal → skip + warning&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFF7ED;strokeColor=#C2410C;fontSize=10.5;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="730.0" y="1295.0" width="320.0" height="100.0" as="geometry" />
+        </mxCell>
+        <mxCell id="ml-retrain" value="&lt;b&gt;Retrain + kalibrasi&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;train_job.yml&lt;br&gt;LightGBM lean D0-D2&lt;br&gt;data asset versi eksplisit&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#F5F3FF;strokeColor=#6D28D9;fontSize=10.5;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1070.0" y="1295.0" width="280.0" height="100.0" as="geometry" />
+        </mxCell>
+        <mxCell id="ml-promote" value="&lt;b&gt;Promotion + pointer&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;non-inferior + hash baru&lt;br&gt;candidate.json · champion.json&lt;br&gt;current.json → serving&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#F5F3FF;strokeColor=#6D28D9;fontSize=10.5;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1370.0" y="1295.0" width="380.0" height="100.0" as="geometry" />
+        </mxCell>
+        <mxCell id="ml-skip" value="&lt;b&gt;Gate gagal&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;retrain dilewati · warning dicatat&lt;br&gt;fitur &amp;amp; serving tetap diperbarui&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FDECEC;strokeColor=#C62828;fontSize=10.5;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="730.0" y="1415.0" width="460.0" height="80.0" as="geometry" />
+        </mxCell>
+        <mxCell id="ml-state" value="&lt;b&gt;State &amp;amp; audit&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;state.json · manifest · job ID&lt;br&gt;riwayat gate &amp;amp; model champion&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#9CA3AF;fontSize=10.5;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="1210.0" y="1415.0" width="540.0" height="80.0" as="geometry" />
+        </mxCell>
+        <mxCell id="ml-input-note" value="&lt;b&gt;input: snapshot Bronze + feature_seed&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;fillColor=none;strokeColor=none;fontSize=8.6;fontStyle=0;fontColor=#6D28D9;verticalAlign=middle;align=left;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="50.0" y="1258.0" width="520.0" height="24.0" as="geometry" />
+        </mxCell>
+        <mxCell id="e-src-orch" value="sumber publik" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#5B6B84;strokeWidth=1.4;endArrow=block;endFill=1;startArrow=none;startFill=0;fontSize=7.8;fontColor=#374151;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="g-sources" target="g-orch">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-orch-lake" value="trigger + ingest" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=1.4;endArrow=block;endFill=1;startArrow=none;startFill=0;fontSize=7.8;fontColor=#374151;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="g-orch" target="g-lake">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-ingest-bronze" value="tulis Bronze + manifest" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7E22CE;strokeWidth=1.4;endArrow=block;endFill=1;startArrow=none;startFill=0;fontSize=7.8;fontColor=#374151;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="lake-ingest" target="lake-bronze">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="260.0" y="595.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-bronze-silver" value="Spark: bronze_to_silver" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0F766E;strokeWidth=1.4;endArrow=block;endFill=1;startArrow=none;startFill=0;fontSize=7.8;fontColor=#374151;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="lake-bronze" target="lake-silver">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="240.0" y="740.0" />
+              <mxPoint x="640.0" y="740.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-silver-gold" value="Spark: silver_to_gold" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0F766E;strokeWidth=1.4;endArrow=block;endFill=1;startArrow=none;startFill=0;fontSize=7.8;fontColor=#374151;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="lake-silver" target="lake-gold">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="640.0" y="770.0" />
+              <mxPoint x="1060.0" y="770.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-gold-functions" value="Parquet + SAS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0078D4;strokeWidth=1.4;endArrow=block;endFill=1;startArrow=none;startFill=0;fontSize=7.8;fontColor=#374151;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="lake-gold" target="srv-functions">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1060.0" y="820.0" />
+              <mxPoint x="375.0" y="820.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-gold-synapse" value="OPENROWSET (meta/health/opsional)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0078D4;strokeWidth=1.4;endArrow=block;endFill=1;startArrow=none;startFill=0;fontSize=7.8;fontColor=#374151;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="lake-gold" target="srv-synapse">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1060.0" y="805.0" />
+              <mxPoint x="1120.0" y="805.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-functions-swa" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2E7D32;strokeWidth=1.4;endArrow=block;endFill=1;startArrow=none;startFill=0;fontSize=7.8;fontColor=#374151;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="srv-functions" target="app-swa">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="375.0" y="1050.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-swa-users" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2E7D32;strokeWidth=1.4;endArrow=block;endFill=1;startArrow=none;startFill=0;fontSize=7.8;fontColor=#374151;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="app-swa" target="app-users">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-lake-mlops" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6D28D9;strokeWidth=1.4;endArrow=block;endFill=1;startArrow=none;startFill=0;fontSize=7.8;fontColor=#374151;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="g-lake" target="ml-features">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="15.0" y="630.0" />
+              <mxPoint x="15.0" y="1345.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-features-goldv2" value="35 fitur" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6D28D9;strokeWidth=1.4;endArrow=block;endFill=1;startArrow=none;startFill=0;fontSize=7.8;fontColor=#374151;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ml-features" target="ml-goldv2">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-goldv2-gate" value="validasi + manifest" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6D28D9;strokeWidth=1.4;endArrow=block;endFill=1;startArrow=none;startFill=0;fontSize=7.8;fontColor=#374151;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ml-goldv2" target="ml-gate">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-gate-retrain" value="lolos" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6D28D9;strokeWidth=1.4;endArrow=block;endFill=1;startArrow=none;startFill=0;fontSize=7.8;fontColor=#374151;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ml-gate" target="ml-retrain">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-gate-skip" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#C62828;strokeWidth=1.4;endArrow=block;endFill=1;startArrow=none;startFill=0;fontSize=7.8;fontColor=#374151;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="ml-gate" target="ml-skip">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-retrain-promote" value="non-inferior" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6D28D9;strokeWidth=1.4;endArrow=block;endFill=1;startArrow=none;startFill=0;fontSize=7.8;fontColor=#374151;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ml-retrain" target="ml-promote">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-promote-serving" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6D28D9;strokeWidth=1.4;endArrow=block;endFill=1;startArrow=none;startFill=0;fontSize=7.8;fontColor=#374151;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ml-promote" target="srv-ml">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1790.0" y="1345.0" />
+              <mxPoint x="1790.0" y="940.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="arch-mlops" name="MLOps &amp; Freshness Gate">
+    <mxGraphModel dx="1700" dy="1060" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1060" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="g-input" value="INPUT &amp;amp; FEATURE BUILD" style="rounded=1;whiteSpace=wrap;html=1;container=0;collapsible=0;fillColor=#F5F3FF;strokeColor=#6D28D9;verticalAlign=top;align=center;fontStyle=1;fontSize=13.0;fontColor=#1F2937;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="30.0" y="90.0" width="1640.0" height="170.0" as="geometry" />
+        </mxCell>
+        <mxCell id="g-gate" value="FRESHNESS GATE" style="rounded=1;whiteSpace=wrap;html=1;container=0;collapsible=0;fillColor=#FFF7ED;strokeColor=#C2410C;verticalAlign=top;align=center;fontStyle=1;fontSize=13.0;fontColor=#1F2937;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="30.0" y="290.0" width="1640.0" height="330.0" as="geometry" />
+        </mxCell>
+        <mxCell id="g-train" value="RETRAIN, PROMOTION &amp;amp; SERVING" style="rounded=1;whiteSpace=wrap;html=1;container=0;collapsible=0;fillColor=#F5F3FF;strokeColor=#6D28D9;verticalAlign=top;align=left;fontStyle=1;fontSize=13.0;fontColor=#1F2937;spacingLeft=20;" vertex="1" parent="1">
+          <mxGeometry x="30.0" y="650.0" width="1640.0" height="380.0" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-input" value="&lt;b&gt;Input harian&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;Bronze slot 06.00 WIB&lt;br&gt;snapshot dasar Bronze&lt;br&gt;feature_seed MCD64A1&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#E8F7F5;strokeColor=#0F766E;fontSize=10.5;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="50.0" y="130.0" width="320.0" height="105.0" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-features" value="&lt;b&gt;Azure ML job georisk-features&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;run_daily_features&lt;br&gt;bangun Gold v2 + ml_province_day&lt;br&gt;35 fitur kandidat (34 dilatih)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#F5F3FF;strokeColor=#6D28D9;fontSize=10.5;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="400.0" y="130.0" width="380.0" height="105.0" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-validate" value="&lt;b&gt;Validasi &amp;amp; manifest&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;validasi 15/15&lt;br&gt;latest.json · sha256&lt;br&gt;rows · latest_date&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#F5F3FF;strokeColor=#6D28D9;fontSize=10.5;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="810.0" y="130.0" width="360.0" height="105.0" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-state" value="&lt;b&gt;State pembanding&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;state.json champion&lt;br&gt;row count · feature count&lt;br&gt;config_sha256 · hash data&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#9CA3AF;fontSize=10.5;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="1200.0" y="130.0" width="450.0" height="105.0" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-gate" value="&lt;b&gt;Freshness gate&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;check_freshness.py&lt;br&gt;15 pemeriksaan&lt;br&gt;lolos?&lt;/font&gt;" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#C2410C;fontSize=10.5;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="850.0" y="320.0" width="300.0" height="140.0" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-checks" value="&lt;b&gt;15 pemeriksaan&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.3px&quot;&gt;validasi data · rows_positive · label_complete_rate&lt;br&gt;latest_date · requested_end_reached&lt;br&gt;weather_fresh · air_quality_fresh · firms_fresh&lt;br&gt;scar_available · new_features · row_count_stable&lt;br&gt;new_hash · new_labels · feature_schema_stable&lt;br&gt;feature_config_stable&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#9CA3AF;fontSize=10.5;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="50.0" y="320.0" width="460.0" height="270.0" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-fail" value="&lt;b&gt;GAGAL — skip retrain&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;warning dicatat · retrain dilewati&lt;br&gt;fitur &amp;amp; serving tetap diperbarui&lt;br&gt;bukan kegagalan pipeline&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FDECEC;strokeColor=#C62828;fontSize=10.5;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="1200.0" y="320.0" width="450.0" height="140.0" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-pass" value="&lt;b&gt;LOLOS&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;data asset versi eksplisit&lt;br&gt;ml-province-day-local:&amp;lt;versi&amp;gt;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#F5F3FF;strokeColor=#6D28D9;fontSize=10.5;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="850.0" y="500.0" width="300.0" height="90.0" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-retrain" value="&lt;b&gt;Retrain + kalibrasi&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;train_job.yml&lt;br&gt;LightGBM lean D0-D2&lt;br&gt;metrik test + validasi&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#F5F3FF;strokeColor=#6D28D9;fontSize=10.5;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="850.0" y="680.0" width="300.0" height="100.0" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-promote" value="&lt;b&gt;Promotion gate&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;non-inferior vs champion&lt;br&gt;hash data berbeda&lt;br&gt;tolak → candidate.json&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFF7ED;strokeColor=#C2410C;fontSize=10.5;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="850.0" y="830.0" width="300.0" height="100.0" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-candidate" value="&lt;b&gt;Kandidat ditolak&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;candidate.json&lt;br&gt;champion tidak berubah&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#9CA3AF;fontSize=10.5;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="1200.0" y="830.0" width="450.0" height="100.0" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-current" value="&lt;b&gt;Champion + pointer&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;champion.json&lt;br&gt;current.json&lt;br&gt;API membaca pointer tanpa deploy ulang&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#F5F3FF;strokeColor=#6D28D9;fontSize=10.5;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1200.0" y="680.0" width="450.0" height="100.0" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-serving" value="&lt;b&gt;Function App serving&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8.5px&quot;&gt;GET /api/risk/latest&lt;br&gt;GET /api/risk · /api/series&lt;br&gt;current.json + gold_v2/_serving&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#EAF2FB;strokeColor=#0078D4;fontSize=10.5;fontStyle=1;fontColor=#1F2937;verticalAlign=middle;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="400.0" y="830.0" width="380.0" height="100.0" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-input-features" value="snapshot + slot" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0F766E;strokeWidth=1.4;endArrow=block;endFill=1;startArrow=none;startFill=0;fontSize=7.8;fontColor=#374151;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p2-input" target="p2-features">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-features-validate" value="Gold v2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6D28D9;strokeWidth=1.4;endArrow=block;endFill=1;startArrow=none;startFill=0;fontSize=7.8;fontColor=#374151;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p2-features" target="p2-validate">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-validate-gate" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#C2410C;strokeWidth=1.4;endArrow=block;endFill=1;startArrow=none;startFill=0;fontSize=7.8;fontColor=#374151;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p2-validate" target="p2-gate">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-state-gate" value="pembanding" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6B7280;strokeWidth=1.4;endArrow=block;endFill=1;startArrow=none;startFill=0;fontSize=7.8;fontColor=#374151;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="p2-state" target="p2-gate">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-gate-fail" value="gagal" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#C62828;strokeWidth=1.4;endArrow=block;endFill=1;startArrow=none;startFill=0;fontSize=7.8;fontColor=#374151;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="p2-gate" target="p2-fail">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-gate-pass" value="lolos" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6D28D9;strokeWidth=1.4;endArrow=block;endFill=1;startArrow=none;startFill=0;fontSize=7.8;fontColor=#374151;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p2-gate" target="p2-pass">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-pass-retrain" value="data asset" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6D28D9;strokeWidth=1.4;endArrow=block;endFill=1;startArrow=none;startFill=0;fontSize=7.8;fontColor=#374151;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p2-pass" target="p2-retrain">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-retrain-promote" value="kandidat" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6D28D9;strokeWidth=1.4;endArrow=block;endFill=1;startArrow=none;startFill=0;fontSize=7.8;fontColor=#374151;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p2-retrain" target="p2-promote">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-promote-current" value="lolos" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6D28D9;strokeWidth=1.4;endArrow=block;endFill=1;startArrow=none;startFill=0;fontSize=7.8;fontColor=#374151;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p2-promote" target="p2-current">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-promote-candidate" value="tolak" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#C62828;strokeWidth=1.4;endArrow=block;endFill=1;startArrow=none;startFill=0;fontSize=7.8;fontColor=#374151;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="p2-promote" target="p2-candidate">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2-current-serving" value="current.json" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6D28D9;strokeWidth=1.4;endArrow=block;endFill=1;startArrow=none;startFill=0;fontSize=7.8;fontColor=#374151;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p2-current" target="p2-serving">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1300.0" y="660.0" />
+              <mxPoint x="590.0" y="660.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="bU81k9ZSlhqaqXTkYS5F" name="Page-3">
+    <mxGraphModel dx="976" dy="664" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

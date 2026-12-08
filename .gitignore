@@ -50,6 +50,7 @@ api/.func/
 .parcel-cache
 .turbo
 .openchamber/
+__pycache__/
 
 # Azure Functions
 api/node_modules/

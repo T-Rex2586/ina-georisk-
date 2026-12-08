@@ -1,7 +1,10 @@
 """Bangun aset dan dokumen Bab 4.1 (Hasil Implementasi Arsitektur Sistem).
 
 Menjalankan berkas ini akan:
-1. Menggambar diagram arsitektur -> docs/assets/bab4/arsitektur-sistem.png
+1. Menghasilkan diagram arsitektur dari docs/architecture_diagram.py:
+   - docs/assets/bab4/arsitektur-sistem.drawio (2 halaman)
+   - docs/assets/bab4/arsitektur-sistem.png
+   - docs/assets/bab4/mlops-freshness-gate.png
 2. Mengubah docs/bab4-1-hasil-implementasi-arsitektur.md menjadi
    docs/Bab4_1_Hasil_Implementasi_Arsitektur.docx dengan format laporan
    (Times New Roman 12, spasi 1,5, margin 4-3-4-3, caption Gambar di bawah).
@@ -12,18 +15,14 @@ Pemakaian: python docs/_build_bab4_1.py
 import re
 from pathlib import Path
 
-import matplotlib
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
-
 from docx import Document
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
+
+from architecture_diagram import build_assets
 
 BASE = Path(__file__).resolve().parent
 ASSETS = BASE / "assets" / "bab4"
@@ -33,145 +32,17 @@ OUT = BASE / "Bab4_1_Hasil_Implementasi_Arsitektur.docx"
 FONT = "Times New Roman"
 MONO = "Consolas"
 
-AZURE_FILL = "#EAF2FB"
-AZURE_EDGE = "#0078D4"
-SOURCE_FILL = "#F4F4F4"
-SOURCE_EDGE = "#8A8A8A"
-CI_FILL = "#FFF4E5"
-CI_EDGE = "#D97706"
-TEXT = "#1F1F1F"
-
 
 # --------------------------------------------------------------------------
 # 1. Diagram arsitektur
 # --------------------------------------------------------------------------
 
-def box(ax, x, y, w, h, title, subtitle="", fill=AZURE_FILL, edge=AZURE_EDGE, title_size=11.5):
-    ax.add_patch(
-        FancyBboxPatch(
-            (x - w / 2, y - h / 2),
-            w,
-            h,
-            boxstyle="round,pad=0.35,rounding_size=1.1",
-            linewidth=1.4,
-            edgecolor=edge,
-            facecolor=fill,
-            zorder=2,
-        )
-    )
-    if subtitle:
-        ax.text(x, y + h * 0.16, title, ha="center", va="center",
-                fontsize=title_size, fontweight="bold", color=TEXT, zorder=3)
-        ax.text(x, y - h * 0.20, subtitle, ha="center", va="center",
-                fontsize=9.6, color="#333333", zorder=3)
-    else:
-        ax.text(x, y, title, ha="center", va="center",
-                fontsize=title_size, fontweight="bold", color=TEXT, zorder=3)
-
-
-def arrow(ax, x1, y1, x2, y2, label="", dashed=False, dx=0, dy=0):
-    ax.add_patch(
-        FancyArrowPatch(
-            (x1, y1), (x2, y2),
-            arrowstyle="-|>",
-            mutation_scale=14,
-            linewidth=1.3,
-            color="#5A5A5A",
-            linestyle="--" if dashed else "-",
-            shrinkA=2,
-            shrinkB=2,
-            zorder=1,
-        )
-    )
-    if label:
-        ax.text((x1 + x2) / 2 + dx, (y1 + y2) / 2 + dy, label, ha="center", va="center",
-                fontsize=8.6, color="#4A4A4A",
-                bbox=dict(boxstyle="round,pad=0.25", facecolor="white", edgecolor="none", alpha=0.92),
-                zorder=4)
-
-
 def build_diagram():
     ASSETS.mkdir(parents=True, exist_ok=True)
-    fig, ax = plt.subplots(figsize=(13, 9.6), dpi=200)
-    ax.set_xlim(0, 100)
-    ax.set_ylim(0, 100)
-    ax.axis("off")
-
-    # 1. Sumber data
-    box(ax, 50, 92, 82, 9,
-        "Sumber Data Publik",
-        "NASA FIRMS  ·  MAGMA / PVMBG  ·  Open-Meteo (AQ & Weather)  ·  MCD64A1 STAC",
-        SOURCE_FILL, SOURCE_EDGE)
-
-    # 2. CI/CD
-    box(ax, 50, 78.5, 82, 9,
-        "GitHub Actions — CI/CD",
-        "cron 0 0 * * *  ·  workflow_dispatch  ·  autentikasi OIDC  ·  validasi manifest",
-        CI_FILL, CI_EDGE)
-
-    # 3. ADLS dengan tiga lapisan
-    ax.add_patch(
-        FancyBboxPatch((4, 55.5), 92, 14.5,
-                       boxstyle="round,pad=0.35,rounding_size=1.1",
-                       linewidth=1.4, edgecolor=AZURE_EDGE, facecolor="#F7FBFF", zorder=1)
-    )
-    ax.text(50, 68.2, "Azure Data Lake Storage Gen2  —  storage account georisk",
-            ha="center", va="center", fontsize=10.6, fontweight="bold", color=TEXT, zorder=3)
-
-    for cx, name, note in ((22, "Bronze", "data mentah per batch"),
-                           (50, "Silver", "Parquet bersih, dedup"),
-                           (78, "Gold", "8 dataset siap pakai")):
-        ax.add_patch(
-            FancyBboxPatch((cx - 13, 57.2), 26, 8.2,
-                           boxstyle="round,pad=0.3,rounding_size=0.9",
-                           linewidth=1.2, edgecolor=AZURE_EDGE, facecolor=AZURE_FILL, zorder=2)
-        )
-        ax.text(cx, 62.8, name, ha="center", va="center", fontsize=10.6, fontweight="bold", color=TEXT, zorder=3)
-        ax.text(cx, 59.8, note, ha="center", va="center", fontsize=8.4, color="#444444", zorder=3)
-
-    for x1, x2 in ((35, 37), (63, 65)):
-        arrow(ax, x1, 61.3, x2, 61.3)
-
-    # 4. Synapse
-    box(ax, 46, 45.5, 68, 9.5,
-        "Azure Synapse Analytics",
-        "Spark pool sparkgeorisk (notebook PySpark)  ·  Serverless SQL tcba_dashboard (OPENROWSET)",
-        AZURE_FILL, AZURE_EDGE)
-
-    # 5. Functions
-    box(ax, 50, 29.5, 82, 9,
-        "Azure Functions  —  Node 20  —  /api",
-        "10 endpoint Gold (Parquet + SAS)  ·  3 endpoint dashboard (SQL)  ·  cache 600 s",
-        AZURE_FILL, AZURE_EDGE)
-
-    # 6. Static Web App
-    box(ax, 50, 14.5, 82, 9,
-        "Azure Static Web Apps  —  React + Leaflet + Chart.js",
-        "antarmuka publik (peta, risiko, wilayah)  ·  dashboard pemerintah  ·  managed functions",
-        AZURE_FILL, AZURE_EDGE)
-
-    # 7. Pengguna
-    box(ax, 50, 4.2, 58, 5.6, "Pengguna",
-        "masyarakat umum  ·  pemerintah daerah", SOURCE_FILL, SOURCE_EDGE, title_size=10.5)
-
-    # Panah antar lapisan
-    arrow(ax, 50, 87.5, 50, 83.0)
-    arrow(ax, 50, 74.0, 50, 70.0, "unggah Bronze", dx=11)
-
-    arrow(ax, 38, 55.5, 38, 50.3, "baca", dx=-5)
-    arrow(ax, 56, 50.3, 56, 55.5, "tulis", dx=5)
-
-    arrow(ax, 88, 55.5, 82, 34.0, "Parquet + SAS", dx=3, dy=1.5)
-    arrow(ax, 44, 40.8, 44, 34.0, "view SQL", dashed=True, dx=-6, dy=1.0)
-
-    arrow(ax, 50, 25.0, 50, 19.0)
-    arrow(ax, 50, 10.0, 50, 7.0)
-
-    fig.subplots_adjust(left=0, right=1, top=1, bottom=0)
-    target = ASSETS / "arsitektur-sistem.png"
-    fig.savefig(target, dpi=200, facecolor="white")
-    plt.close(fig)
-    print(f"Diagram  : {target}")
+    result = build_assets()
+    print(f"Diagram  : {result['main_png']}")
+    print(f"MLOps    : {result['mlops_png']}")
+    print(f"Draw.io  : {result['drawio']}")
 
 
 # --------------------------------------------------------------------------
