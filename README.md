@@ -43,8 +43,10 @@ VITE_DASHBOARD_ADMIN_PASSWORD=admin2026
 ### Auth produksi: SWA + Microsoft Entra ID
 
 Untuk produksi, build dengan `VITE_AUTH_MODE=swa` (sudah diatur di workflow
-`.github/workflows/azure-static-web-apps.yml`). Aplikasi membaca `/.auth/me` dari
-Azure Static Web Apps dan memakai `userRoles` dari sana.
+`.github/workflows/azure-static-web-apps.yml`). Build produksi juga otomatis
+memakai mode `swa` bila variabel tersebut tidak diisi, sedangkan `npm run dev`
+tetap memakai mode demo. Aplikasi membaca `/.auth/me` dari Azure Static Web Apps
+dan memakai `userRoles` dari sana.
 
 Langkah konfigurasi di Azure:
 
@@ -59,10 +61,19 @@ Langkah konfigurasi di Azure:
 4. Deploy ulang frontend + API. Perubahan role di SWA berlaku setelah user login ulang.
 
 Proteksi tidak hanya di UI. Function API juga membaca header
-`x-ms-client-principal` dan menolak request tanpa role yang sesuai pada environment
-produksi. Di lokal (tanpa `WEBSITE_SITE_NAME`), pengecekan role dilewati agar
-`func start` + mode demo tetap bisa dipakai; set `SWA_ROLE_CHECK=on` bila ingin
-memaksa pengecekan role secara lokal.
+`x-ms-client-principal` dan menolak request tanpa role yang sesuai. Pengecekan role
+bersifat *fail-closed*: secara bawaan selalu aktif, kecuali `SWA_ROLE_CHECK=off`
+diset eksplisit. Nilai `off` hanya dipakai di `api/local.settings.json` untuk
+`func start` + mode demo lokal; jangan pernah menyetelnya di App Settings Azure.
+
+Setelah deploy, jalankan smoke test dari root folder `api`:
+
+```bash
+BASE_URL=https://icy-sand-091000f00.8.azurestaticapps.net npm run smoke:prod
+```
+
+Smoke test memeriksa `/api/dashboard` dan `/api/ml/predict` tanpa login, batas
+30 hari series publik, proteksi API eksternal, dan ketersediaan endpoint publik.
 
 > Jangan menaruh secret, registration key, atau function key di variabel `VITE_*`.
 
