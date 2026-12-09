@@ -18,7 +18,7 @@
     },
     {
       "route": "/api/dashboard",
-      "allowedRoles": ["anonymous"]
+      "allowedRoles": ["pemerintah", "admin"]
     },
     {
       "route": "/api/ml/predict",
