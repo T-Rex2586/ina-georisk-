@@ -10,7 +10,11 @@ import React, {
 const AuthContext = createContext(null);
 const STORAGE_KEY = 'georisk_dashboard_session';
 
-const AUTH_MODE = String(import.meta.env.VITE_AUTH_MODE || 'demo').toLowerCase();
+// Local development uses the demo accounts. Production builds default to
+// Azure Static Web Apps auth so a forgotten VITE_AUTH_MODE cannot ship a demo
+// login that is disconnected from the SWA session and API roles.
+const DEFAULT_AUTH_MODE = import.meta.env.PROD ? 'swa' : 'demo';
+const AUTH_MODE = String(import.meta.env.VITE_AUTH_MODE || DEFAULT_AUTH_MODE).toLowerCase();
 const USE_SWA = AUTH_MODE === 'swa';
 
 const DEMO_USER = String(import.meta.env.VITE_DASHBOARD_USER || 'pemerintah').toLowerCase();

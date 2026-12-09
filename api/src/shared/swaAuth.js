@@ -13,22 +13,19 @@ function decodePrincipal(request) {
 
 function roleCheckRequired() {
   const flag = String(process.env.SWA_ROLE_CHECK || '').toLowerCase();
-  if (['off', 'false', '0', 'no'].includes(flag)) return false;
-  if (['on', 'true', '1', 'yes'].includes(flag)) return true;
 
-  return Boolean(
-    process.env.WEBSITE_SITE_NAME ||
-      process.env.WEBSITE_INSTANCE_ID ||
-      String(process.env.AZURE_FUNCTIONS_ENVIRONMENT || '').toLowerCase() === 'production'
-  );
+  // Production and Azure deployments must fail closed. Local `func start`
+  // opts out explicitly with SWA_ROLE_CHECK=off in local.settings.json.
+  if (['off', 'false', '0', 'no'].includes(flag)) return false;
+  return true;
 }
 
 function authorize(request, roles) {
   const required = Array.isArray(roles) ? roles : [roles];
   const principal = decodePrincipal(request);
 
-  // Local `func start` has no SWA principal header. Production always has
-  // WEBSITE_SITE_NAME, so the check stays fail-closed there.
+  // Local `func start` has no SWA principal header. The bypass is explicit
+  // and must never be enabled in Azure App Settings.
   if (!roleCheckRequired()) {
     return { ok: true, principal, bypassed: true };
   }

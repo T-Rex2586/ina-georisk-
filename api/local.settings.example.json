@@ -10,6 +10,7 @@
     "ML_TOKEN_SECRET": "<isi-secret-acak-panjang>",
     "ML_REGISTRATION_KEY": "<isi-kunci-registrasi-eksternal>",
     "ML_TOKEN_TTL_SECONDS": "43200",
+    "SWA_ROLE_CHECK": "off",
     "ML_RATE_LIMIT_PER_HOUR": "60",
     "PUBLIC_ML_SERIES_MAX_DAYS": "30",
     "ML_SERIES_MAX_DAYS": "90",
@@ -42,6 +43,6 @@
     "ALERT_DAILY_DIGEST": "true",
     "ALERT_DIGEST_HOUR": "7",
     "ALERT_STATE_CONTAINER": "notifier-state",
-    "APP_BASE_URL": "https://wonderful-coast-09ea17000.4.azurestaticapps.net"
+    "APP_BASE_URL": "https://icy-sand-091000f00.8.azurestaticapps.net"
   }
 }
