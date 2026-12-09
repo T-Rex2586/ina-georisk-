@@ -39,7 +39,7 @@ const checks = [
   },
   {
     name: 'Hotspot publik tersedia',
-    path: '/api/hotspots?days=1',
+    path: '/api/hotspots?days=7',
     method: 'GET',
     accept: [200]
   }
