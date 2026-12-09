@@ -42,11 +42,11 @@ export default function AdminPage() {
   const { user, logout, authMode } = useAuth();
   const navigate = useNavigate();
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    await logout();
     if (authMode !== 'swa') {
       navigate('/masuk', { replace: true, state: { from: null } });
     }
-    logout();
   };
 
   return (

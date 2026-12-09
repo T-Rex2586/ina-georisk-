@@ -8,13 +8,8 @@ import React, {
 } from 'react';
 
 const AuthContext = createContext(null);
-const STORAGE_KEY = 'georisk_dashboard_session';
 
-// Local development uses the demo accounts. Production builds default to
-// Azure Static Web Apps auth so a forgotten VITE_AUTH_MODE cannot ship a demo
-// login that is disconnected from the SWA session and API roles.
-const DEFAULT_AUTH_MODE = import.meta.env.PROD ? 'swa' : 'demo';
-const AUTH_MODE = String(import.meta.env.VITE_AUTH_MODE || DEFAULT_AUTH_MODE).toLowerCase();
+const AUTH_MODE = String(import.meta.env.VITE_AUTH_MODE || 'custom').toLowerCase();
 const USE_SWA = AUTH_MODE === 'swa';
 
 const DEMO_USER = String(import.meta.env.VITE_DASHBOARD_USER || 'pemerintah').toLowerCase();
@@ -22,100 +17,102 @@ const DEMO_ADMIN_USER = String(import.meta.env.VITE_DASHBOARD_ADMIN_USER || 'adm
 const DEMO_PASSWORD = import.meta.env.VITE_DASHBOARD_PASSWORD || 'georisk2026';
 const DEMO_ADMIN_PASSWORD = import.meta.env.VITE_DASHBOARD_ADMIN_PASSWORD || 'admin2026';
 
-const DEMO_USERS = {
-  [DEMO_USER]: {
-    password: DEMO_PASSWORD,
-    name: 'Akses Pemerintah',
-    roles: ['pemerintah']
-  },
-  [DEMO_ADMIN_USER]: {
-    password: DEMO_ADMIN_PASSWORD,
-    name: 'Akses Admin',
-    roles: ['admin', 'pemerintah']
-  }
-};
-
 export function homePathForRoles(roles) {
   const list = Array.isArray(roles) ? roles : [];
-  return list.includes('admin') ? '/admin' : '/dashboard';
+  if (list.includes('admin')) return '/admin';
+  if (list.includes('pemerintah')) return '/dashboard';
+  return '/';
 }
 
-function readSession() {
-  try {
-    const raw = sessionStorage.getItem(STORAGE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw);
-    const user = parsed?.user;
-    if (!user) return null;
-    return {
-      ...user,
-      roles:
-        Array.isArray(user.roles) && user.roles.length > 0
-          ? user.roles
-          : ['pemerintah']
-    };
-  } catch {
-    return null;
+async function requestJson(path, options = {}) {
+  const response = await fetch(path, {
+    credentials: 'same-origin',
+    headers: {
+      Accept: 'application/json',
+      ...(options.body ? { 'Content-Type': 'application/json' } : {})
+    },
+    ...options
+  });
+
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const error = new Error(payload.error || `HTTP ${response.status}`);
+    error.status = response.status;
+    throw error;
   }
+  return payload;
 }
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(USE_SWA ? null : readSession);
-  const [loading, setLoading] = useState(USE_SWA);
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!USE_SWA) return undefined;
-
     let active = true;
 
-    fetch('/.auth/me', {
-      credentials: 'same-origin',
-      headers: { Accept: 'application/json' }
-    })
-      .then((response) => (response.ok ? response.json() : null))
-      .then((payload) => {
-        if (!active) return;
-        const principal = payload?.clientPrincipal;
-        if (principal) {
-          const roles = Array.isArray(principal.userRoles) ? principal.userRoles : [];
-          setUser({
-            username: principal.userDetails || principal.userId || 'pengguna',
-            name: principal.userDetails || principal.userId || 'Pengguna',
-            roles,
-            provider: principal.identityProvider || 'aad'
-          });
+    const loadSession = async () => {
+      try {
+        if (USE_SWA) {
+          const payload = await requestJson('/.auth/me');
+          const principal = payload?.clientPrincipal;
+          if (active && principal) {
+            setUser({
+              username: principal.userDetails || principal.userId || 'pengguna',
+              name: principal.userDetails || principal.userId || 'Pengguna',
+              roles: Array.isArray(principal.userRoles) ? principal.userRoles : [],
+              provider: principal.identityProvider || 'aad'
+            });
+          }
+        } else {
+          const payload = await requestJson('/api/auth/me');
+          if (active && payload?.user) setUser(payload.user);
         }
-        setLoading(false);
-      })
-      .catch(() => {
+      } catch {
+        if (active) setUser(null);
+      } finally {
         if (active) setLoading(false);
-      });
+      }
+    };
+
+    loadSession();
 
     return () => {
       active = false;
     };
   }, []);
 
-  const login = useCallback((username, password) => {
+  const login = useCallback(async (username, password) => {
     if (USE_SWA) {
       return { ok: false, error: 'Gunakan login Microsoft.' };
     }
 
-    const key = String(username || '').trim().toLowerCase();
-    const account = DEMO_USERS[key];
-    if (!account || password !== account.password) {
-      return { ok: false, error: 'Username atau password salah.' };
+    try {
+      const payload = await requestJson('/api/auth/login', {
+        method: 'POST',
+        body: JSON.stringify({ username, password })
+      });
+      setUser(payload.user);
+      return { ok: true, user: payload.user };
+    } catch (error) {
+      return { ok: false, error: error.message || 'Username atau password salah.' };
+    }
+  }, []);
+
+  const register = useCallback(async ({ username, password, name }) => {
+    if (USE_SWA) {
+      return { ok: false, error: 'Registrasi tidak tersedia pada mode Microsoft.' };
     }
 
-    const nextUser = {
-      username: key,
-      name: account.name,
-      roles: account.roles,
-      provider: 'demo'
-    };
-    sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ user: nextUser, at: Date.now() }));
-    setUser(nextUser);
-    return { ok: true, user: nextUser };
+    try {
+      const payload = await requestJson('/api/auth/register', {
+        method: 'POST',
+        body: JSON.stringify({ username, password, name })
+      });
+      setUser(payload.user);
+      return { ok: true, user: payload.user };
+    } catch (error) {
+      return { ok: false, error: error.message || 'Gagal mendaftar.' };
+    }
   }, []);
 
   const loginWithSwa = useCallback((from = '/masuk') => {
@@ -126,20 +123,25 @@ export function AuthProvider({ children }) {
     );
   }, []);
 
-  const logout = useCallback(() => {
+  const logout = useCallback(async () => {
     if (USE_SWA) {
       window.location.assign('/.auth/logout?post_logout_redirect_uri=/');
       return;
     }
-    sessionStorage.removeItem(STORAGE_KEY);
+
+    try {
+      await requestJson('/api/auth/logout', { method: 'POST' });
+    } catch {
+      // The local UI should still clear its state even if the request fails.
+    }
     setUser(null);
   }, []);
 
   const hasRole = useCallback(
-    (roles) => {
+    roles => {
       if (!user) return false;
       const required = Array.isArray(roles) ? roles : [roles];
-      return required.some((role) => user.roles?.includes(role));
+      return required.some(role => user.roles?.includes(role));
     },
     [user]
   );
@@ -150,8 +152,9 @@ export function AuthProvider({ children }) {
       roles: user?.roles || [],
       isAuthenticated: Boolean(user),
       loading,
-      authMode: USE_SWA ? 'swa' : 'demo',
+      authMode: USE_SWA ? 'swa' : 'custom',
       login,
+      register,
       loginWithSwa,
       logout,
       hasRole,
@@ -161,7 +164,7 @@ export function AuthProvider({ children }) {
       demoAdminUser: DEMO_ADMIN_USER,
       demoAdminPassword: DEMO_ADMIN_PASSWORD
     }),
-    [user, loading, login, loginWithSwa, logout, hasRole]
+    [user, loading, login, register, loginWithSwa, logout, hasRole]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

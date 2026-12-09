@@ -51,6 +51,8 @@ api/.func/
 # Azure Functions
 api/node_modules/
 api/local.settings.json
+api/.auth-users.json
+api/.auth-users.json.tmp
 api/.staging/
 api/uploaded_blobs.json
 

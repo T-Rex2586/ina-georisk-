@@ -3970,6 +3970,30 @@ body {
   line-height: 1.55;
 }
 
+.fs-auth__switch {
+  align-self: flex-start;
+  margin-top: 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #ffb27a;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.fs-auth__switch:hover {
+  color: #ffd0ae;
+}
+
+.fs-auth__submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
 .fs-auth__back {
   display: inline-flex;
   align-items: center;

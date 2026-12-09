@@ -31,11 +31,11 @@ export default function DashboardLayout() {
   const title = pathname.endsWith('/data') ? 'Data' : 'Ringkasan';
   const userName = user?.name || 'Akses Pemerintah';
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    await logout();
     if (authMode !== 'swa') {
       navigate('/masuk', { replace: true, state: { from: null } });
     }
-    logout();
   };
 
   return (

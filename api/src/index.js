@@ -1,3 +1,4 @@
+require('./functions/auth.js');
 require('./functions/airQuality.js');
 require('./functions/hotspotGrid.js');
 require('./functions/hotspots.js');

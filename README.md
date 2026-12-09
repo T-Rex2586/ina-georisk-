@@ -20,51 +20,64 @@ Dashboard berada di `/dashboard` dan hanya boleh diakses role `pemerintah` atau
 | `admin` | Area admin + semua akses pemerintah + prediksi manual | `/api/ml/predict` |
 | Klien eksternal | Tidak lewat login web | Register → Bearer token 12 jam → `/api/ext/*` |
 
-### Mode demo lokal
+### Auth web: register dan login
 
-`VITE_AUTH_MODE=demo` adalah default untuk pengembangan lokal. Akun demo:
+Auth web memakai endpoint custom di bawah `/api/auth/*`, bukan login demo di
+browser dan bukan lagi Azure Static Web Apps roles. Mode default adalah
+`VITE_AUTH_MODE=custom`.
+
+Akun awal:
 
 - `pemerintah` / `georisk2026` — role `pemerintah`, diarahkan ke `/dashboard`
 - `admin` / `admin2026` — role `admin` dan `pemerintah`, diarahkan ke `/admin`
 
-Keduanya memakai halaman login yang sama (`/masuk`), tetapi password dan halaman
-awalnya berbeda. Admin tetap boleh membuka dashboard pemerintah lewat pintasan.
+Registrasi publik hanya membuat role `publik`. Role `pemerintah` dan `admin`
+tidak boleh dipilih sendiri saat registrasi; akun tersebut dibuat lewat seed
+atau diberikan oleh pengelola.
 
-Dapat diganti lewat environment variable:
+Endpoint:
 
-```bash
-VITE_AUTH_MODE=demo
-VITE_DASHBOARD_USER=pemerintah
-VITE_DASHBOARD_ADMIN_USER=admin
-VITE_DASHBOARD_PASSWORD=georisk2026
-VITE_DASHBOARD_ADMIN_PASSWORD=admin2026
+- `POST /api/auth/register`
+- `POST /api/auth/login`
+- `POST /api/auth/logout`
+- `GET /api/auth/me`
+
+Password disimpan sebagai hash bcrypt. Sesi disimpan sebagai cookie
+`HttpOnly`, `SameSite=Lax`, berlaku 12 jam (`AUTH_SESSION_TTL_SECONDS=43200`).
+Endpoint login dibatasi rate limit. API `/api/dashboard` dan `/api/ml/predict`
+memeriksa role dari sesi, bukan hanya dari tampilan frontend.
+
+**Lokal**
+
+- User store memakai file `api/.auth-users.json` yang di-gitignore.
+- Jalankan `npm run seed:auth` di folder `api` untuk membuat akun awal.
+- `AUTH_SEED_USERS=true` juga membuat akun awal saat login pertama.
+
+**Produksi**
+
+Set App Settings berikut:
+
+```text
+AUTH_TABLE_CONNECTION_STRING=<connection string storage account>
+AUTH_TABLE_NAME=users
+AUTH_SESSION_SECRET=<secret acak panjang>
+AUTH_SESSION_TTL_SECONDS=43200
+AUTH_COOKIE_SECURE=true
+AUTH_SEED_USERS=false
 ```
 
-### Auth produksi: SWA + Microsoft Entra ID
+Buat tabel user dan akun awal dari mesin yang punya akses storage:
 
-Untuk produksi, build dengan `VITE_AUTH_MODE=swa` (sudah diatur di workflow
-`.github/workflows/azure-static-web-apps.yml`). Build produksi juga otomatis
-memakai mode `swa` bila variabel tersebut tidak diisi, sedangkan `npm run dev`
-tetap memakai mode demo. Aplikasi membaca `/.auth/me` dari Azure Static Web Apps
-dan memakai `userRoles` dari sana.
+```bash
+cd api
+AUTH_TABLE_CONNECTION_STRING="<connection string>" \
+AUTH_SESSION_SECRET="<secret>" \
+npm run seed:auth
+```
 
-Langkah konfigurasi di Azure:
-
-1. Aktifkan provider **Microsoft Entra ID** di Static Web App → Authentication.
-2. Tetapkan custom role `pemerintah` atau `admin` ke akun yang berhak melalui
-   Role management Static Web App. Nama role harus sama persis (huruf kecil).
-3. Pastikan route berikut ada di `public/staticwebapp.config.json`:
-   - `/admin` dan `/admin/*` → `admin`
-   - `/dashboard` dan `/dashboard/*` → `pemerintah`, `admin`
-   - `/api/dashboard` → `pemerintah`, `admin`
-   - `/api/ml/predict` → `admin`
-4. Deploy ulang frontend + API. Perubahan role di SWA berlaku setelah user login ulang.
-
-Proteksi tidak hanya di UI. Function API juga membaca header
-`x-ms-client-principal` dan menolak request tanpa role yang sesuai. Pengecekan role
-bersifat *fail-closed*: secara bawaan selalu aktif, kecuali `SWA_ROLE_CHECK=off`
-diset eksplisit. Nilai `off` hanya dipakai di `api/local.settings.json` untuk
-`func start` + mode demo lokal; jangan pernah menyetelnya di App Settings Azure.
+Karena route role Azure Static Web Apps tidak dapat membaca cookie custom,
+proteksi halaman dilakukan oleh frontend (`RequireAuth`), sedangkan sumber
+kebenaran akses data tetap API. Jangan mengandalkan tombol yang disembunyikan.
 
 Setelah deploy, jalankan smoke test dari root folder `api`:
 
@@ -152,7 +165,7 @@ curl -X POST "http://localhost:7071/api/ext/ml/predict" \
 Batas eksternal: series maksimal 90 hari, predict maksimal 100 baris, rate limit 60 request/jam per token. Token berlaku 12 jam (`ML_TOKEN_TTL_SECONDS=43200`); setelah kedaluwarsa, registrasi ulang. `ML_TOKEN_SECRET` dan `ML_REGISTRATION_KEY` hanya di `api/local.settings.json`/App Settings, bukan di frontend.
 
 Ringkasnya: data publik ≤30 hari, data besar >30 hari wajib token 12 jam lewat
-`/api/ext/*`, sedangkan dashboard pemerintah memakai login SWA dengan role.
+`/api/ext/*`, sedangkan dashboard pemerintah memakai login custom dengan role.
 
 ## Notifikasi Telegram otomatis
 
