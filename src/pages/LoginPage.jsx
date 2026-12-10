@@ -6,7 +6,6 @@ import {
   Eye,
   EyeOff,
   LockKeyhole,
-  UserPlus,
   UserRound
 } from 'lucide-react';
 import { homePathForRoles, useAuth } from '../context/AuthContext';
@@ -18,7 +17,6 @@ export default function LoginPage() {
     loading,
     authMode,
     login,
-    register,
     loginWithSwa,
     demoUser,
     demoPassword,
@@ -29,16 +27,11 @@ export default function LoginPage() {
   const navigate = useNavigate();
   const requestedFrom = location.state?.from || null;
 
-  const [mode, setMode] = useState('login');
-  const [name, setName] = useState('');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
-  const [confirm, setConfirm] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-
-  const isRegister = mode === 'register';
 
   const targetForUser = nextUser => {
     const home = homePathForRoles(nextUser?.roles);
@@ -82,16 +75,8 @@ export default function LoginPage() {
   const handleSubmit = async event => {
     event.preventDefault();
     setError('');
-
-    if (isRegister && password !== confirm) {
-      setError('Konfirmasi password tidak sama.');
-      return;
-    }
-
     setBusy(true);
-    const result = isRegister
-      ? await register({ username, password, name })
-      : await login(username, password);
+    const result = await login(username, password);
     setBusy(false);
 
     if (!result.ok) {
@@ -111,15 +96,6 @@ export default function LoginPage() {
     setUsername(demoAdminUser);
     setPassword(demoAdminPassword);
     setError('');
-  };
-
-  const switchMode = nextMode => {
-    setMode(nextMode);
-    setError('');
-    setName('');
-    setUsername('');
-    setPassword('');
-    setConfirm('');
   };
 
   if (authMode === 'swa') {
@@ -161,32 +137,11 @@ export default function LoginPage() {
         <section className="fs-auth__card">
           <div className="fs-auth__panel-head">
             <span className="fs-auth__eyebrow">Akses Web GeoRisk</span>
-            <h2>{isRegister ? 'Daftar akun GeoRisk' : 'Masuk ke GeoRisk'}</h2>
-            <p>
-              {isRegister
-                ? 'Buat akun publik. Akses pemerintah dan admin diberikan oleh pengelola.'
-                : 'Masuk dengan akun pemerintah atau admin yang sudah terdaftar.'}
-            </p>
+            <h2>Masuk ke GeoRisk</h2>
+            <p>Masuk dengan akun pemerintah atau admin yang sudah terdaftar.</p>
           </div>
 
           <form onSubmit={handleSubmit} className="fs-auth__form">
-            {isRegister && (
-              <label className="fs-auth__field" htmlFor="register-name">
-                <span>Nama</span>
-                <div className="fs-auth__control">
-                  <UserPlus size={15} />
-                  <input
-                    id="register-name"
-                    type="text"
-                    value={name}
-                    onChange={event => { setName(event.target.value); setError(''); }}
-                    placeholder="Nama lengkap atau instansi"
-                    autoComplete="name"
-                  />
-                </div>
-              </label>
-            )}
-
             <label className="fs-auth__field" htmlFor="login-username">
               <span>Username</span>
               <div className="fs-auth__control">
@@ -213,7 +168,7 @@ export default function LoginPage() {
                   value={password}
                   onChange={event => { setPassword(event.target.value); setError(''); }}
                   placeholder="Masukkan password"
-                  autoComplete={isRegister ? 'new-password' : 'current-password'}
+                  autoComplete="current-password"
                   required
                 />
                 <button
@@ -227,46 +182,14 @@ export default function LoginPage() {
               </div>
             </label>
 
-            {isRegister && (
-              <label className="fs-auth__field" htmlFor="register-confirm">
-                <span>Konfirmasi password</span>
-                <div className="fs-auth__control">
-                  <LockKeyhole size={15} />
-                  <input
-                    id="register-confirm"
-                    type={showPassword ? 'text' : 'password'}
-                    value={confirm}
-                    onChange={event => { setConfirm(event.target.value); setError(''); }}
-                    placeholder="Ulangi password"
-                    autoComplete="new-password"
-                    required
-                  />
-                </div>
-              </label>
-            )}
-
             {error && <div className="fs-auth__error">{error}</div>}
 
             <button type="submit" className="fs-auth__submit" disabled={busy}>
-              {busy
-                ? 'Memproses…'
-                : isRegister
-                  ? 'Daftar akun'
-                  : 'Masuk ke GeoRisk'} <ArrowRight size={15} />
+              {busy ? 'Memproses…' : 'Masuk ke GeoRisk'} <ArrowRight size={15} />
             </button>
           </form>
 
-          <button
-            type="button"
-            className="fs-auth__switch"
-            onClick={() => switchMode(isRegister ? 'login' : 'register')}
-          >
-            {isRegister
-              ? 'Sudah punya akun? Masuk'
-              : 'Belum punya akun? Daftar'}
-          </button>
-
-          {import.meta.env.DEV && !isRegister && (
+          {import.meta.env.DEV && (
             <div className="fs-auth__demo">
               <div className="fs-auth__demo-head">
                 <span>Akun demo lokal</span>

@@ -15,29 +15,27 @@ Dashboard berada di `/dashboard` dan hanya boleh diakses role `pemerintah` atau
 
 | Role | Akses web | Akses API |
 |---|---|---|
-| Publik | Beranda, Peta, Prediksi read-only | `/api/ml/series` maksimal 30 hari |
+| Publik | Beranda, Peta, Prediksi read-only, tanpa akun | `/api/ml/series` maksimal 30 hari |
 | `pemerintah` | Dashboard dan data dashboard | `/api/dashboard` |
 | `admin` | Area admin + semua akses pemerintah + prediksi manual | `/api/ml/predict` |
-| Klien eksternal | Tidak lewat login web | Register → Bearer token 12 jam → `/api/ext/*` |
+| Klien eksternal | Tidak lewat login web | Register API → Bearer token 12 jam → `/api/ext/*` |
 
-### Auth web: register dan login
+### Auth web: login pemerintah/admin
 
 Auth web memakai endpoint custom di bawah `/api/auth/*`, bukan login demo di
 browser dan bukan lagi Azure Static Web Apps roles. Mode default adalah
 `VITE_AUTH_MODE=custom`.
+
+Halaman publik tidak memerlukan akun. Login hanya disediakan untuk pemerintah
+dan admin; tidak ada registrasi mandiri. Akun dibuat lewat seed atau pengelola.
 
 Akun awal:
 
 - `pemerintah` / `georisk2026` — role `pemerintah`, diarahkan ke `/dashboard`
 - `admin` / `admin2026` — role `admin` dan `pemerintah`, diarahkan ke `/admin`
 
-Registrasi publik hanya membuat role `publik`. Role `pemerintah` dan `admin`
-tidak boleh dipilih sendiri saat registrasi; akun tersebut dibuat lewat seed
-atau diberikan oleh pengelola.
+Endpoint login:
 
-Endpoint:
-
-- `POST /api/auth/register`
 - `POST /api/auth/login`
 - `POST /api/auth/logout`
 - `GET /api/auth/me`

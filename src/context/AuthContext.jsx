@@ -98,23 +98,6 @@ export function AuthProvider({ children }) {
     }
   }, []);
 
-  const register = useCallback(async ({ username, password, name }) => {
-    if (USE_SWA) {
-      return { ok: false, error: 'Registrasi tidak tersedia pada mode Microsoft.' };
-    }
-
-    try {
-      const payload = await requestJson('/api/auth/register', {
-        method: 'POST',
-        body: JSON.stringify({ username, password, name })
-      });
-      setUser(payload.user);
-      return { ok: true, user: payload.user };
-    } catch (error) {
-      return { ok: false, error: error.message || 'Gagal mendaftar.' };
-    }
-  }, []);
-
   const loginWithSwa = useCallback((from = '/masuk') => {
     if (!USE_SWA) return;
     const target = from && from.startsWith('/') ? from : '/dashboard';
@@ -154,7 +137,6 @@ export function AuthProvider({ children }) {
       loading,
       authMode: USE_SWA ? 'swa' : 'custom',
       login,
-      register,
       loginWithSwa,
       logout,
       hasRole,
@@ -164,7 +146,7 @@ export function AuthProvider({ children }) {
       demoAdminUser: DEMO_ADMIN_USER,
       demoAdminPassword: DEMO_ADMIN_PASSWORD
     }),
-    [user, loading, login, register, loginWithSwa, logout, hasRole]
+    [user, loading, login, loginWithSwa, logout, hasRole]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

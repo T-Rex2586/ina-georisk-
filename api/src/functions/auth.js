@@ -3,8 +3,6 @@ const { jsonBody, fail } = require('../shared/http');
 const { checkRateLimit } = require('../shared/rateLimit');
 const {
   getUser,
-  createUser,
-  hashPassword,
   verifyPassword,
   publicUser,
   seedDefaultUsers
@@ -43,53 +41,6 @@ function validateCredentials(username, password) {
     return 'Password terlalu panjang.';
   }
   return null;
-}
-
-async function handleRegister(request, context) {
-  try {
-    const limited = checkRateLimit(
-      `register:${clientKey(request)}`,
-      5,
-      60 * 60 * 1000
-    );
-    if (!limited.ok) {
-      return jsonBody(
-        { error: 'Terlalu banyak pendaftaran. Coba lagi nanti.' },
-        429,
-        { 'Cache-Control': 'no-store' }
-      );
-    }
-
-    const body = await request.json().catch(() => ({}));
-    const username = normalizeUsername(body.username);
-    const password = String(body.password || '');
-    const name = String(body.name || username).trim();
-    const validation = validateCredentials(username, password);
-
-    if (validation) return fail(validation, 400);
-    if (await getUser(username)) return fail('Username sudah dipakai', 409);
-
-    const user = await createUser({
-      username,
-      name,
-      passwordHash: await hashPassword(password),
-      roles: ['publik']
-    });
-    const session = issueSession({ username: user.username, roles: user.roles });
-
-    return jsonBody(
-      { user: publicUser(user), expiresAt: session.expiresAt },
-      201,
-      {
-        'Cache-Control': 'no-store',
-        'Set-Cookie': sessionCookie(session.token)
-      }
-    );
-  } catch (error) {
-    context?.error?.(error);
-    const status = /belum diset/.test(error.message || '') ? 503 : 500;
-    return fail(error.message || 'Gagal mendaftar', status);
-  }
 }
 
 async function handleLogin(request, context) {
@@ -179,13 +130,6 @@ async function handleLogout() {
     }
   );
 }
-
-app.http('authRegister', {
-  methods: ['POST'],
-  authLevel: 'anonymous',
-  route: 'auth/register',
-  handler: handleRegister
-});
 
 app.http('authLogin', {
   methods: ['POST'],
