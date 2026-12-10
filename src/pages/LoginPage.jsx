@@ -10,6 +10,10 @@ import {
 } from 'lucide-react';
 import { homePathForRoles, useAuth } from '../context/AuthContext';
 
+const SHOW_DEMO =
+  import.meta.env.DEV ||
+  String(import.meta.env.VITE_SHOW_DEMO_LOGIN || '').toLowerCase() === 'true';
+
 export default function LoginPage() {
   const {
     user,
@@ -189,10 +193,14 @@ export default function LoginPage() {
             </button>
           </form>
 
-          {import.meta.env.DEV && (
+          {SHOW_DEMO && (
             <div className="fs-auth__demo">
               <div className="fs-auth__demo-head">
-                <span>Akun demo lokal</span>
+                <span>
+                  {import.meta.env.DEV
+                    ? 'Akun demo lokal'
+                    : 'Akun demo untuk penilaian'}
+                </span>
                 <div className="fs-auth__demo-actions">
                   <button type="button" onClick={fillDemo}>Pemerintah</button>
                   <button type="button" onClick={fillAdmin}>Admin</button>
@@ -215,7 +223,9 @@ export default function LoginPage() {
                 <code>{demoAdminPassword}</code>
               </div>
               <p className="fs-auth__demo-note">
-                Akun pemerintah dan admin memakai password berbeda.
+                {import.meta.env.DEV
+                  ? 'Akun pemerintah dan admin memakai password berbeda.'
+                  : 'Kartu ini tampil untuk penilaian. Ganti password setelah demo selesai.'}
               </p>
             </div>
           )}

@@ -20,6 +20,7 @@ jobs:
         uses: Azure/static-web-apps-deploy@v1
         env:
           VITE_AUTH_MODE: "custom"
+          VITE_SHOW_DEMO_LOGIN: "true"
           VITE_ML_API_BASE_URL: https://georisk-province-func.azurewebsites.net
           VITE_SHOW_MLOPS: "true"
         with:

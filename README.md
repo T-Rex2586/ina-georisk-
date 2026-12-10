@@ -41,6 +41,11 @@ Akun awal:
 - `pemerintah` / `georisk2026` — role `pemerintah`, diarahkan ke `/dashboard`
 - `admin` / `admin2026` — role `admin` dan `pemerintah`, diarahkan ke `/admin`
 
+Kartu akun demo di `/masuk` tampil otomatis saat mode dev. Di production, kartu
+itu tampil hanya jika build memakai `VITE_SHOW_DEMO_LOGIN=true` (di-set pada
+workflow deploy). Hapus atau set `false` setelah masa penilaian, lalu ganti
+password akun demo.
+
 Endpoint login:
 
 - `POST /api/auth/login`
