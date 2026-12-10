@@ -8,15 +8,18 @@
     "start": "func start",
     "verify:gold": "node scripts/verify-gold.js",
     "test:telegram": "node scripts/test-telegram.js",
-    "smoke:prod": "node scripts/smoke-prod.js"
+    "smoke:prod": "node scripts/smoke-prod.js",
+    "seed:auth": "node scripts/seed-auth.js"
   },
   "engines": {
     "node": ">=20.0.0"
   },
   "dependencies": {
+    "@azure/data-tables": "^13.3.2",
     "@azure/functions": "^4.17.1",
     "@azure/identity": "^4.5.0",
     "@azure/storage-blob": "~12.27.0",
+    "bcryptjs": "^3.0.3",
     "hyparquet": "^1.33.2",
     "hyparquet-compressors": "^1.1.3",
     "mssql": "^11.0.1"
