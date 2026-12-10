@@ -30,18 +30,26 @@ export default function LoginPage() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
   const targetForUser = nextUser => {
     const home = homePathForRoles(nextUser?.roles);
     if (!requestedFrom) return home;
 
-    const isAdmin = nextUser?.roles?.includes('admin');
+    const roles = nextUser?.roles || [];
+    const isAdmin = roles.includes('admin');
+    const isGovernment = roles.includes('pemerintah');
+
     if (isAdmin) {
       return requestedFrom.startsWith('/admin') ? requestedFrom : home;
     }
-
-    return requestedFrom.startsWith('/admin') ? home : requestedFrom;
+    if (isGovernment) {
+      return requestedFrom.startsWith('/admin') ? home : requestedFrom;
+    }
+    return requestedFrom.startsWith('/admin') || requestedFrom.startsWith('/dashboard')
+      ? home
+      : requestedFrom;
   };
 
   if (isAuthenticated) {
@@ -56,7 +64,7 @@ export default function LoginPage() {
             <div className="fs-auth__panel-head">
               <span className="fs-auth__eyebrow">Akses Web GeoRisk</span>
               <h2>Memeriksa sesi…</h2>
-              <p>Menghubungkan ke Azure Static Web Apps.</p>
+              <p>Menghubungkan ke server GeoRisk.</p>
             </div>
           </section>
         </main>
@@ -64,9 +72,13 @@ export default function LoginPage() {
     );
   }
 
-  const handleSubmit = event => {
+  const handleSubmit = async event => {
     event.preventDefault();
-    const result = login(username, password);
+    setError('');
+    setBusy(true);
+    const result = await login(username, password);
+    setBusy(false);
+
     if (!result.ok) {
       setError(result.error);
       return;
@@ -126,10 +138,7 @@ export default function LoginPage() {
           <div className="fs-auth__panel-head">
             <span className="fs-auth__eyebrow">Akses Web GeoRisk</span>
             <h2>Masuk ke GeoRisk</h2>
-            <p>
-              Gunakan akun pemerintah atau admin. Setiap role memiliki halaman awal
-              yang berbeda.
-            </p>
+            <p>Masuk dengan akun pemerintah atau admin yang sudah terdaftar.</p>
           </div>
 
           <form onSubmit={handleSubmit} className="fs-auth__form">
@@ -175,15 +184,15 @@ export default function LoginPage() {
 
             {error && <div className="fs-auth__error">{error}</div>}
 
-            <button type="submit" className="fs-auth__submit">
-              Masuk ke GeoRisk <ArrowRight size={15} />
+            <button type="submit" className="fs-auth__submit" disabled={busy}>
+              {busy ? 'Memproses…' : 'Masuk ke GeoRisk'} <ArrowRight size={15} />
             </button>
           </form>
 
           {import.meta.env.DEV && (
             <div className="fs-auth__demo">
               <div className="fs-auth__demo-head">
-                <span>Akun demo</span>
+                <span>Akun demo lokal</span>
                 <div className="fs-auth__demo-actions">
                   <button type="button" onClick={fillDemo}>Pemerintah</button>
                   <button type="button" onClick={fillAdmin}>Admin</button>

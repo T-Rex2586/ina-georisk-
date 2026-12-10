@@ -1,4 +1,5 @@
 const HEADER = 'x-ms-client-principal';
+const { getSession } = require('./authToken');
 
 function decodePrincipal(request) {
   const raw = request?.headers?.get?.(HEADER);
@@ -22,32 +23,50 @@ function roleCheckRequired() {
 
 function authorize(request, roles) {
   const required = Array.isArray(roles) ? roles : [roles];
+
+  // Custom register/login session cookie.
+  const session = getSession(request);
+  if (session) {
+    const userRoles = Array.isArray(session.roles) ? session.roles : [];
+    if (!required.some((role) => userRoles.includes(role))) {
+      return {
+        ok: false,
+        status: 403,
+        error: `Akses ditolak. Role ${required.join(' / ')} diperlukan.`
+      };
+    }
+    return {
+      ok: true,
+      principal: { userDetails: session.sub, userRoles },
+      source: 'session',
+      bypassed: false
+    };
+  }
+
+  // Existing SWA/Entra ID principal, kept as a fallback.
   const principal = decodePrincipal(request);
+  if (principal) {
+    const userRoles = Array.isArray(principal.userRoles) ? principal.userRoles : [];
+    if (!required.some((role) => userRoles.includes(role))) {
+      return {
+        ok: false,
+        status: 403,
+        error: `Akses ditolak. Role ${required.join(' / ')} diperlukan.`
+      };
+    }
+    return { ok: true, principal, source: 'swa', bypassed: false };
+  }
 
-  // Local `func start` has no SWA principal header. The bypass is explicit
-  // and must never be enabled in Azure App Settings.
+  // Explicit local bypass only. Never enable this in Azure App Settings.
   if (!roleCheckRequired()) {
-    return { ok: true, principal, bypassed: true };
+    return { ok: true, principal: null, source: 'local-bypass', bypassed: true };
   }
 
-  if (!principal) {
-    return {
-      ok: false,
-      status: 401,
-      error: 'Autentikasi diperlukan. Masuk lewat Azure Static Web Apps.'
-    };
-  }
-
-  const userRoles = Array.isArray(principal.userRoles) ? principal.userRoles : [];
-  if (!required.some((role) => userRoles.includes(role))) {
-    return {
-      ok: false,
-      status: 403,
-      error: `Akses ditolak. Role ${required.join(' / ')} diperlukan.`
-    };
-  }
-
-  return { ok: true, principal, bypassed: false };
+  return {
+    ok: false,
+    status: 401,
+    error: 'Autentikasi diperlukan. Silakan login terlebih dahulu.'
+  };
 }
 
 module.exports = { authorize, decodePrincipal, roleCheckRequired };
